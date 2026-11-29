@@ -1530,5 +1530,19 @@
     "verified_at": "2026-11-24",
     "evidence_sources": ["https://github.com/agentscope-ai/agentscope"],
     "evidence_note": "依据本次抓取的仓库 README、description、topics 和 GitHub metadata；实际部署规模、运行成本及第三方模型兼容性未独立验证。"
+  },
+  "zhouxiaoka/autoclip": {
+    "summary": "一个本地优先的开源 AI 视频剪辑桌面工具，README 声明可把视频、链接或直播流处理为短视频片段，并提供智能重构图、字幕、封面、标题及面向 AI Agent 的内置 MCP。",
+    "capabilities": "AI 视频剪辑、短视频切片、字幕生成、智能重构图、MCP 集成、本地优先",
+    "verified_at": "2026-11-30",
+    "evidence_sources": ["https://github.com/zhouxiaoka/autoclip"],
+    "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；不同输入源、模型能力和平台发布效果未独立验证。"
+  },
+  "HKUDS/CLI-Anything": {
+    "summary": "一个把现有软件能力封装为可供 AI Agent 调用 CLI 的开源项目；README 说明其提供 CLI-Hub 用于浏览、安装和管理社区构建的命令行接口，并展示 CAD、3D、图表、游戏和字幕等软件场景。",
+    "capabilities": "Agent 原生命令行、CLI Hub、软件自动化、结构化输出、工作流扩展",
+    "verified_at": "2026-11-30",
+    "evidence_sources": ["https://github.com/HKUDS/CLI-Anything"],
+    "evidence_note": "依据本次抓取的 README 与仓库 description；各软件适配的完备性、安装环境和实际 Agent 成功率未独立验证。"
   }
 }
