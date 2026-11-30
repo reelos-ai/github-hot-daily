@@ -661,12 +661,18 @@
     },
     "strategic_score": 96,
     "capability_tags": [
-      "RAG 检索",
-      "工作区",
-      "工作流"
+      "PostgreSQL 兼容",
+      "分析型数据库",
+      "向量化查询"
     ],
     "brief_zh": {
-      "summary": "一个用 Rust 重写 PostgreSQL 的数据库项目，目前已通过 PostgreSQL 的完整回归测试。"
+      "summary": "一个用 Rust 重写、兼容 PostgreSQL 协议与 SQL 方言的分析型数据库；README 将其定位为可直接替换 PostgreSQL 的项目。",
+      "capabilities": "PostgreSQL 兼容、分析型数据库、向量化查询、即时编译、内存管理",
+      "verified_at": "2026-11-29",
+      "evidence_sources": [
+        "https://github.com/malisper/pgrust"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；性能对比为项目自述，未独立复现。"
     },
     "summary_source": "project_brief"
   },

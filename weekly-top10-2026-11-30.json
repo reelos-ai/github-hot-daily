@@ -44,7 +44,24 @@
       "risk_signal": 6,
       "total": 91
     },
-    "strategic_score": 91
+    "strategic_score": 91,
+    "capability_tags": [
+      "编码技能",
+      "长期记忆",
+      "安全约束"
+    ],
+    "brief_zh": {
+      "summary": "为 Claude Code、Codex 等编码 Agent 提供技能、记忆和安全规则，组织更完整的开发工作流程。",
+      "audience": "希望把 AI 编程助手改造成稳定工程工作流的开发者",
+      "capabilities": "编码技能、长期记忆、安全约束",
+      "risk": "内容覆盖面很广，需要区分可验证的工程能力和方法论包装",
+      "verified_at": "2026-09-23",
+      "evidence_sources": [
+        "https://github.com/affaan-m/ECC"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "alibaba",
@@ -90,7 +107,19 @@
       "risk_signal": 6,
       "total": 91
     },
-    "strategic_score": 91
+    "strategic_score": 91,
+    "capability_tags": [
+      "增量代码审查",
+      "全仓扫描",
+      "行级评论"
+    ],
+    "brief_zh": {
+      "summary": "阿里开源的 AI 代码审查 CLI，结合固定审查流程和 LLM Agent，对 Git 变更生成精确到代码行的审查意见。",
+      "audience": "希望在本地或 CI 中自动审查 Pull Request 的研发团队",
+      "capabilities": "增量代码审查、全仓扫描、行级评论、安全规则、OpenAI 与 Anthropic 模型兼容",
+      "risk": "更强调审查精度而不是召回率，不能替代高风险变更的人工审查"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "a2ui-project",
@@ -136,7 +165,13 @@
       "risk_signal": 6,
       "total": 91
     },
-    "strategic_score": 91
+    "strategic_score": 91,
+    "capability_tags": [
+      "工作区",
+      "大模型应用",
+      "模型推理"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "ChromeDevTools",
@@ -183,7 +218,19 @@
       "risk_signal": 6,
       "total": 91
     },
-    "strategic_score": 91
+    "strategic_score": 91,
+    "capability_tags": [
+      "Chrome 控制",
+      "MCP 服务",
+      "网络调试"
+    ],
+    "brief_zh": {
+      "summary": "Chrome DevTools 官方 MCP 服务，让编码 Agent 控制真实 Chrome，并检查网络、控制台、截图和性能轨迹。",
+      "audience": "需要让编码 Agent 自动复现、调试和验证 Web 应用的前端与测试团队",
+      "capabilities": "Chrome 控制、MCP 服务、网络调试、性能分析、浏览器自动化",
+      "risk": "MCP 客户端可以读取和修改浏览器内容，调试环境不应包含不希望暴露的账号或敏感数据"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "ag-ui-protocol",
@@ -229,7 +276,13 @@
       "risk_signal": 6,
       "total": 91
     },
-    "strategic_score": 91
+    "strategic_score": 91,
+    "capability_tags": [
+      "MCP 集成",
+      "RAG 检索",
+      "开放协议"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "Anil-matcha",
@@ -274,7 +327,22 @@
       "risk_signal": 6,
       "total": 91
     },
-    "strategic_score": 91
+    "strategic_score": 91,
+    "capability_tags": [
+      "图像生成",
+      "视频生成",
+      "自托管"
+    ],
+    "brief_zh": {
+      "summary": "一个可自托管的开源图像与视频生成工作室，仓库说明其聚合多种生成模型，并明确标注为无内容过滤的替代方案。",
+      "capabilities": "图像生成、视频生成、自托管",
+      "verified_at": "2026-11-07",
+      "evidence_sources": [
+        "https://github.com/Anil-matcha/Open-Generative-AI"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description、topics 与 README；模型可用性、内容安全和部署成本未独立验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "zhouxiaoka",
@@ -317,7 +385,22 @@
       "risk_signal": 6,
       "total": 90
     },
-    "strategic_score": 90
+    "strategic_score": 90,
+    "capability_tags": [
+      "AI 视频剪辑",
+      "短视频切片",
+      "字幕生成"
+    ],
+    "brief_zh": {
+      "summary": "一个本地优先的开源 AI 视频剪辑桌面工具，README 声明可把视频、链接或直播流处理为短视频片段，并提供智能重构图、字幕、封面、标题及面向 AI Agent 的内置 MCP。",
+      "capabilities": "AI 视频剪辑、短视频切片、字幕生成、智能重构图、MCP 集成、本地优先",
+      "verified_at": "2026-11-30",
+      "evidence_sources": [
+        "https://github.com/zhouxiaoka/autoclip"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；不同输入源、模型能力和平台发布效果未独立验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "n8n-io",
@@ -361,7 +444,13 @@
       "risk_signal": 6,
       "total": 90
     },
-    "strategic_score": 90
+    "strategic_score": 90,
+    "capability_tags": [
+      "长期记忆",
+      "Memory 组件",
+      "Agent 工具"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "anthropics",
@@ -403,7 +492,24 @@
       "risk_signal": 6,
       "total": 89
     },
-    "strategic_score": 89
+    "strategic_score": 89,
+    "capability_tags": [
+      "Agent 技能包",
+      "技能模板",
+      "任务流程封装"
+    ],
+    "brief_zh": {
+      "summary": "Anthropic 公开的 Agent Skills 示例与规范仓库：每个技能以包含 SKILL.md、脚本和资源的独立目录封装，用于让 Claude 在专门任务中按可复用流程工作。",
+      "audience": "希望为 Claude 或兼容 Agent 设计、学习和复用任务技能包的开发者与平台团队",
+      "capabilities": "Agent Skills、技能模板、任务流程封装、文档与开发技能示例",
+      "risk": "仓库明确说明示例用于演示和教育；具体技能的行为及其在不同环境中的可靠性仍需单独测试。",
+      "verified_at": "2026-11-08",
+      "evidence_sources": [
+        "https://github.com/anthropics/skills"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 agent-skills topic；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "coreyhaines31",
@@ -445,6 +551,21 @@
       "risk_signal": 6,
       "total": 89
     },
-    "strategic_score": 89
+    "strategic_score": 89,
+    "capability_tags": [
+      "营销技能",
+      "转化优化",
+      "搜索优化"
+    ],
+    "brief_zh": {
+      "summary": "为编码 Agent 提供营销技能库，覆盖转化优化、文案、搜索优化、分析和增长工作流。",
+      "capabilities": "营销技能、转化优化、搜索优化",
+      "verified_at": "2026-09-07",
+      "evidence_sources": [
+        "https://github.com/coreyhaines31/marketingskills"
+      ],
+      "evidence_note": "依据本日抓取的 README 与 description；未做功能运行验证。"
+    },
+    "summary_source": "project_brief"
   }
 ]
