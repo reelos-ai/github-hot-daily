@@ -67,7 +67,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "计算机操作",
+      "命令行界面",
+      "MCP 集成"
+    ],
+    "brief_zh": {
+      "summary": "一个供 AI Agent 操作桌面环境的命令行工具，仓库将其定位为 computer use CLI。",
+      "capabilities": "计算机操作、命令行界面、MCP 集成",
+      "verified_at": "2026-11-04",
+      "evidence_sources": [
+        "https://github.com/vercel-labs/agent-desktop"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description、topics 与 README；未在真实桌面环境执行自动化任务。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "pbakaus",
@@ -132,7 +147,19 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "设计语言",
+      "界面规范",
+      "AI 生成 UI 约束"
+    ],
+    "brief_zh": {
+      "summary": "一套专门为 AI harness 准备的设计语言，目标是让 Agent 生成的界面更统一、更耐看，也更容易落地到产品。",
+      "audience": "正在用 AI 生成前端界面，并希望提升设计一致性和可交付性的团队",
+      "capabilities": "设计语言、界面规范、AI 生成 UI 约束、视觉一致性、前端落地参考",
+      "risk": "更像设计方法和规范层资产，真正效果取决于是否能被不同模型和团队稳定执行"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "heygen-com",
@@ -213,7 +240,19 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "HTML 渲染视频",
+      "Agent 视频工作流",
+      "模板化动画"
+    ],
+    "brief_zh": {
+      "summary": "一个让 Agent 直接用 HTML 驱动视频生成的开源引擎，把时间轴、动画和渲染流程压缩成更轻量的可编排接口。",
+      "audience": "想把脚本、模板和 Agent 工作流直接连接到视频渲染环节的内容自动化团队与开发者",
+      "capabilities": "HTML 渲染视频、Agent 视频工作流、模板化动画、自动化出片、轻量视频运行时",
+      "risk": "项目仍偏新，复杂动画能力、工程稳定性和大规模渲染体验还需要通过真实生产场景检验"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "thedotmack",
@@ -294,7 +333,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "长期记忆",
+      "跨会话上下文",
+      "Agent 集成"
+    ],
+    "brief_zh": {
+      "summary": "为 Claude Code、Codex 等 Agent 保存跨会话上下文：记录会话活动、用 AI 压缩，并在后续会话注入相关信息。",
+      "capabilities": "长期记忆、跨会话上下文、Agent 集成",
+      "verified_at": "2026-11-03",
+      "evidence_sources": [
+        "https://github.com/thedotmack/claude-mem"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description 与 topics；未运行或验证记忆质量。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "remotion-dev",
@@ -355,7 +409,19 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "代码生成视频",
+      "批量渲染",
+      "React 视频模板"
+    ],
+    "brief_zh": {
+      "summary": "一个用 React 代码生成和批量渲染视频的开源框架，覆盖 Agent 驱动创作、交互编辑和自动化出片。",
+      "audience": "需要把数据、模板和代码组合成视频工作流的前端团队与内容自动化开发者",
+      "capabilities": "代码生成视频、批量渲染、React 视频模板、交互编辑、自动化内容生产",
+      "risk": "工程能力强但门槛不低，真正交付效率取决于模板管理、渲染基础设施和团队前端能力"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "jub0t",
@@ -423,7 +489,24 @@
       "risk_signal": 10,
       "total": 96
     },
-    "strategic_score": 96
+    "strategic_score": 96,
+    "capability_tags": [
+      "本地优先",
+      "跨平台视频剪辑",
+      "开源 CapCut 替代"
+    ],
+    "brief_zh": {
+      "summary": "一个免费、开源、local-first 的跨平台视频剪辑应用，定位为 CapCut 的替代方案。",
+      "audience": "希望在本机完成跨平台视频剪辑、避免依赖闭源云端编辑器的创作者和开发者",
+      "capabilities": "本地优先、跨平台视频剪辑、开源 CapCut 替代",
+      "risk": "功能完整度、编解码兼容性、性能和导出稳定性需按实际素材与设备单独验证。",
+      "verified_at": "2026-10-30",
+      "evidence_sources": [
+        "https://github.com/jub0t/Concat"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未导入真实项目或进行剪辑测试。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "D4Vinci",
@@ -501,7 +584,22 @@
       "risk_signal": 6,
       "total": 95
     },
-    "strategic_score": 95
+    "strategic_score": 95,
+    "capability_tags": [
+      "网页抓取",
+      "数据提取",
+      "MCP 服务"
+    ],
+    "brief_zh": {
+      "summary": "一个从单次请求到大规模爬取都覆盖的 Web 抓取框架。",
+      "capabilities": "网页抓取、数据提取、MCP 服务",
+      "verified_at": "2026-11-03",
+      "evidence_sources": [
+        "https://github.com/D4Vinci/Scrapling"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description 与 topics；未针对目标网站验证反爬与抓取成功率。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "vercel-labs",
@@ -556,7 +654,22 @@
       "risk_signal": 8,
       "total": 95
     },
-    "strategic_score": 95
+    "strategic_score": 95,
+    "capability_tags": [
+      "浏览器自动化",
+      "终端 CLI",
+      "Memory 组件"
+    ],
+    "brief_zh": {
+      "summary": "Vercel Labs 的浏览器自动化 CLI，供 AI Agent 从终端读取页面无障碍树并执行页面操作。",
+      "capabilities": "浏览器自动化、Agent 工具、终端 CLI",
+      "verified_at": "2026-11-07",
+      "evidence_sources": [
+        "https://github.com/vercel-labs/agent-browser"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description 与 README；未在目标网站验证兼容性、权限边界或自动化成功率。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "xerj-org",
@@ -635,7 +748,13 @@
       "risk_signal": 8,
       "total": 95
     },
-    "strategic_score": 95
+    "strategic_score": 95,
+    "capability_tags": [
+      "长期记忆",
+      "MCP 集成",
+      "RAG 检索"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "AgriciDaniel",
@@ -704,6 +823,23 @@
       "risk_signal": 8,
       "total": 93
     },
-    "strategic_score": 93
+    "strategic_score": 93,
+    "capability_tags": [
+      "SEO 审计",
+      "Claude Code 技能",
+      "并行 Agent"
+    ],
+    "brief_zh": {
+      "summary": "面向 Claude Code 的开源 SEO 审计技能包：用多个专长 Agent 检查技术 SEO、内容质量、结构化数据、AI 搜索可见性、本地与电商 SEO，并输出按优先级排列的行动建议。",
+      "audience": "希望在 Claude Code 中自动完成网站 SEO 诊断与优化规划的内容、增长和开发团队",
+      "capabilities": "SEO 审计、Claude Code 技能、并行 Agent、结构化数据检查、AI 搜索可见性、报告生成",
+      "risk": "README 中的效果案例来自项目自述；搜索排名与 AI 引用受站点内容、外部链接和搜索平台变化影响，不能由工具输出直接保证。",
+      "verified_at": "2026-10-26",
+      "evidence_sources": [
+        "https://github.com/AgriciDaniel/claude-seo"
+      ],
+      "evidence_note": "依据本次抓取的 README、topics 与仓库 description；未对真实网站执行审计。"
+    },
+    "summary_source": "project_brief"
   }
 ]
