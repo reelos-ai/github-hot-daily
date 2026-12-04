@@ -1548,5 +1548,12 @@
     "verified_at": "2026-11-30",
     "evidence_sources": ["https://github.com/HKUDS/CLI-Anything"],
     "evidence_note": "依据本次抓取的 README 与仓库 description；各软件适配的完备性、安装环境和实际 Agent 成功率未独立验证。"
+  },
+  "Infisical/infisical": {
+    "summary": "一个开源安全基础设施平台，用于集中管理密钥、证书、特权访问与 AI Agent 访问；README 列出多环境密钥版本管理、轮换、同步、动态凭据和泄露扫描等能力。",
+    "capabilities": "密钥管理、证书管理、特权访问、AI Agent 访问、密钥轮换、密钥扫描、自托管",
+    "verified_at": "2026-12-05",
+    "evidence_sources": ["https://github.com/Infisical/infisical"],
+    "evidence_note": "依据本次抓取的 README 与仓库 description；GitHub API metadata 因限流或权限限制未取得，未独立验证各集成和生产环境能力。"
   }
 }
