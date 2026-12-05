@@ -1549,6 +1549,15 @@
     "evidence_sources": ["https://github.com/HKUDS/CLI-Anything"],
     "evidence_note": "依据本次抓取的 README 与仓库 description；各软件适配的完备性、安装环境和实际 Agent 成功率未独立验证。"
   },
+  "dmtrKovalenko/fframes": {
+    "summary": "一个用 Rust 编写的代码驱动视频渲染框架；README 说明它以 SVG 帧树、时间线和实时预览组织视频，并面向 AI Agent 的快速迭代工作流。",
+    "audience": "需要用代码或 AI Agent 批量制作动态视频、产品演示和数据叙事内容的创作者与工程团队",
+    "capabilities": "代码驱动视频、SVG 帧渲染、时间线动画、实时预览、GPU 图形、AI Agent 工作流",
+    "risk": "README 中关于渲染速度的比较来自项目自身表述；实际性能、硬件兼容性、渲染稳定性和生产工作流仍需独立验证。",
+    "verified_at": "2026-12-06",
+    "evidence_sources": ["https://github.com/dmtrKovalenko/fframes"],
+    "evidence_note": "依据本次抓取的 README、仓库 description、topics 和 GitHub metadata；未独立复现性能声明。"
+  },
   "Infisical/infisical": {
     "summary": "一个开源安全基础设施平台，用于集中管理密钥、证书、特权访问与 AI Agent 访问；README 列出多环境密钥版本管理、轮换、同步、动态凭据和泄露扫描等能力。",
     "capabilities": "密钥管理、证书管理、特权访问、AI Agent 访问、密钥轮换、密钥扫描、自托管",
