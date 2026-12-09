@@ -104,6 +104,17 @@
     ],
     "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
   },
+  "hindsightai/hindsight": {
+    "summary": "一个让 Agent 在长期交互中学习而不只是回忆对话的记忆系统，提供 retain、recall、reflect 三类操作，并支持 MCP 与多种 LLM 接入。",
+    "audience": "需要为 Agent 增加长期记忆、持续学习和上下文管理能力的开发者与平台团队",
+    "capabilities": "长期记忆、Agent 学习、MCP 集成、多模型接入",
+    "risk": "README 的基准和生产使用表述主要来自项目方；实际准确率、延迟、成本与数据治理边界仍需结合具体部署验证。",
+    "verified_at": "2026-12-10",
+    "evidence_sources": [
+      "https://github.com/hindsightai/hindsight"
+    ],
+    "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；未进行功能运行验证。"
+  },
   "cactus-compute/needle": {
     "summary": "一个面向手机、可穿戴设备和机器人等小设备的超轻量基础模型，把工具调用、结构化抽取和低内存推理压缩进单个 14MB 二进制。",
     "audience": "需要在边缘设备、本地硬件或超低内存环境运行 AI 能力的开发者和设备团队",
