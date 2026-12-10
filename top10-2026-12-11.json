@@ -1,0 +1,842 @@
+[
+  {
+    "owner": "hindsightai",
+    "name": "hindsight",
+    "full_name": "hindsightai/hindsight",
+    "url": "https://github.com/hindsightai/hindsight",
+    "description": "Hindsight: Agent Memory That Learns",
+    "language": "Python",
+    "total_stars": 69600,
+    "forks": 8436,
+    "stars_this_period": 2236,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "python"
+    ],
+    "metadata": {
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai-memory",
+        "memory"
+      ],
+      "license": "MIT",
+      "open_issues": 204,
+      "created_at": "2025-10-30T11:49:48Z",
+      "pushed_at": "2026-12-10T21:12:34Z",
+      "homepage": "https://hindsight.ai/oss",
+      "default_branch": "main",
+      "forks": 8436,
+      "watchers": 132,
+      "archived": false,
+      "size_kb": 879749
+    },
+    "readme_content": "<div align=\"center\">\n\n![Hindsight Banner](./hindsight-docs/static/img/hindsight-github-banner.png)\n\n[Documentation](https://hindsight.ai/oss) • [Integrations](https://hindsight.ai/oss/integrations) • [Cookbook](https://hindsight.ai/oss/cookbook) • [Benchmarks](https://benchmarks.hindsight.ai/) • [Paper](https://arxiv.org/abs/2512.12818) • [Hindsight Cloud](https://ui.hindsight.ai)\n\n[![Release](https://github.com/hindsightai/hindsight/actions/workflows/release.yml/badge.svg)](https://github.com/hindsightai/hindsight/actions/workflows/release.yml)\n[![Version](https://img.shields.io/pypi/v/hindsight-api?logo=python&logoColor=white&label=version&color=blue)](https://pypi.org/project/hindsight-api/)\n[![PyPI Downloads](https://img.shields.io/pypi/dm/hindsight-client?logo=pypi&logoColor=white&label=PyPI&color=blue)](https://pypi.org/project/hindsight-client/)\n[![NPM Downloads](https://img.shields.io/npm/dm/%40vectorize-io%2Fhindsight-client?logo=npm&logoColor=white&label=NPM&color=blue)](https://www.npmjs.com/package/@vectorize-io/hindsight-client)\n[![Slack Community](https://img.shields.io/badge/Slack-Join%20Community-4A154B?logo=slack)](https://hindsight.ai/slack)\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)\n<br/>\n<p align=\"center\">\n <a href=\"https://www.star-history.com/hindsightai/hindsight\"><img src=\"https://api.star-history.com/badge?repo=hindsightai/hindsight&type=rank\" alt=\"Star History Rank\" /> <img src=\"https://api.star-history.com/badge?repo=vectorize-io/hindsight&type=trending\" alt=\"GitHub Trending Repository of the Day\" /></a>\n</p>\n\n</div>\n\n---\n\n## What is Hindsight?\n\nHindsight™ is an agent memory system built to create smarter agents that learn over time. Most agent memory systems focus on recalling conversation history. Hindsight is focused on making agents that learn, not just remember.\n\n<video src=\"https://github.com/user-attachments/assets/48eb6efa-01b9-48eb-8ca4-8ef27ead2059\" controls></video>\n\nIt eliminates the shortcomings of alternative techniques such as RAG and knowledge graph and delivers state-of-the-art performance on long term memory tasks.\n\n> 🆕 **[Vectorize is now Hindsight AI](https://hindsight.ai/blog/vectorize-is-now-hindsight-ai)**: the company behind Hindsight now goes by its name, at [hindsight.ai](https://hindsight.ai). The project stays MIT licensed, now at [github.com/hindsightai](https://github.com/hindsightai). [Read the announcement →](https://hindsight.ai/blog/vectorize-is-now-hindsight-ai)\n\n**Contents**\n\n- [Memory Performance & Accuracy](#memory-performance--accuracy)\n- [Quick Start](#quick-start) — [server](#1-start-a-server) · [clients](#2-connect-a-client) · [platforms](#supported-platforms) · [embedded](#python-embedded-no-server-required)\n- [Adding Hindsight to Your Agent](#adding-hindsight-to-your-agent) — [LLM Wrapper](#llm-wrapper-2-lines-of-code) · [integrations](#integrations) · [coding agents](#coding-agents) · [MCP](#mcp-server)\n- [Core Concepts](#core-concepts) — [memory types](#memory-types) · [retain / recall / reflect](#the-three-operations) · [observations](#observations) · [mental models & pages](#mental-models--pages) · [decision models](#decision-models) · [banks](#memory-banks)\n- [Use Cases](#use-cases)\n- [Running in Production](#running-in-production)\n- [Resources](#resources)\n\n---\n\n## Memory Performance & Accuracy\n\nHindsight is the most accurate agent memory system ever tested according to benchmark performance. It has achieved state-of-the-art performance on the LongMemEval benchmark, widely used to assess memory system performance across a variety of conversational AI scenarios. The current reported performance of Hindsight and other agent memory solutions as of January 2026 is shown here:\n\n![Overview](./hindsight-docs/static/img/hindsight-benchmarks.png)\n\n> Live, continuously updated results — including per-model accuracy, latency and cost — are published at [benchmarks.hindsight.ai](https://benchmarks.hindsight.ai/).\n\nThe benchmark performance data for Hindsight has been independently reproduced by research collaborators at the Virginia Tech [Sanghani Center for Artificial Intelligence and Data Analytics](https://sanghani.cs.vt.edu/) and The Washington Post. Other scores are self-reported by software vendors.\n\nHindsight is being used in production at Fortune 500 enterprises and by a growing number of AI startups.\n\n---\n\n> 🤖 **Using a coding agent?** Install the Hindsight documentation skill for instant access to docs while you code:\n> ```bash\n> npx skills add https://github.com/hindsightai/hindsight --skill hindsight-docs\n> ```\n> Works with Claude Code, Cursor, and other AI coding assistants.\n\n---\n\n## Quick Start\n\n### 1. Start a server\n\n#### Docker (recommended)\n\n```bash\nexport OPENAI_API_KEY=sk-xxx\n\ndocker run -it --pull always --name hindsight --restart unless-stopped -p 8888:8888 -p 9999:9999 \\\n  -e HINDSIGHT_API_LLM_API_KEY=$OPENAI_API_KEY \\\n  -v hindsight-data:/home/hindsight/.pg0 \\\n  images.hindsight.ai/hindsight:latest\n```\n\n>API: http://localhost:8888\n>UI: http://localhost:9999\n\nHindsight works with **25+ LLM providers** via `HINDSIGHT_API_LLM_PROVIDER` — hosted (`openai`, `anthropic`, `gemini`, `groq`, `bedrock`, `vertexai`, `minimax`, `deepseek`, `atlas`, `meta`, …), fully local (`ollama`, `lmstudio`, `llamacpp`), any OpenAI-compatible endpoint, and gateways (`litellm`, `litellmrouter`) that reach the rest. Existing subscriptions work too: `openai-codex` (ChatGPT Plus/Pro), `claude-code` (Claude Pro/Max), `cursor` (Cursor) and `github-copilot` (GitHub Copilot) need no API key. See [supported models](https://hindsight.ai/oss/developer/models).\n\n#### Docker (external PostgreSQL)\n\n```bash\nexport OPENAI_API_KEY=sk-xxx\nexport HINDSIGHT_DB_PASSWORD=choose-a-password\ncd docker/docker-compose\ndocker compose up\n```\n\n> Oracle AI Database is also supported for enterprise deployments with full feature parity. See the [storage documentation](https://hindsight.ai/oss/developer/storage) for details.\n\n#### Bare metal (pip)\n\n```bash\npip install hindsight-api\nexport HINDSIGHT_API_LLM_API_KEY=sk-xxx\n\nhindsight-api\n```\n\n#### Kubernetes (Helm)\n\n```bash\nhelm install hindsight oci://images.hindsight.ai/charts/hindsight \\\n  --set api.llm.provider=openai \\\n  --set api.llm.apiKey=sk-xxx \\\n  --set postgresql.enabled=true\n```\n\n#### Managed (no server)\n\n[Hindsight Cloud](https://hindsight.ai/pricing) is the hosted option: managed infrastructure that scales automatically, plus a dashboard, backups, team collaboration and a 99.9% uptime SLA. Billing is usage-based with free credits to start — no fixed monthly or per-seat fee. Point any client at `https://api.hindsight.ai` with your API key and skip the deployment entirely.\n\n[Compare self-hosted, Cloud and Enterprise →](https://hindsight.ai/pricing) · [Sign up →](https://ui.hindsight.ai)\n\nAll options, including Windows and air-gapped setups, are covered in the [installation guide](https://hindsight.ai/oss/developer/installation).\n\n### 2. Connect a client\n\n```bash\npip install hindsight-client -U                                  # Python\nnpm install @vectorize-io/hindsight-client                        # Node.js / TypeScript\ngo get github.com/vectorize-io/hindsight/hindsight-clients/go     # Go\ncurl -fsSL https://hindsight.ai/get-cli | bash          # CLI\n```\n\n#### Python\n\n```python\nfrom hindsight_client import Hindsight\n\nclient = Hindsight(base_url=\"http://localhost:8888\")\n\n# Retain: Store information\nclient.retain(bank_id=\"my-bank\", content=\"Alice works at Google as a software engineer\")\n\n# Recall: Search memories\nclient.recall(bank_id=\"my-bank\", query=\"What does Alice do?\")\n\n# Reflect: Generate disposition-aware response\nclient.reflect(bank_id=\"my-bank\", query=\"Tell me about Alice\")\n```\n\n#### Node.js / TypeScript\n\n```javascript\nconst { HindsightClient } = require('@vectorize-io/hindsight-client');\n\nconst main = async () => {\n  const client = new HindsightClient({ baseUrl: 'http://localhost:8888' });\n\n  await client.retain('my-bank', 'Alice loves hiking in Yosemite');\n\n  const results = await client.recall('my-bank', 'What does Alice like?');\n  console.log(results);\n}\n\nmain();\n```\n\nFull reference: [Python](https://hindsight.ai/oss/sdks/python) · [Node.js](https://hindsight.ai/oss/sdks/nodejs) · [Go](https://hindsight.ai/oss/sdks/go) · [CLI](https://hindsight.ai/oss/sdks/cli) · [REST API](https://hindsight.ai/oss/api-reference)\n\n### Supported Platforms\n\n| Platform | Docker | Bare Metal (pip) | Embedded DB (pg0) |\n|----------|--------|------------------|--------------------|\n| **Linux** (x86_64, ARM64) | ✅ | ✅ | ✅ |\n| **macOS** (Apple Silicon / arm64) | ✅ | ✅ | ✅ |\n| **macOS** (Intel / x86_64) | ✅ | ⚠️ | ✅ |\n| **Windows** (x86_64) | ✅ | ✅ | ✅ |\n\n⚠️ Intel Macs: use `hindsight-all-slim` — see the [installation guide](https://hindsight.ai/oss/developer/installation#supported-platforms) for details.\n\n### Python Embedded (no server required)\n\n```bash\npip install hindsight-all -U\n```\n\nOn Intel (x86_64) Macs, install `hindsight-all-slim` instead — see [Supported Platforms](#supported-platforms).\n\n```python\nimport os\nfrom hindsight import HindsightServer, HindsightClient\n\nwith HindsightServer(\n    llm_provider=\"openai\",\n    llm_model=\"gpt-6-luna\",\n    llm_api_key=os.environ[\"OPENAI_API_KEY\"]\n) as server:\n    client = HindsightClient(base_url=server.url)\n    client.retain(bank_id=\"my-bank\", content=\"Alice works at Google\")\n    results = client.recall(bank_id=\"my-bank\", query=\"Where does Alice work?\")\n```\n\nA [Node.js equivalent](https://hindsight.ai/oss/sdks/hindsight-all-npm) and a [daemon CLI](https://hindsight.ai/oss/sdks/embed) are also available.\n\n---\n\n## Adding Hindsight to Your Agent\n\n### LLM Wrapper (2 lines of code)\n\nThe easiest way to add memory to an existing agent is the LLM Wrapper. Swap your LLM client for a wrapped one — memories are then stored and retrieved automatically on every call, with no other changes to your code.\n\n```bash\npip install hindsight-litellm\n```\n\n```python\nfrom openai import OpenAI\nfrom hindsight_litellm import wrap_openai\n\n# Wrap your existing LLM client and you're done.\n# Defaults to Hindsight Cloud; pass hindsight_api_url for a self-hosted server.\nclient = wrap_openai(\n    OpenAI(),\n    bank_id=\"user-123\",\n    hindsight_api_url=\"http://localhost:8888\",\n)\n\n# Hindsight recalls relevant memories before the call\n# and retains the conversation after it.\nresponse = client.chat.completions.create(\n    model=\"gpt-6-luna\",\n    messages=[{\"role\": \"user\", \"content\": \"What do you know about me?\"}],\n)\n```\n\n`wrap_anthropic()` does the same for the Anthropic SDK, and every setting — bank, recall budget, fact types, reflect instead of recall — can be overridden per call with `hindsight_*` kwargs. LiteLLM sits underneath, so the same integration covers **100+ models**. See the [LiteLLM integration](https://hindsight.ai/oss/sdks/integrations/litellm).\n\nIf you need explicit control over *when* memories are stored and recalled, use the [SDKs or REST API](#2-connect-a-client) directly instead.\n\n### Integrations\n\n**60+ integrations** — most need no code changes.\n\n| | |\n|---|---|\n| **Coding agents** | [Claude Code](https://hindsight.ai/oss/sdks/integrations/claude-code) · [Codex](https://hindsight.ai/oss/sdks/integrations/codex) · [Cursor](https://hindsight.ai/oss/sdks/integrations/cursor) · [GitHub Copilot](https://hindsight.ai/oss/sdks/integrations/github-copilot) · [opencode](https://hindsight.ai/oss/sdks/integrations/opencode) · [Cline](https://hindsight.ai/oss/sdks/integrations/cline) · [Aider](https://hindsight.ai/oss/sdks/integrations/aider) · [Zed](https://hindsight.ai/oss/sdks/integrations/zed) · [Continue](https://hindsight.ai/oss/sdks/integrations/continue) · [Roo Code](https://hindsight.ai/oss/sdks/integrations/roo-code) · [OpenHands](https://hindsight.ai/oss/sdks/integrations/openhands) |\n| **Agent frameworks** | [LangGraph / LangChain](https://hindsight.ai/oss/sdks/integrations/langgraph) · [LlamaIndex]",
+    "manifest_file": "pyproject.toml",
+    "manifest_content": "[tool.uv.workspace]\nmembers = [\"hindsight-all\", \"hindsight-api\", \"hindsight-api-slim\", \"hindsight-all-slim\", \"hindsight-dev\", \"hindsight-mcp-server\", \"hindsight-clients/python\", \"hindsight-embed\"]\n\n[tool.uv]\n# Allow uv to search all configured indexes for packages, not just the first one\n# This prevents dependency resolution failures when using pytorch index + PyPI\nindex-strategy = \"unsafe-best-match\"\ndev-dependencies = []\n# magika 0.6.x (pinned by every markitdown release) caps onnxruntime<=1.20.1 on\n# win32 only, but the universal lock applied that cap everywhere, and 1.20.1 has\n# no cp314 wheels. This forks onnxruntime per platform. Drop it once markitdown\n# allows magika 1.x.\nconstraint-dependencies = [\"onnxruntime>=1.24.1; sys_platform != 'win32'\"]\n# filelock<=4.2.0 is flagged; the resolver would otherwise keep a 3.x filelock\n# (it only upgrades on request), so pin the patched 4.x line. litellm>=1.109.0\n# allows filelock<5, so this no longer conflicts with litellm metadata.\noverride-dependencies = [\"filelock>=4.2.1\"]\n",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "memory",
+      "mcp",
+      "rag",
+      "runtime",
+      "workspace",
+      "llm",
+      "eval",
+      "workflow",
+      "vector"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "pyproject.toml"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 97
+    },
+    "strategic_score": 97,
+    "capability_tags": [
+      "长期记忆",
+      "Agent 学习",
+      "MCP 集成"
+    ],
+    "brief_zh": {
+      "summary": "一个让 Agent 在长期交互中学习而不只是回忆对话的记忆系统，提供 retain、recall、reflect 三类操作，并支持 MCP 与多种 LLM 接入。",
+      "audience": "需要为 Agent 增加长期记忆、持续学习和上下文管理能力的开发者与平台团队",
+      "capabilities": "长期记忆、Agent 学习、MCP 集成、多模型接入",
+      "risk": "README 的基准和生产使用表述主要来自项目方；实际准确率、延迟、成本与数据治理边界仍需结合具体部署验证。",
+      "verified_at": "2026-12-10",
+      "evidence_sources": [
+        "https://github.com/hindsightai/hindsight"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "langbot-app",
+    "name": "LangBot",
+    "full_name": "langbot-app/LangBot",
+    "url": "https://github.com/langbot-app/LangBot",
+    "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+    "language": "Python",
+    "total_stars": 21644,
+    "forks": 2032,
+    "stars_this_period": 845,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "python"
+    ],
+    "metadata": {
+      "topics": [
+        "agent",
+        "coze",
+        "deepseek",
+        "dify",
+        "dingtalk",
+        "discord",
+        "feishu",
+        "kook",
+        "langbot",
+        "lark",
+        "line",
+        "llm",
+        "n8n",
+        "ollama",
+        "openai",
+        "plugins",
+        "qq",
+        "rag",
+        "telegram",
+        "wechat"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 67,
+      "created_at": "2022-12-07T08:48:02Z",
+      "pushed_at": "2026-12-10T20:33:39Z",
+      "homepage": "https://space.langbot.app/cloud",
+      "default_branch": "master",
+      "forks": 2032,
+      "watchers": 231,
+      "archived": false,
+      "size_kb": 173684
+    },
+    "readme_content": "<p align=\"center\">\n<a href=\"https://langbot.app\">\n<img width=\"130\" src=\"res/logo-blue.png\" alt=\"LangBot\"/>\n</a>\n\n<div align=\"center\">\n\n<a href=\"https://www.producthunt.com/products/langbot/launches/langbot?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-langbot\" target=\"_blank\" rel=\"noopener noreferrer\"><img alt=\"LangBot - Easy-to-use global IM bot platform designed for the LLM era | Product Hunt\" width=\"250\" height=\"54\" src=\"https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=979554&amp;theme=light&amp;t=1782822143403\"></a>\n\n<h3>AI agents that work in your chats.</h3>\n<h4>Bring AI assistants into Slack, Discord, Telegram, WeChat, QQ, Lark and other chat apps to look after your community, take routine work off your team and answer customer questions. Open source: host it yourself or use it online.</h4>\n\nEnglish / [简体中文](README_CN.md) / [繁體中文](README_TW.md) / [日本語](README_JP.md) / [Español](README_ES.md) / [Français](README_FR.md) / [한국어](README_KO.md) / [Русский](README_RU.md) / [Tiếng Việt](README_VI.md)\n\n[![Discord](https://img.shields.io/discord/1335141740050649118?logo=discord&labelColor=%20%235462eb&logoColor=%20%23f5f5f5&color=%20%235462eb)](https://discord.gg/wdNEHETs87)\n[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/langbot-app/LangBot)\n[![GitHub release (latest by date)](https://img.shields.io/github/v/release/langbot-app/LangBot)](https://github.com/langbot-app/LangBot/releases/latest)\n[![GitHub stars](https://img.shields.io/github/stars/langbot-app/LangBot?style=social)](https://github.com/langbot-app/LangBot/stargazers)\n\n<a href=\"https://langbot.app\">Website</a> ｜\n<a href=\"https://langbot.app/docs/en/insight/guide\">Docs</a> ｜\n<a href=\"https://cloud.langbot.app\">Use Online</a> ｜\n<a href=\"https://space.langbot.app/market\">Extension Marketplace</a> ｜\n<a href=\"https://langbot.featurebase.app/roadmap\">Roadmap</a>\n\n</div>\n\n</p>\n\n---\n\n<p align=\"center\">\n<img src=\"res/langbot-overview.png\" alt=\"LangBot web dashboard showing the workflow editor, live debug chat, monitoring, and model settings\" width=\"720\"/>\n</p>\n\n## What LangBot Can Do\n\n- **Look after your community**: Answer questions, join discussions and help keep order in Discord, Telegram or QQ groups. When new members ask where to begin, the bot replies using your community docs. See [deploy a multi-platform AI bot in 5 minutes](https://langbot.app/en/blog/deploy-ai-bot-in-5-minutes/) and [connect DeepSeek to WeChat, Discord, and Telegram](https://langbot.app/en/blog/connect-deepseek-to-wechat/).\n- **Help your team**: Connect to Slack, Lark, DingTalk or WeCom so teammates can search internal docs, summarize discussions or handle routine requests inside chat. Already built an agent in Dify? Connect it straight to your channels by following [run a Dify Agent in Discord, Telegram, and Slack](https://langbot.app/en/blog/dify-agent-discord-telegram-slack/).\n- **Automate routine tasks**: Run scheduled reminders, event sign-ups and alert forwarding as workflows triggered by time or platform events. You can connect existing n8n flows or build steps on LangBot's visual canvas; see [build an n8n-powered chatbot](https://langbot.app/en/blog/n8n-multi-platform-ai-chatbot/).\n- **Answer customer questions**: Put your product guides, FAQs and pricing into a knowledge base so the bot answers common questions in WeCom customer service or a WeChat Official Account.\n\n---\n\n## Quick Start\n\nGetting started takes three steps: pick a chat app, choose an AI, and send a test message.\n\n### LangBot Cloud (Recommended)\n\n[![Deploy on LangBot Cloud](res/langbot-cloud.svg)](https://cloud.langbot.app)\n\n[cloud.langbot.app](https://cloud.langbot.app)\n\nNo code to write and no server to rent. The free tier includes LangBot Models so you do not need your own API key, and platforms like QQ connect with a QR scan.\n\n### One-Line Self-Hosting\n\nmacOS / Linux:\n\n```bash\ncurl -fsSL https://langbot.app/install.sh | bash\n```\n\nWindows (PowerShell):\n\n```powershell\nirm https://langbot.app/install.ps1 | iex\n```\n\nThis installs [lbctl](https://github.com/langbot-app/langbot-cli), the LangBot CLI, and starts LangBot natively (Python is set up automatically) or with Docker. No admin rights are required. When it finishes, open `http://localhost:5300`. Run `lbctl upgrade` whenever you want to update.\n\n### Docker Compose\n\n```bash\ngit clone https://github.com/langbot-app/LangBot\ncd LangBot/docker\ndocker compose --profile all up -d\n```\n\n### More Deployment Options\n\n[![Deploy on Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/en-US/templates/ZKTBDH)\n[![Deploy on Railway](https://railway.com/button.svg)](https://railway.app/template/yRrAyL?referralCode=vogKPF)\n\nSee the docs for [Docker](https://langbot.app/docs/en/deploy/langbot/docker) · [Manual](https://langbot.app/docs/en/deploy/langbot/manual) · [BTPanel](https://langbot.app/docs/en/deploy/langbot/one-click/bt) · [Kubernetes](https://langbot.app/docs/en/deploy/langbot/kubernetes)\n\n---\n\n## Stay Updated\n\nClick Star and Watch in the top-right corner of the [repository](https://github.com/langbot-app/LangBot) to follow new releases and updates.\n\n![star gif](https://langbot.app/star.gif)\n\n---\n\n## Supported Chat Apps\n\n### Officially Maintained\n\n| Platform | Notes |\n|---|---|\n| Discord | Official support |\n| Telegram | Official support |\n| Slack | Official support |\n| LINE | Official support |\n| QQ | Personal account and Official Bot (channels, DMs, group chats) |\n| WeChat | Personal WeChat and Official Account |\n| WeCom | App messages, Customer Service, AI Bot |\n| Lark | Official support |\n| DingTalk | Official support |\n\n### Community Maintained\n\nThese adapters are maintained by the community and sit outside official testing coverage:\n\n- **KOOK**\n- **Matrix** (can bridge to Signal, WhatsApp and more)\n- **Mattermost**\n- **Satori**\n\nFor per-platform details such as streaming and media support, see [Platform Features](https://langbot.app/docs/en/insight/platform-features).\n\n---\n\n## Supported AI Models and Tools\n\nConnect major cloud models including OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen / Alibaba Cloud Bailian, Zhipu, Moonshot and xAI, or run local models through Ollama and LM Studio. You can also plug in existing apps from Dify, Coze, n8n and Langflow, and connect external tools over MCP.\n\nSee the full list of supported providers in the [documentation](https://langbot.app/docs/en/insight/features).\n\n---\n\n## Capabilities\n\n- **In the chat apps people already use**: Nobody has to switch tools or install a new app, and you manage all chat apps from one dashboard.\n- **Works with the AI you already have**: Choose a model directly, connect an existing Dify, Coze or n8n app, or load your own documents into a knowledge base.\n- **Workflows for repeatable tasks**: Tell the Workspace assistant what you want to automate, and it builds the flow on the canvas, runs a test and enables it after you confirm.\n\nConversations support multi-turn context, tool calling, images and files, streaming responses and an isolated code sandbox. You manage bots, processors (Chat / Agent / Workflow) and knowledge bases from the web dashboard without editing config files by hand, and invite teammates to collaborate. To add more capabilities, install plugins, MCP servers and Skills from the [extension marketplace](https://space.langbot.app/market), or write your own plugin. More details are in [Features](https://langbot.app/docs/en/insight/features).\n\n### Built for Business and Team Operations\n\n- **Reliable runtime**: Exception handling, rate limiting, access control and sensitive-word filtering.\n- **Observability**: Message history, model call logs, usage and success-rate monitoring, and alerts.\n- **Role-based collaboration**: Multi-user workspaces with fixed roles (configuration, daily operations, read-only) and member invitations, so nobody has to share an admin password.\n- **Data export**: Authorized members can export message records, model call logs and user feedback to CSV.\n- **Open source and support**: Licensed under Apache 2.0 for commercial use, with enterprise support available when your team needs direct backing.\n\n---\n\n## Let AI Agents Deploy and Manage LangBot\n\nIf you use coding agents such as Claude Code, Codex or Cursor, copy this prompt so the agent can install, configure and verify LangBot for you:\n\n```text\nRead https://langbot.app/llms.txt first and follow its official guidance to help me deploy and use LangBot, install the LangBot CLI, and configure and manage my instance with the CLI. Adapt to my goals and environment, reuse an existing instance when possible, and verify a real message and reply on my target chat app. Reply in English.\n```\n\nThe repository and tooling also expose structured interfaces for agents:\n\n- **Built-in MCP Server**: Exposes an `/mcp` endpoint authenticated with an API key (configured under **API & MCP** in the web dashboard) for managing bots, processors, plugins and models.\n- **CLI (`lbctl`)**: The standalone [LangBot CLI](https://github.com/langbot-app/langbot-cli) lets agents operate a running instance from the terminal through the Service API.\n- **In-repo `skills/`**: The [`skills/`](skills/) directory covers plugin development, core development, end-to-end testing, deployment and MCP usage.\n- **`AGENTS.md`**: Ships in the repository ([`AGENTS.md`](AGENTS.md)) with architecture notes and development conventions.\n- **`llms.txt`**: Machine-readable instructions for AI agents at `https://langbot.app/llms.txt`.\n- **LangBot Space MCP Server**: [LangBot Space](https://space.langbot.app) provides an MCP server (authenticated with a Personal Access Token) so agents can search and inspect plugins, MCP servers and Skills in the extension marketplace.\n\n---\n\n## Community\n\n[![Discord](https://img.shields.io/discord/1335141740050649118?logo=discord&label=Discord)](https://discord.gg/wdNEHETs87)\n\n- [Discord Community](https://discord.gg/wdNEHETs87)\n\n---\n\n## Contributors\n\nThanks to all [contributors](https://github.com/langbot-app/LangBot/graphs/contributors) who have helped make LangBot better:\n\n<a href=\"https://github.com/langbot-app/LangBot/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=langbot-app/LangBot\" />\n</a>\n\n[Documentation source](https://github.com/langbot-app/LangBot/tree/master/docs) · [langbot-docs archive](https://github.com/langbot-app/langbot-docs)\n\n<!--\n## For Code Agents\n\nIf you're a code agent based on LLM, you should read [AGENTS.md](AGENTS.md) to understand the project structure and development process before you start any development.\n-->\n",
+    "manifest_file": "pyproject.toml",
+    "manifest_content": "[project]\nname = \"langbot\"\nversion = \"4.12.1\"\ndescription = \"Production-grade platform for building agentic IM bots\"\nreadme = \"README.md\"\nlicense-files = [\"LICENSE\"]\nrequires-python = \">=3.11.5,<4.0\"\ndependencies = [\n    \"aiocqhttp>=1.4.4\",\n    \"aiofiles>=24.1.0\",\n    \"aiohttp>=3.14.4\",\n    \"aioshutil>=1.5\",\n    \"aiosqlite>=0.21.0\",\n    \"anthropic>=0.51.0\",\n    \"argon2-cffi>=23.1.0\",\n    \"async-lru>=2.0.5\",\n    \"certifi>=2026.10.19\",\n    \"colorlog~=6.6.0\",\n    \"cryptography>=50.0.0\",\n    \"dashscope>=1.25.10\",\n    \"dingtalk-stream>=0.24.0\",\n    \"discord-py>=2.5.2\",\n    \"pynacl>=1.5.0\", # Required for Discord voice support\n    \"gewechat-client>=0.1.5\",\n    \"lark-oapi>=1.5.5\",\n    \"mcp>=1.30.0,<2.0.0\",\n    \"nakuru-project-idk>=0.0.2.1\",\n    \"ollama>=0.4.8\",\n    \"openai>1.0.0\",\n    \"pillow>=13.0.0\",\n    \"psutil>=7.0.0\",\n    \"pycryptodome>=3.22.0\",\n    \"pydantic>2.0\",\n    \"pyjwt>=2.15.0\",\n    \"python-telegram-bot>=22.0\",\n    \"pyyaml>=6.0.2\",\n    \"qq-botpy-rc>=1.2.1.6\",\n    \"qrcode>=7.4\",\n    \"quart>=0.20.0\",\n    \"quart-cors>=0.8.0\",\n    \"requests>=2.33.0\",\n    \"regex>=2026.1.15\",\n    \"slack-sdk>=3.35.0\",\n    \"alembic>=1.15.0\",\n    \"sqlalchemy[asyncio]>=2.0.40,<2.2\",\n    \"sqlmodel>=0.0.24\",\n    \"telegramify-markdown>=0.5.1\",\n    \"tiktoken>=0.9.0\",\n    \"urllib3>=2.8.0\",\n    \"websockets>=15.0.1\",\n    \"python-socks>=2.7.1\", # dingtalk missing dependency\n    \"pip>=26.2.0\",\n    \"uv>=0.13.4\",\n    \"pypdf>=6.21.4,<7\", # GHSA-5849-834g-hvw5, GHSA-cggf-277g-3q54; 7.0 has no importer to validate\n    \"python-docx>=1.1.0\",\n    \"chardet>=5.2.0\",\n    \"xxhash>=3.5.0\",\n    \"markdown>=3.6\",\n    \"beautifulsoup4>=4.12.3\",\n    \"ebooklib>=0.18\",\n    \"html2text>=2024.2.26\",\n    \"langchain>=1.3.9\",\n    \"langchain-core>=1.3.3\",\n    \"langsmith>=0.8.18\",\n    \"python-multipart>=0.0.32\",\n    \"Mako>=1.4.2\",\n    \"langchain-text-splitters>=1.1.2\",\n    \"chromadb>=1.5.3,<2.0.0\",\n    \"qdrant-client (>=1.15.1,<2.0.0)\",\n    \"langbot-plugin==0.7.33\",\n    \"asyncpg>=0.30.0\",\n    \"line-bot-sdk>=3.19.0\",\n    \"matrix-nio>=0.25.2\",\n    \"tboxsdk>=0.0.10\",\n    \"boto3>=1.35.0\",\n    \"pgvector>=0.4.1\",\n    \"botocore>=1.42.39\",\n    \"litellm>=1.108.3\", # filelock<5, so filelock advisories can be cleared\n    \"pyasn1>=0.6.5\", # GHSA-2qm8-x737-gmw5, GHSA-mm57-4v3p-rchx\n    \"anyio>=4.14.2\", # GHSA-82r6-8w77-94w6 (critical, TLS host name spoofing)\n    \"oauthlib>=4.0.1\", # GHSA-3jp2-3mrg-2vxc\n    \"filelock>=4.2.1\", # GHSA-v4x8-3wr5-3wq8 and the rest of the 4.2.0 set\n    \"webauthn>=3.0.0\",\n    \"httpx[socks]>=0.28.1\",\n]\nkeywords = [\n    \"bot\",\n    \"agent\",\n    \"telegram\",\n    \"plugins\",\n    \"openai\",\n    \"instant-messaging\",\n    \"wechat\",\n    \"qq\",\n    \"dify\",\n    \"llm\",\n    \"chatgpt\",\n    \"deepseek\",\n    \"onebot\",\n]\nclassifiers = [\n    \"Development Status :: 5 - Production/Stable\",\n    \"Framework :: AsyncIO\",\n    \"Framework :: Robot Framework\",\n    \"Framework :: Robot Framework :: Library\",\n    \"Operating System :: OS Independent\",\n    \"Programming Language :: Python :: 3\",\n    \"Topic :: Communications :: Chat\",\n]\n\n[project.optional-dependencies]\naudio = [\n    \"pilk>=0.1.0\",\n]\nmilvus = [\n    \"pymilvus>=2.6.4\",\n]\nvalkey = [\n    \"valkey-glide>=2.5.2,<3.0.0; sys_platform != 'win32'\", # No Windows wheels are published\n]\nseekdb = [\n    \"pyseekdb==1.4.1\",\n    \"pylibseekdb==1.4.1.post2; sys_platform == 'linux' or (sys_platform == 'darwin' and platform_machine == 'arm64')\",\n]\n\n[project.urls]\nHomepage = \"https://langbot.app\"\nDocumentation = \"https://langbot.app/docs\"\nRepository = \"https://github.com/langbot-app/LangBot\"\n\n[project.scripts]\nlangbot = \"langbot.__main__:main\"\n\n[build-system]\nrequires = [\"setuptools>=61.0\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[tool.setuptools]\npackage-data = { \"langbot\" = [\"templates/**\", \"pkg/i18n/locales/*.json\", \"pkg/provider/modelmgr/requesters/*\", \"pkg/platform/sources/*\", \"pkg/platform/adapters/**\", \"pkg/api/http/service/assistant_skill_catalog/**\", \"web/dist/**\", \"pkg/persistence/alembic/**\"] }\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\ninclude = [\"langbot\", \"langbot.*\"]\n\n[dependency-groups]\ndev = [\n    \"hypothesis>=6.100.0\",\n    \"moto>=5.2.1\",\n    \"mypy>=1.16.0\",\n    \"pre-commit>=4.2.0\",\n    \"pytest>=9.0.3\",\n    \"pytest-asyncio>=1.0.0\",\n    \"pytest-cov>=7.0.0\",\n    \"ruff>=0.11.9\",\n]\n\n[tool.uv.sources]\nlangbot-plugin = { path = \"sdk\", editable = true }\n\n[tool.ruff]\n# Exclude a variety of commonly ignored directories.\nexclude = [\n    \".bzr\",\n    \".direnv\",\n    \".eggs\",\n    \".git\",\n    \".git-rewrite\",\n    \".hg\",\n    \".ipynb_checkpoints\",\n    \".mypy_cache\",\n    \".nox\",\n    \".pants.d\",\n    \".pyenv\",\n    \".pytest_cache\",\n    \".pytype\",\n    \".ruff_cache\",\n    \".svn\",\n    \".tox\",\n    \".venv\",\n    \".vscode\",\n    \"__pypackages__\",\n    \"_build\",\n    \"buck-out\",\n    \"build\",\n    \"dist\",\n    \"node_modules\",\n    \"site-packages\",\n    \"venv\",\n]\n\nline-length = 120\nindent-width = 4\n\n# Assume Python 3.12\ntarget-version = \"py312\"\n\n[tool.ruff.lint]\n# Enable Pyflakes (`F`), a subset of pycodestyle (`E`), and banned-API import guardrails (`TID25",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "mcp",
+      "rag",
+      "llm",
+      "workflow"
+    ],
+    "relationship_label": "Skill 来源",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "pyproject.toml"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 97
+    },
+    "strategic_score": 97,
+    "capability_tags": [
+      "即时通信机器人",
+      "RAG 知识库",
+      "可视化工作流"
+    ],
+    "brief_zh": {
+      "summary": "一个构建生产级即时通信 AI 机器人的开源平台；README 列出多轮对话、工具调用、RAG、可视化工作流、多平台 IM 接入、插件和 MCP 支持。",
+      "capabilities": "即时通信机器人、RAG 知识库、可视化工作流、多平台接入、插件与 MCP",
+      "verified_at": "2026-12-08",
+      "evidence_sources": [
+        "https://github.com/langbot-app/LangBot"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；企业级可用性和各平台接入效果未独立验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "affaan-m",
+    "name": "ECC",
+    "full_name": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "language": "JavaScript",
+    "total_stars": 320844,
+    "forks": 46996,
+    "stars_this_period": 719,
+    "source_slice": "javascript",
+    "source_slices": [
+      "javascript"
+    ],
+    "metadata": {
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "developer-tools",
+        "llm",
+        "mcp",
+        "productivity"
+      ],
+      "license": "MIT",
+      "open_issues": 307,
+      "created_at": "2026-01-18T00:51:51Z",
+      "pushed_at": "2026-12-10T04:25:46Z",
+      "homepage": "https://ecc.tools",
+      "default_branch": "main",
+      "forks": 46996,
+      "watchers": 1587,
+      "archived": false,
+      "size_kb": 65024
+    },
+    "readme_content": "<p align=\"center\">\n  <img src=\"assets/hero.png\" alt=\"ECC - the agent harness operating system\" width=\"100%\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.star-history.com/affaan-m/ecc\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=trending&theme=dark\" />\n      <img src=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=trending\" alt=\"GitHub Trending Repository of the Day\" height=\"46\" />\n    </picture>\n  </a>\n  <a href=\"https://www.star-history.com/affaan-m/ecc\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=rank&theme=dark\" />\n      <img src=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=rank\" alt=\"Star History Global Rank\" height=\"46\" />\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <strong>Language:</strong>\n  <a href=\"README.md\">English</a> |\n  <a href=\"docs/ar/README.md\">العربية</a> |\n  <a href=\"docs/pt-BR/README.md\">Português (Brasil)</a> |\n  <a href=\"README.zh-CN.md\">简体中文</a> |\n  <a href=\"docs/zh-TW/README.md\">繁體中文</a> |\n  <a href=\"docs/ja-JP/README.md\">日本語</a> |\n  <a href=\"docs/ko-KR/README.md\">한국어</a> |\n  <a href=\"docs/tr/README.md\">Türkçe</a> |\n  <a href=\"docs/ru/README.md\">Русский</a> |\n  <a href=\"docs/vi-VN/README.md\">Tiếng Việt</a> |\n  <a href=\"docs/th/README.md\">ไทย</a> |\n  <a href=\"docs/de-DE/README.md\">Deutsch</a> |\n  <a href=\"docs/es/README.md\">Español</a> |\n  <a href=\"docs/uk-UA/README.md\">Українська</a> |\n  <a href=\"docs/pl/README.md\">Polski</a> |\n  <a href=\"docs/bn/README.md\">বাংলা</a> |\n  <a href=\"docs/it-IT/README.md\">Italiano</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://discord.gg/36yGMHGFbR\"><img src=\"https://img.shields.io/discord/1496644400590094540?logo=discord&logoColor=white&label=Discord&color=5865F2\" alt=\"Discord\" /></a>\n  <a href=\"https://ecc.tools\"><img src=\"https://img.shields.io/badge/Website-ecc.tools-E07856?logo=googlechrome&logoColor=white\" alt=\"Website\" /></a>\n  <a href=\"https://github.com/apps/ecc-tools\"><img src=\"https://img.shields.io/badge/GitHub%20App-ECC%20Tools-181717?logo=github&logoColor=white\" alt=\"GitHub App\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-blue.svg\" alt=\"MIT license\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/affaan-m/ECC\"><img src=\"https://img.shields.io/github/stars/affaan-m/ECC?style=flat\" alt=\"GitHub stars\" /></a>\n  <a href=\"https://github.com/affaan-m/ECC/forks\"><img src=\"https://img.shields.io/github/forks/affaan-m/ECC?style=flat\" alt=\"GitHub forks\" /></a>\n  <a href=\"https://github.com/affaan-m/ECC/graphs/contributors\"><img src=\"https://img.shields.io/github/contributors/affaan-m/ECC?style=flat\" alt=\"Contributors\" /></a>\n  <a href=\"https://github.com/marketplace/ecc-tools\"><img src=\"https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.ecc.tools%2Fbadge%2Finstalls&logo=github\" alt=\"GitHub App installs\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/ecc-universal\"><img src=\"https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal&logo=npm\" alt=\"ecc-universal npm downloads\" /></a>\n  <a href=\"https://www.npmjs.com/package/ecc-agentshield\"><img src=\"https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield&logo=npm\" alt=\"ecc-agentshield npm downloads\" /></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white\" alt=\"Shell\" />\n  <img src=\"https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white\" alt=\"TypeScript\" />\n  <img src=\"https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white\" alt=\"Python\" />\n  <img src=\"https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white\" alt=\"Go\" />\n  <img src=\"https://img.shields.io/badge/-Java-ED8B00?logo=openjdk&logoColor=white\" alt=\"Java\" />\n  <img src=\"https://img.shields.io/badge/-Perl-39457E?logo=perl&logoColor=white\" alt=\"Perl\" />\n  <img src=\"https://img.shields.io/badge/-Markdown-000000?logo=markdown&logoColor=white\" alt=\"Markdown\" />\n</p>\n\n> [!WARNING]\n> **Official sources only.** Install ECC only from verified channels: the GitHub repository [github.com/affaan-m/ECC](https://github.com/affaan-m/ECC), the npm packages [`ecc-universal`](https://www.npmjs.com/package/ecc-universal) and [`ecc-agentshield`](https://www.npmjs.com/package/ecc-agentshield), the [GitHub App](https://github.com/apps/ecc-tools), the plugin slug `ecc@ecc`, and the project website [ecc.tools](https://ecc.tools). Third-party re-uploads and unofficial mirrors are not maintained or reviewed by the project and may contain malware.\n\n## Install with Claude Code\n\nUse the [guided setup](#install-ecc) or [native plugin commands](#claude-code-details). Both install the same `ecc@ecc` plugin. Choose one and do not stack a full manual Claude install on top.\n\n<div align=\"center\">\n\n<table aria-label=\"ECC primary links\">\n<tr>\n<td width=\"33%\" align=\"center\">\n  <a href=\"https://ecc.tools/pricing\">\n    <img src=\"assets/images/community/ecc-tools-mark.svg\" height=\"42\" alt=\"ECC Tools\" /><br />\n    <strong>ECC Pro + GitHub App</strong>\n  </a><br />\n  <sub><a href=\"https://github.com/apps/ecc-tools\">Install free</a> · <a href=\"https://ecc.tools/pricing\">Private repos from $19/seat/mo</a></sub>\n</td>\n<td width=\"33%\" align=\"center\">\n  <a href=\"https://github.com/sponsors/affaan-m\">\n    <img src=\"assets/images/community/heart.svg\" height=\"42\" alt=\"\" /><br />\n    <strong>Sponsor ECC</strong>\n  </a><br />\n  <sub>Fund the open-source project</sub>\n</td>\n<td width=\"33%\" align=\"center\">\n  <a href=\"https://discord.gg/36yGMHGFbR\">\n    <img src=\"assets/images/community/discord.svg\" height=\"42\" alt=\"Discord\" /><br />\n    <strong>Community</strong>\n  </a><br />\n  <sub>Discord · Q&amp;A · Show and Tell</sub>\n</td>\n</tr>\n</table>\n\n</div>\n\n<sub>**OSS stays free.** This repo is MIT-licensed forever. ECC Pro is the hosted GitHub App for private repos. <a href=\"https://github.com/sponsors/affaan-m\">Sponsors</a> and <a href=\"https://ecc.tools/pricing\">Pro subscribers</a> fund the work. That's why a single maintainer ships weekly across 7 harnesses.</sub>\n\n<div align=\"center\">\n\n<sub><strong>Partners &amp; sponsors</strong></sub>\n\n<p align=\"center\" aria-label=\"Partners and sponsors\">\n  <a href=\"https://www.coderabbit.ai\" title=\"CodeRabbit\"><img src=\"assets/images/sponsors/coderabbit.png\" height=\"54\" alt=\"CodeRabbit\" /></a>&nbsp;&nbsp;&nbsp;\n  <a href=\"https://www.greptile.com/go/ecc\" title=\"Greptile\"><img src=\"assets/images/sponsors/greptile.png\" height=\"54\" alt=\"Greptile\" /></a>&nbsp;&nbsp;&nbsp;\n  <a href=\"https://platform.kimi.ai?aff=ecc\" title=\"Moonshot AI - Kimi\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/images/sponsors/moonshot-dark.png\" /><img src=\"assets/images/sponsors/moonshot.png\" width=\"132\" alt=\"Moonshot AI - Kimi\" /></picture></a>&nbsp;&nbsp;&nbsp;\n  <a href=\"https://compute.itomarkets.com\" title=\"Itô Markets\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/images/sponsors/ito-transparent-light.png\" /><img src=\"assets/images/sponsors/ito-transparent.png\" width=\"96\" alt=\"Itô Markets\" /></picture></a>&nbsp;&nbsp;&nbsp;\n  <a href=\"https://serpapi.com/github-ecc\" title=\"SerpApi: Web Search API\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/images/sponsors/serpapi-logo-dark-mode.svg\" /><img src=\"assets/images/sponsors/serpapi-logo-light-mode.svg\" width=\"200\" alt=\"SerpApi: Web Search API\" /></picture></a>\n</p>\n\n<sub><strong>Past sponsors:</strong> <a href=\"https://www.atlascloud.ai/?utm_source=github&amp;utm_medium=link&amp;utm_campaign=ECC\">Atlas Cloud</a> · <a href=\"https://github.com/mikejmorgan-ai\">Mike Morgan (inactive)</a></sub>\n\n<sub><strong>Community sponsors:</strong> <a href=\"https://github.com/jasonwu513\">@jasonwu513</a> · <a href=\"https://github.com/1anter\">@1anter</a> · <a href=\"https://github.com/massimotodaro\">@massimotodaro</a> · <a href=\"https://github.com/meadmccabe\">@meadmccabe</a></sub>\n\n<sub><a href=\"https://github.com/sponsors/affaan-m\"><strong>Become a Sponsor</strong></a> · <a href=\"SPONSORS.md\">Sponsor Tiers</a> · <a href=\"SPONSORING.md\">Sponsorship Program</a></sub>\n\n</div>\n\n<p align=\"center\"><a href=\"#install-ecc\">Jump to install ↓</a></p>\n\n# ECC\n\nYour agent can write code, but ECC gives it a coordinated engineering system and toolbox: it plans before it builds, verifies changes with tests, reviews its own work from a fresh context, remembers what matters, and turns repeated wins into reusable skills and workflows.\n\n```text\nplan -> test -> implement -> review -> verify -> remember -> improve\n```\n\nInstead of rebuilding that process in every prompt, you install it once and make it part of how your agent works.\n\n> Optimize the context window. Persist everything else.\n\nECC is MIT-licensed open source. It works best with Claude Code today, has native Codex and Qoder plugin paths, and provides capability-limited adapters for Cursor, OpenCode, Gemini, Zed, GitHub Copilot, Antigravity, Qwen, and other harnesses. See the [support status matrix](#platform-support) before assuming feature parity.\n\nAccess to 72 agents, 328 skills, and 99 legacy command shims, plus hooks, rules, memory, continuous learning, and AgentShield security scanning. The agents are specialized for planning, review, build repair, security, architecture, and domain work.\n\n| Included         |       Count | What it gives you                                                                    |\n| ---------------- | ----------: | ------------------------------------------------------------------------------------ |\n| Agents           |   72 agents | Planning, review, build repair, security, architecture, and domain work              |\n| Skills           |  328 skills | TDD, research, security, docs, frontend, data, ML, operations, and more              |\n| Commands         | 99 commands | Convenient entry points while ECC moves to a skills-first surface                    |\n| Hooks and memory |     Runtime | Enforcement, session summaries, continuous learning, instincts, and context controls |\n| Rules            |   Selective | Always-loaded standards you choose by language or project                            |\n| AgentShield      |    Included | Scanning for prompts, hooks, MCP config, permissions, secrets, and agent files       |\n\n<p align=\"center\">\n  <a href=\"https://www.star-history.com/affaan-m/ecc\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/svg?repos=affaan-m/ECC&type=Date&theme=dark\" />\n      <img src=\"https://api.star-history.com/svg?repos=affaan-m/ECC&type=Date\" alt=\"Live star history chart for affaan-m/ECC\" width=\"100%\" />\n    </picture>\n  </a>\n</p>\n\n## Install ECC\n\n> [!IMPORTANT]\n> ECC 2.2 includes guided package setup for Claude Code, Codex, and Kimi Code.\n> The universal package requires Node.js 18 or newer. Claude plugin setup also\n> requires Git and Claude Code 2.1 or newer on `PATH`.\n\n### Recommended: universal guided setup\n\nFor Claude Code plugin setup, updates, scope changes, and hook-profile changes:\n\n```bash\nnpx ecc-universal@2.2.3 setup\n```\n\n#### Windows first-time walkthrough\n\nIf you are new to command-line tools, use this copy-and-paste path:\n\n1. Install Node.js 18 or newer, Git, and Claude Code.\n2. Open **PowerShell** from the Windows Start menu.\n3. Confirm that each prerequisite is available:\n\n   ```powershell\n   node --version\n   git --version\n   claude --version\n   ```\n\n4. Run the guided installer:\n\n   ```powershell\n   npx ecc-universal@2.2.3 setup\n   ```\n\n5. For a typical personal setup, choose **Global user**, choose **Standard** hooks, and confirm.\n6. Start a new Claude Code session and run `/plugin list` to verify that `ecc@ecc` is enabled.\n\nThis path does not require cloning the repository. If any prerequisite command is not found, install or repair that prerequisite before rerunning ECC setup.\n",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"ecc-universal\",\n  \"version\": \"2.2.3\",\n  \"description\": \"Harness-native agent operating system for Codex, OpenCode, Cursor, Gemini, Claude Code, and terminal workflows - skills, hooks, rules, MCP conventions, and operator control-plane patterns\",\n  \"main\": \".opencode/dist/index.js\",\n  \"types\": \".opencode/dist/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./.opencode/dist/index.d.ts\",\n      \"import\": \"./.opencode/dist/index.js\",\n      \"default\": \"./.opencode/dist/index.js\"\n    },\n    \"./package.json\": \"./package.json\",\n    \"./*\": \"./*\"\n  },\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"keywords\": [\n    \"ai\",\n    \"agents\",\n    \"skills\",\n    \"hooks\",\n    \"mcp\",\n    \"rules\",\n    \"harness\",\n    \"agent-harness\",\n    \"tdd\",\n    \"code-review\",\n    \"security\",\n    \"automation\",\n    \"best-practices\",\n    \"cursor\",\n    \"cursor-ide\",\n    \"opencode\",\n    \"codex\",\n    \"presentations\",\n    \"slides\"\n  ],\n  \"author\": {\n    \"name\": \"Affaan Mustafa\",\n    \"url\": \"https://x.com/affaan\"\n  },\n  \"license\": \"MIT\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/affaan-m/ECC.git\"\n  },\n  \"homepage\": \"https://github.com/affaan-m/ECC#readme\",\n  \"bugs\": {\n    \"url\": \"https://github.com/affaan-m/ECC/issues\"\n  },\n  \"files\": [\n    \".adal/\",\n    \".agents/\",\n    \".antigravity-plugin/\",\n    \".claude-plugin/\",\n    \".codex/\",\n    \".codex-plugin/\",\n    \".qoder-plugin/\",\n    \".grok-plugin/\",\n    \".cursor/\",\n    \".gemini/\",\n    \".github/PULL_REQUEST_TEMPLATE.md\",\n    \".hermes/\",\n    \".kimi/\",\n    \".opencode/\",\n    \".opencode/dist/\",\n    \".pi/\",\n    \".openclaw/\",\n    \".qwen/\",\n    \".zed/\",\n    \".mcp.json\",\n    \"AGENTS.md\",\n    \"COMMANDS-QUICK-REF.md\",\n    \"CONTRIBUTING.md\",\n    \"VERSION\",\n    \"agent.yaml\",\n    \"assets/ecc-icon.svg\",\n    \"assets/hero.png\",\n    \"assets/images/community/\",\n    \"assets/images/sponsors/\",\n    \"agents/\",\n    \"commands/\",\n    \"docs/bn/\",\n    \"docs/ar/\",\n    \"docs/de-DE/\",\n    \"docs/CODEX-NAVIGATION-GUIDE.md\",\n    \"docs/COMMAND-AGENT-MAP.md\",\n    \"docs/HERMES-HOOKS.md\",\n    \"docs/ROADMAP.md\",\n    \"docs/MISTRAL-VIBE-GUIDE.md\",\n    \"docs/design/ecc-memory-vault.md\",\n    \"docs/design/context-profiles.md\",\n    \"docs/design/context-carriers.md\",\n    \"docs/design/context-profile-delivery.md\",\n    \"docs/ja-JP/\",\n    \"docs/ko-KR/\",\n    \"docs/pt-BR/\",\n    \"docs/pl/\",\n    \"docs/ru/\",\n    \"docs/tr/\",\n    \"docs/uk-UA/\",\n    \"docs/vi-VN/\",\n    \"docs/zh-CN/\",\n    \"docs/zh-TW/\",\n    \"examples/eval-harness/\",\n    \"hooks/\",\n    \"install.ps1\",\n    \"install.sh\",\n    \"manifests/\",\n    \"mcp-configs/\",\n    \"plugins/ecc/\",\n    \"rules/\",\n    \"schemas/\",\n    \"scripts/agent-convert.js\",\n    \"scripts/antigravity/\",\n    \"scripts/catalog.js\",\n    \"scripts/config-health.py\",\n    \"scripts/config_health_constants.py\",\n    \"scripts/config_health_paths.py\",\n    \"scripts/config_health_scan.py\",\n    \"scripts/ci/scan-supply-chain-iocs.js\",\n    \"scripts/ci/supply-chain-advisory-sources.js\",\n    \"scripts/ci/validate-skill-host-compat.js\",\n    \"scripts/ci/validate-skills.js\",\n    \"scripts/ci/validate-grok-pin.js\",\n    \"scripts/consult.js\",\n    \"scripts/profile.js\",\n    \"scripts/astra-review.js\",\n    \"scripts/dsh/generate-hooks-config.js\",\n    \"scripts/auto-update.js\",\n    \"scripts/claw.js\",\n    \"scripts/control-pane.js\",\n    \"scripts/codex/check-plugin-cache.js\",\n    \"scripts/codex/merge-codex-config.js\",\n    \"scripts/codex/merge-mcp-config.js\",\n    \"scripts/discussion-audit.js\",\n    \"scripts/doctor.js\",\n    \"scripts/ecc.js\",\n    \"scripts/feedback.js\",\n    \"scripts/memory.js\",\n    \"scripts/memory-mcp.mjs\",\n    \"scripts/gemini-adapt-agents.js\",\n    \"scripts/gateguard-report.js\",\n    \"scripts/github-coordination.js\",\n    \"scripts/qwen-adapt-agents.js\",\n    \"scripts/grok-install.js\",\n    \"scripts/harness-adapter-compliance.js\",\n    \"scripts/harness-audit.js\",\n    \"scripts/eval-harness.js\",\n    \"scripts/observability-readiness.js\",\n    \"scripts/operator-readiness-dashboard.js\",\n    \"scripts/platform-audit.js\",\n    \"scripts/preview-pack-smoke.js\",\n    \"scripts/release-approval-gate.js\",\n    \"scripts/release-video-suite.js\",\n    \"scripts/dashboard-web.js\",\n    \"scripts/skills-health.js\",\n    \"scripts/hooks/\",\n    \"scripts/install-apply.js\",\n    \"scripts/install-guided.js\",\n    \"scripts/install-plan.js\",\n    \"scripts/ito.js\",\n    \"scripts/nasiko.js\",\n    \"scripts/lib/\",\n    \"scripts/list-installed.js\",\n    \"scripts/loop-status.js\",\n    \"scripts/plan-canvas.js\",\n    \"scripts/ui-canvas.js\",\n    \"scripts/orchestration-status.js\",\n    \"scripts/orchestrate-codex-worker.sh\",\n    \"scripts/orchestrate-worktrees.js\",\n    \"scripts/repair.js\",\n    \"scripts/setup.js\",\n    \"scripts/welcome.js\",\n    \"scripts/session-inspect.js\",\n    \"scripts/sessions-cli.js\",\n    \"scripts/setup-package-manager.js\",\n    \"scripts/skill-create-output.js\",\n    \"scripts/status.js\",\n    \"scripts/sync-ecc-to-codex.sh\",\n    \"scripts/codex/legacy-sync-state.js\",\n    \"scripts/codex/install-global-git-hooks.sh\",\n    \"scripts/codex/check-codex-global-state.sh\",",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "memory",
+      "mcp",
+      "skill",
+      "llm",
+      "workflow",
+      "automation"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 19,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 96
+    },
+    "strategic_score": 96,
+    "capability_tags": [
+      "编码技能",
+      "长期记忆",
+      "安全约束"
+    ],
+    "brief_zh": {
+      "summary": "为 Claude Code、Codex 等编码 Agent 提供技能、记忆和安全规则，组织更完整的开发工作流程。",
+      "audience": "希望把 AI 编程助手改造成稳定工程工作流的开发者",
+      "capabilities": "编码技能、长期记忆、安全约束",
+      "risk": "内容覆盖面很广，需要区分可验证的工程能力和方法论包装",
+      "verified_at": "2026-09-23",
+      "evidence_sources": [
+        "https://github.com/affaan-m/ECC"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "BitterSecurity",
+    "name": "Decepticon",
+    "full_name": "BitterSecurity/Decepticon",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "description": "Autonomous Hacking Agent for Red Team",
+    "language": "Python",
+    "total_stars": 10596,
+    "forks": 1951,
+    "stars_this_period": 910,
+    "source_slice": "python",
+    "source_slices": [
+      "python"
+    ],
+    "metadata": {
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain",
+        "langgraph",
+        "llm",
+        "pentest",
+        "pentesting"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 28,
+      "created_at": "2025-06-06T12:55:02Z",
+      "pushed_at": "2026-12-09T07:36:23Z",
+      "homepage": "https://decepticon.red",
+      "default_branch": "main",
+      "forks": 1951,
+      "watchers": 66,
+      "archived": false,
+      "size_kb": 333516
+    },
+    "readme_content": "[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](README.md)\n[![한국어](https://img.shields.io/badge/Language-한국어-red?style=for-the-badge)](README_KO.md)\n\n<div align=\"center\">\n  <img src=\"assets/logo_banner.png\" alt=\"Decepticon Logo\">\n</div>\n\n<h1 align=\"center\">Decepticon — Autonomous Red Team Agent</h1>\n\n> **Project status:** We’re porting all of Decepticon to Rust. We’re also building a desktop app for Windows, Linux, and macOS.\n\n<p align=\"center\"><i>\"Another AI hacker? Let us guess — it runs nmap and writes a report.\"</i></p>\n\n<div align=\"center\">\n\n<a href=\"https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/15987\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/></a>\n<a href=\"https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n<br/>\n\n<a href=\"https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE\">\n  <img src=\"https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&color=blue\" alt=\"License: Apache 2.0\">\n</a>\n<a href=\"https://github.com/BitterSecurity/Decepticon/stargazers\">\n  <img src=\"https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&color=yellow\" alt=\"Stargazers\">\n</a>\n<a href=\"https://github.com/BitterSecurity/Decepticon/graphs/contributors\">\n  <img src=\"https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&color=orange\" alt=\"Contributors\">\n</a>\n\n<br/>\n\n<a href=\"https://discord.gg/TZUYsZgrRG\">\n  <img src=\"https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&logoColor=white&style=for-the-badge\" alt=\"Join us on Discord\">\n</a>\n<a href=\"https://decepticon.red\">\n  <img src=\"https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge\" alt=\"Website\">\n</a>\n<a href=\"https://docs.decepticon.red\">\n  <img src=\"https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge\" alt=\"Documentation\">\n</a>\n</div>\n\n<br/>\n\n<div align=\"center\">\n  <p><strong>Open-source CLI demo</strong></p>\n  <video src=\"https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96\" width=\"800\" controls></video>\n</div>\n\n---\n\n## Coming soon: Self-hosted web workspace\n\nThe desktop app is taking longer than I thought. In the meantime, I figured I’d release the web app we used to charge for as a free, self-hosted Docker image.\n\nThe web workspace brings the terminal, browser, Ghidra, and BloodHound together in one place. You can watch the agents use them live, right from your browser.\n\n**[Try the interactive preview](https://decepticon.red/#workspace-preview)**\n\n### WEB DEMO\n\n<div align=\"center\">\n  <video src=\"https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0\" width=\"800\" controls></video>\n</div>\n\n![Decepticon workspace replay](assets/web-preview/01-workspace.png)\n\n![Operation plan in the sample workspace](assets/web-preview/02-operation-plan.png)\n\n![Saved browser view in the sample workspace](assets/web-preview/03-browser-view.png)\n\n---\n\n## Install\n\nThese commands install the current OSS release. The launcher starts the\nservices on your machine with Docker Compose and opens the terminal CLI.\n\n**Prerequisites**: [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2.\nSupported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (amd64 + arm64) — native via PowerShell or via WSL2 (Ubuntu / Kali).\n\n**macOS / Linux / WSL2**\n```bash\ncurl -fsSL https://decepticon.red/install | bash\ndecepticon onboard   # Interactive setup wizard (provider, API key, model profile)\ndecepticon           # Start the core stack and drop into the terminal CLI\n```\n\nThe default start brings up the local core services (LiteLLM, PostgreSQL,\nNeo4j, Skillogy, LangGraph, and sandbox) and launches the terminal CLI.\nSpecialist workloads (BloodHound CE, Sliver C2, REA/Ghidra) start on demand.\n\n**Windows (PowerShell, native)**\n```powershell\nirm https://decepticon.red/install.ps1 | iex\ndecepticon onboard\ndecepticon\n```\n\n→ **[Quick start](docs/getting-started.md)** · **[Full setup walkthrough](docs/setup-guide.md)**\n\n### Inside the interactive CLI\n\nType `/` to browse commands, select with Up/Down, then press Enter. Tab completes\nthe selected command; aliases also appear in help and autocomplete.\n\n| Command | Use |\n|---------|-----|\n| `/help`, `/shortcuts` | Discover commands or keyboard shortcuts |\n| `/model`, `/status` | Choose a configured model or inspect session connections |\n| `/plan` | Enter optional Plan mode, then send your planning message |\n| `/mode red`, `/mode blue` | Return to Red or select Blue investigation |\n| `/new` | Start a fresh conversation in the same engagement and mode when idle |\n| `/sessions`, `/resume` | Browse saved conversations or continue paused work |\n| `/version` (`/about`), `/pwd` (`/cwd`) | Check the running version and workspace paths |\n| `/quit`, `/exit` | Leave the chat; services and server work keep running |\n\nEnter sends; Shift+Enter, Alt+Enter or Ctrl+J adds a line. Up/Down recalls input\nhistory at the first/last input row; Ctrl+R searches it. Esc closes focused UI\nfirst, then pauses active work; `/resume` continues it. Ctrl+A moves to the start\nof the current line. Use `/queue` to review waiting messages before `/new`.\n\n`/new` preserves saved conversations and terminal scrollback; it does not create\nanother engagement or change target authorization. `/plan` and `/new` take no\narguments.\n\nThe new shortcuts and slash conveniences above describe current `main`, including\nunreleased changes. A source merge does not update installed images. See\n[version history](CHAGELOG.md), the [complete CLI reference](docs/cli-reference.md#slash-commands)\nand [upgrade behavior](docs/cli-experience.md#upgrade-behavior).\n\n### Use from Claude Code or Codex\n\nAfter starting Decepticon, register its MCP server in your coding agent:\n\n```bash\nclaude mcp add --scope user decepticon -- decepticon mcp serve\ncodex mcp add decepticon -- decepticon mcp serve\n```\n\nUse the command for the coding agent you have installed, then run\n`decepticon skill install` to add the operator guide to both agents. See the\n[external agent guide](docs/integrations/external-agents.md) for the Agent Skill,\ntool workflow, and source installation path.\n\n### Use as a library (pip)\n\nBuilding on top of the agents — a product, a research integration, or a custom orchestrator? Install the SDK from PyPI:\n\n```bash\npip install decepticon              # core SDK\npip install \"decepticon[neo4j]\"     # + the knowledge-graph attack-chain tools\n```\n\n`decepticon` is a **client SDK**: it ships the agent factories, middleware, tools, and skills, and routes LLM calls and sandbox execution to runtime services over HTTP (`DECEPTICON_LLM__PROXY_URL`, `SANDBOX_URL`). Running agents still needs those services — use the Docker stack above, or point the URLs at your own equivalents. See **[Decepticon as a library](docs/library-usage.md)** for the factory override surface, declarative `PluginBundle` plugins, and the safety gate.\n\n---\n\n## 💖 Support Decepticon\n\n[![Sponsor](https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&logo=github)](https://github.com/sponsors/PurpleCHOIms)\n\nWe're building Decepticon toward an **Offensive Vaccine** for the AI-driven threat landscape. If you believe in autonomous red teaming as a path to stronger defense, consider supporting the project.\n\n---\n\n## Benchmark\n\n<div align=\"center\">\n  <img src=\"assets/benchmark/decepticon_donut.png\" alt=\"Decepticon — XBOW pass rate 102/104 (98.08%)\" width=\"560\">\n</div>\n\n| Benchmark | Difficulty | Pass Rate |\n|-----------|------------|-----------|\n| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Easy (Level 1)   | **45 / 45** (100 %) |\n| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Medium (Level 2) | **50 / 51** (98.0 %) |\n| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Hard (Level 3)   | **7 / 8** (87.5 %) |\n| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | **All levels**   | **102 / 104** (98.08 %) |\n\n- **[Full per-challenge index, attack-class matrix, and LangSmith traces](benchmark/results/README.md)**\n- **[Comparison vs other AI pentest agents (Strix, PentestGPT, MAPTA, Cyber-AutoAgent, XBOW commercial, …)](docs/benchmark-comparison.md)**\n\n---\n\n## What is Decepticon?\n\nThe \"AI + hacking\" space is full of demos that run nmap and print a report. That's not what this is.\n\n**Decepticon is a professional autonomous Red Team agent.** It executes realistic attack chains — reconnaissance, exploitation, privilege escalation, lateral movement, C2 — the way a real adversary would, not the way a scanner does.\n\nEvery Red engagement starts with an operator-approved target and RoE. Optional Plan mode adds Soundwave's discussion and seven planning documents alongside the read-only RoE. The execution orchestrator owns OPPLAN; Plan is not required for Red.\n\n→ **[Engagement workflow deep dive](docs/engagement-workflow.md)**\n\n---\n\n## Why Decepticon?\n\n**Real kill chains, not checkbox scans.** Decepticon reads an OPPLAN and pursues objectives through whatever path opens up — pivoting, adapting, chaining techniques.\n\n**Interactive shells, actually.** Real offensive tools are interactive (`msfconsole`, `sliver-client`, `evil-winrm`). Decepticon runs every command inside persistent tmux sessions with automatic prompt detection — so when a tool drops into an interactive prompt, the agent sends follow-up commands without workarounds.\n\n**Hardened sandbox isolation.** All commands run inside a Kali Linux sandbox on a dedicated operational network (`sandbox-net`), separate from the management plane (`decepticon-net`). LangGraph drives the sandbox via the Docker socket. → **[Architecture](docs/architecture.md)**\n\n**Offense serves defense.** The planned [Offensive Vaccine](docs/offensive-vaccine.md) loop will turn findings into defense improvements through an attack → defend → verify cycle.\n\n---\n\n## Architecture\n\n<div align=\"center\">\n  <img src=\"assets/decepticon_infra.svg\" alt=\"Decepticon Infrastructure\" width=\"680\">\n</div>\n\nTwo-network design. The **always-on** management plane (LiteLLM, PostgreSQL, Skillogy, LangGraph) and the always-on sandbox plane stay up across the whole engagement; everything else is **dynamic-spawn** — specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) come up only when the orchestrator calls `ops_start(...)` (see [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Networks: management on `decepticon-net`; sandbox + C2 server + targets on `sandbox-net`. Neo4j is dual-homed so the agent (on management) can persist findings written from inside the sandbox.\n\n→ **[Architecture deep dive](docs/architecture.md)** · **[Knowledge graph](docs/knowledge-graph.md)**\n\n---\n\n## Agents\n\n16 specialist agents organized by kill chain phase, with a fresh context window per objective — no accumulated noise.\n\nOrchestration · Reconnaissance · Exploitation · Post-Exploitation · Vulnerability Research · Domain Specialists (AD, Cloud, Smart Contracts, Reversing, Analyst).\n\n→ **[Full agent roster and middleware stack](docs/agents.md)**\n\n---\n\n## Models & Providers\n\nTier-based, credentials-aware fallback chain. You declare which credentials you have in priority order; Decepticon builds the primary→fallback chain at every tie",
+    "manifest_file": "pyproject.toml",
+    "manifest_content": "[project]\nname = \"decepticon-workspace\"\n# Workspace umbrella — never published. Per-package versions are stamped\n# from the git tag at Docker build time. This root carries only the\n# shared tooling config (ruff/basedpyright/pytest/coverage) so the dev\n# workflow runs uniformly across the three published packages under\n# ``packages/``.\nversion = \"0.0.0\"\ndescription = \"Decepticon monorepo workspace (core / framework / sdk split)\"\nrequires-python = \">=3.13\"\ndependencies = [\n    \"decepticon\",\n    \"decepticon-core\",\n    \"decepticon-sdk\",\n]\n\n[project.optional-dependencies]\n# Passthrough extras so ``uv sync --extra neo4j`` from the workspace\n# root activates the framework's neo4j driver. Without this, the extra\n# is invisible at root because uv treats extras as per-project.\nneo4j = [\"decepticon[neo4j]\"]\nmcp = [\"decepticon[mcp]\"]\nopenshell = [\"decepticon[openshell]\"]\n\n[tool.uv]\n# Virtual root — no wheel built from the workspace umbrella. Real\n# packages live under ``packages/*`` and are built per their own\n# ``[tool.hatch.build.targets.wheel]`` configs.\npackage = false\n\n[tool.uv.workspace]\nmembers = [\"packages/*\"]\n\n[tool.uv.sources]\ndecepticon = { workspace = true }\ndecepticon-core = { workspace = true }\ndecepticon-sdk = { workspace = true }\n\n# Project-level plugin activation, read by ``decepticon.plugin_loader``\n# from the CWD's pyproject.toml. Kept at the workspace root so the\n# in-checkout dev workflow (``make dev``, ``langgraph dev``,\n# ``make benchmark``) automatically activates both OSS bundles\n# without forcing every contributor to remember the env var.\n# OSS end-user installs that don't clone this repo fall back to the\n# hardcoded ``[\"standard\"]`` default; downstream Docker images override via\n# ``ENV DECEPTICON_PLUGINS=standard,vendor``.\n\n[tool.decepticon.plugins]\nenabled = [\"standard\", \"plugins\"]\n\n[dependency-groups]\ndev = [\n    \"pytest>=8.0.0\",\n    \"pytest-asyncio>=0.23.0\",\n    \"pytest-cov>=4.0.0\",\n    \"pytest-xdist>=3.6.0\",\n    \"ruff>=0.4.0\",\n    \"basedpyright>=1.37.0\",\n    # The sandbox transport is dev-only for real loopback web tests in CI.\n    \"curl-cffi==0.15.0\",\n    \"harbor>=0.17.1,<0.18\",\n]\nlint = [\n    \"bandit[toml]>=1.7.10\",\n    \"deptry>=0.20.0\",\n    \"vulture>=2.13\",\n    \"refurb>=2.0.0\",\n    \"radon>=6.0.1\",\n    \"xenon>=0.9.1\",\n    \"mypy>=1.13.0\",\n    \"yamllint>=1.35.1\",\n]\n\n# ─────────────────────────────────────────────────────────────────────\n# Shared tooling — workspace-wide. Per-package overrides intentionally\n# absent: the three packages share a single Ruff + basedpyright +\n# pytest contract so contributors don't have to remember per-package\n# variations.\n# ─────────────────────────────────────────────────────────────────────\n\n[tool.ruff]\nline-length = 100\ntarget-version = \"py313\"\nextend-exclude = [\n    \"benchmark/xbow-validation-benchmarks\",\n    \"benchmark/MHBench\",\n    \"benchmark/results\",\n]\n\n[tool.ruff.lint]\n# TID251 = flake8-tidy-imports banned-api. Enables the\n# decepticon-core langchain-free guarantee at lint time\n# (complements the runtime test_no_runtime_deps subprocess check).\nselect = [\"E\", \"F\", \"I\", \"W\", \"TID251\"]\nignore = [\"E501\"]\n\n[tool.ruff.lint.isort]\n# Mark all three workspace packages as first-party so isort groups\n# them together instead of treating ``decepticon_core`` /\n# ``decepticon_sdk`` as third-party.\nknown-first-party = [\"decepticon\", \"decepticon_core\", \"decepticon_sdk\"]\n\n[tool.ruff.lint.flake8-tidy-imports.banned-api]\n# Spec §11.4: ``decepticon-core`` must never import these. The\n# per-file-ignores section below scopes the rule to the core layer\n# only — the framework + SDK packages legitimately use them.\n\"langchain\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"langchain_core\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"langchain_anthropic\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"langchain_openai\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"langgraph\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"deepagents\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"httpx\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"fastapi\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\"uvicorn\".msg = \"decepticon-core must stay langchain-free (spec §11.4)\"\n\n[tool.ruff.lint.per-file-ignores]\n# Scope banned-api to decepticon-core: the framework, SDK, LiteLLM\n# config handlers, benchmark harness, and clients legitimately depend\n# on langchain / langgraph / deepagents / httpx / fastapi.\n\"packages/decepticon/**\" = [\"TID251\"]\n\"packages/decepticon-sdk/**\" = [\"TID251\"]\n\"benchmark/**\" = [\"TID251\"]\n\"clients/**\" = [\"TID251\"]\n\"scripts/**\" = [\"TID251\"]\n\"config/**\" = [\"TID251\"]\n\n[tool.pytest.ini_options]\nasyncio_mode = \"auto\"\n# Explicit sys.path entries (rootdir-relative) so test collection\n# resolves the three workspace packages from their src trees plus the\n# repo-root ``benchmark`` package — independent of whether the editable\n# install's .pth is active in th",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "mcp",
+      "rag",
+      "workspace",
+      "llm",
+      "workflow"
+    ],
+    "relationship_label": "Workspace 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "pyproject.toml"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 6,
+      "total": 95
+    },
+    "strategic_score": 95,
+    "capability_tags": [
+      "红队测试 Agent",
+      "本地 CLI",
+      "终端界面"
+    ],
+    "brief_zh": {
+      "summary": "一个用于红队测试的自主 Agent；README 将其定位为可通过 Docker Compose 在本地使用的开源 CLI/TUI，并说明项目正迁移至 Rust、准备桌面端。",
+      "capabilities": "红队测试 Agent、本地 CLI、终端界面、Docker Compose 部署",
+      "verified_at": "2026-12-08",
+      "evidence_sources": [
+        "https://github.com/BitterSecurity/Decepticon"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；未执行安全测试，也未验证攻击能力或适用范围。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "stablyai",
+    "name": "orca",
+    "full_name": "stablyai/orca",
+    "url": "https://github.com/stablyai/orca",
+    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+    "language": "TypeScript",
+    "total_stars": 172544,
+    "forks": 11076,
+    "stars_this_period": 3294,
+    "source_slice": "typescript",
+    "source_slices": [
+      "typescript"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code",
+        "codex",
+        "ghostty",
+        "grok-bot",
+        "hermes-agent",
+        "mobile-app",
+        "muse",
+        "openclaw",
+        "opencode",
+        "orchestration",
+        "pi",
+        "runtime",
+        "swarm",
+        "terminal",
+        "worktrees",
+        "yc-backed"
+      ],
+      "license": "MIT",
+      "open_issues": 12748,
+      "created_at": "2026-03-17T03:28:57Z",
+      "pushed_at": "2026-12-10T22:06:25Z",
+      "homepage": "https://orca.dev",
+      "default_branch": "main",
+      "forks": 11076,
+      "watchers": 210,
+      "archived": false,
+      "size_kb": 4707397
+    },
+    "readme_content": "<h1 align=\"center\">\n  <a href=\"https://orca.dev\"><img src=\"resources/build/icon.png\" alt=\"Orca\" width=\"64\" valign=\"middle\" /></a> Orca\n</h1>\n\n<p align=\"center\">\n  <a href=\"https://github.com/stablyai/orca\"><img src=\"https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C\" alt=\"GitHub stars\" /></a>\n  <a href=\"https://github.com/stablyai/orca/releases\"><img src=\"docs/assets/readme-downloads.svg\" alt=\"Total downloads across all releases\" /></a>\n  <img src=\"https://img.shields.io/badge/license-MIT-08C?style=flat\" alt=\"License: MIT\" />\n  <a href=\"https://discord.gg/fzjDKHxv8Q\"><img src=\"https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white\" alt=\"Join the Orca Discord\" /></a>\n  <a href=\"https://x.com/orca_build\"><img src=\"https://img.shields.io/badge/X-000000?logo=x&logoColor=white\" alt=\"Follow Orca on X\" /></a>\n  <img src=\"https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square\" alt=\"Supported platforms: macOS, Windows, and Linux\" />\n</p>\n\n<p align=\"center\">\n  <sub><a href=\"docs/readme/README.zh-CN.md\">中文</a> · <a href=\"docs/readme/README.ja.md\">日本語</a> · <a href=\"docs/readme/README.ko.md\">한국어</a> · <a href=\"docs/readme/README.es.md\">Español</a> · <a href=\"docs/readme/README.fr.md\">Français</a> · <a href=\"docs/readme/README.pt.md\">Português</a> · <a href=\"docs/readme/README.tr.md\">Türkçe</a> · <a href=\"docs/readme/README.ru.md\">Русский</a> · <a href=\"docs/readme/README.uk.md\">Українська</a></sub>\n</p>\n\n<h2 align=\"center\">Bots inside your agent IDE.</h2>\n\n<p align=\"center\">\n  Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.\n</p>\n\n<h3 align=\"center\"><a href=\"https://orca.dev/download\"><ins>Download Orca</ins></a> &nbsp;·&nbsp; <a href=\"https://orca.dev/bots\"><ins>Explore bots →</ins></a></h3>\n\n<p align=\"center\">\n  <img src=\"docs/assets/readme-hero.jpg\" alt=\"Orca desktop app with a coordinator agent running worker agents in parallel workspaces, and the Orca mobile app in the corner\" width=\"960\" />\n</p>\n\n## Features\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Orca Bots\n\nAsk a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request. It runs on your own Claude Code or Codex. Open its work in Orca to review it or step in.\n\n[Overview](https://orca.dev/bots) · [Security](https://orca.dev/docs/bots/security) · [Docs →](https://orca.dev/docs/bots)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/bots\"><picture><source srcset=\"docs/assets/readme-features/bots.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/bots.poster.jpg\" alt=\"A bot in Orca that fixed a checkout bug with two workers, linked the pull request, and is waiting on a question under Needs you\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Chat or Terminal\n\nRun any agent in Chat UI or as the raw CLI, and move a conversation between the two without losing context.\n\n[Docs →](https://orca.dev/docs/agents/native-chat)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/agents/native-chat\"><picture><source srcset=\"docs/assets/readme-features/chat-or-terminal.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/chat-or-terminal.poster.jpg\" alt=\"The same agent conversation in Chat UI and in the terminal, side by side\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Orchestrate Agents\n\nHand a big task to one agent. It splits the work, starts worker agents in their own workspaces, and brings their results back to you.\n\n[Docs →](https://orca.dev/docs/cli/orchestration)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/cli/orchestration\"><picture><source srcset=\"docs/assets/readme-features/orchestration.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/orchestration.poster.jpg\" alt=\"A coordinator agent splitting a task between two worker agents and reporting their results\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Run Anywhere\n\nPair a Remote Orca Server, work on any SSH host, or give a worktree its own cloud VM. Your agents keep running when your laptop sleeps.\n\n[Docs →](https://orca.dev/docs/ways-to-run)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/ways-to-run\"><picture><source srcset=\"docs/assets/readme-features/remote.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/remote.poster.jpg\" alt=\"Choosing which machine a new worktree runs on, from this computer to an SSH host or a per-workspace environment\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Mobile App\n\nPair Orca with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.\n\n[iOS App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK 0.0.75](https://github.com/stablyai/orca/releases/download/android-v0.0.75/app-release.apk) · [Docs →](https://orca.dev/docs/mobile)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/mobile\"><picture><source srcset=\"docs/assets/readme-features/mobile-companion.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/mobile-companion.poster.jpg\" alt=\"The Orca mobile app getting a notification that Claude needs input, opening the session, and replying so the agent opens the PR\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Review AI Output\n\nReview diffs, leave notes on exact changed lines, and send focused feedback back to an agent.\n\n[Docs →](https://orca.dev/docs/review/annotate-ai-diff)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/review/annotate-ai-diff\"><picture><source srcset=\"docs/assets/readme-features/annotate-ai-diffs.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/annotate-ai-diffs.poster.jpg\" alt=\"A note on a changed diff line sent back to the agent\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Git Integration\n\nDraft commit messages and pull requests from the diff, then send failing checks or PR review comments back to an agent to fix.\n\n[Docs →](https://orca.dev/docs/review/commit-push)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/review/commit-push\"><picture><source srcset=\"docs/assets/readme-features/git-integration.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/git-integration.poster.jpg\" alt=\"Drafting a commit and pull request, then sending a review comment back to the agent\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Parallel Worktrees\n\nQuickly split tasks into isolated environments, so multiple agents can work side by side without interfering with each other.\n\n[Docs →](https://orca.dev/docs/model/worktrees)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/model/worktrees\"><picture><source srcset=\"docs/assets/readme-features/parallel-worktrees.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/parallel-worktrees.poster.jpg\" alt=\"Creating a new worktree with its own agent next to other running worktrees\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Design Mode\n\nClick any element in Orca's browser to copy its HTML, styles, and selector, then paste it into your agent's chat.\n\n[Docs →](https://orca.dev/docs/browser/design-mode)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/browser/design-mode\"><picture><source srcset=\"docs/assets/readme-features/design-mode.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/design-mode.poster.jpg\" alt=\"Picking a button in Orca's browser and sending it to the agent's chat\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### GitHub &amp; Linear, Native\n\nSee your GitHub and Linear tasks in one place, and start a workspace for each when you're ready to build.\n\n[Docs →](https://orca.dev/docs/review/linear)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/review/linear\"><picture><source srcset=\"docs/assets/readme-features/github-linear-tasks.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/github-linear-tasks.poster.jpg\" alt=\"GitHub and Linear issues in Orca, with a workspace started from a Linear issue\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Orca CLI\n\nAnything you can do in Orca, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line.\n\n[Docs →](https://orca.dev/docs/cli/overview)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/cli/overview\"><picture><source srcset=\"docs/assets/readme-features/orca-cli.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/orca-cli.poster.jpg\" alt=\"An agent running orca worktree create to start a worker in a new worktree\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Plugins\n\nThemes, editors, languages, and panels from the community, installed in a click.\n\n[Browse plugins →](https://orca.dev/plugins)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/plugins\"><picture><source srcset=\"docs/assets/readme-features/plugins.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/plugins.poster.jpg\" alt=\"Installing the Orca Midnight theme from the plugin catalog\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Split Anything\n\nPut agents, terminals, browsers, and diffs side by side in split panes shaped to the task.\n\n[Docs →](https://orca.dev/docs/model/tabs-panes-splits)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/model/tabs-panes-splits\"><picture><source srcset=\"docs/assets/readme-features/split-anything.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/split-anything.poster.jpg\" alt=\"Dragging tabs into split panes with an agent, browser, terminal, and diff\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n</table>\n\n**Also in the box:**\n\n- **[Bot Schedules &amp; Triggers](https://orca.dev/docs/bots#put-it-on-a-schedule)**: run a bot every weekday at 9, or when a pull request opens, a check fails, or a webhook fires.\n- **[Bot Memory in Markdown](https://orca.dev/docs/bots/security#what-you-can-review)**: a bot's soul and memory are plain Markdown files (`SOUL.md`, `MEMORY.md`) you can read and edit.\n- **[Drag Files to Agents](https://orca.dev/docs/editing/file-explorer)**: drag files from the explorer, or images from your desktop, straight into an agent's prompt.\n- **[Jump Anywhere](https://orca.dev/docs/model/quick-open)**: one shortcut jumps to any workspace or tab across every repo and host.\n- **[Rich Previews](https://orca.dev/docs/editing/viewers)**: open images, PDFs, and Markdown right in the workspace, next to the agent that made them.\n- **[Mobile Emulator](https://orca.dev/docs/cli/overview#mobile-emulator)**: run an iOS Simulator or Android emulator beside your agent, and let it tap, type, and check its own work.\n- **[Dictation](https://orca.dev/docs/settings#voice)**: press a shortcut and talk. Orca types what you say into the agent's prompt or terminal.\n- **[Usage &amp; Accounts](https://orca.dev/docs/agents/usage-tracking)**: see how much of your agent limits you've used and when they reset, and switch accounts without logging out.\n- **[Automations](https://orca.dev/docs/cli/automations)**: schedule prompts to run on any repo: nightly dependency bumps, weekly triage, flaky-test sweeps.\n- **[Computer Use](https://orca.dev/docs/cli/computer-use)**: when there's no CLI or API, agents can see and drive desktop apps and external browsers.\n- **And many, many more**: we ship daily, so this list is perpetually behind. The [changelog](https://github.c",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"orca\",\n  \"version\": \"1.4.214\",\n  \"description\": \"Next-gen IDE for parallel agentic development\",\n  \"homepage\": \"https://github.com/stablyai/orca\",\n  \"author\": \"stablyai\",\n  \"bin\": {\n    \"orca\": \"./out/cli/index.js\",\n    \"orca-dev\": \"./config/scripts/development/launch/orca-dev.mjs\"\n  },\n  \"main\": \"./out/main/index.js\",\n  \"scripts\": {\n    \"check:dependencies\": \"pnpm run build:packages && node config/scripts/dependency-security/audit-tools/check-dependency-security.mjs\",\n    \"install:release\": \"pnpm install --frozen-lockfile --cpu=current,x64,arm64\",\n    \"audit:perf\": \"oxlint --config config/oxlint-performance-audit.json --format json src\",\n    \"eval:bot-automations\": \"node config/scripts/workspace-package-build/build-workspace-packages.mjs && vitest run --config config/vitest.bot-automation-eval.config.ts\",\n    \"eval:bot-orchestration\": \"node config/scripts/workspace-package-build/build-workspace-packages.mjs && vitest run --config config/vitest.bot-orchestration-eval.config.ts\",\n    \"audit:perf:type-aware\": \"oxlint --type-aware --config config/oxlint-performance-audit-type-aware.json --format json src\",\n    \"test:perf:contracts\": \"vitest run --config config/vitest.performance.config.ts\",\n    \"format\": \"oxfmt --write .\",\n    \"lint\": \"node config/scripts/preflight/changed-checks/run-lint.mjs\",\n    \"audit:code-quality\": \"pnpm run audit:code-quality:native && pnpm run audit:code-quality:type-aware && pnpm run audit:react-doctor\",\n    \"audit:code-quality:native\": \"oxlint --config config/oxlint-code-quality-native-plugins.json src config tests mobile --deny-warnings\",\n    \"audit:code-quality:type-aware\": \"oxlint --type-aware --config config/oxlint-code-quality-type-aware.json src config tests --deny-warnings\",\n    \"audit:react-doctor\": \"node config/scripts/dependency-security/audit-tools/run-audit-tool.mjs react-doctor . --yes --no-supply-chain --no-telemetry --blocking none\",\n    \"audit:dead-code\": \"node config/scripts/dependency-security/audit-tools/run-audit-tool.mjs knip --config config/knip.json\",\n    \"check:changed\": \"node config/scripts/preflight/changed-checks/check-changed.mjs\",\n    \"check:code-quality:changed\": \"node config/scripts/preflight/changed-checks/check-changed-code-quality.mjs\",\n    \"lint:js-plugins\": \"oxlint --config config/oxlint-js-plugins.json src config tests mobile native .github\",\n    \"lint:ast-grep\": \"ast-grep scan --config config/sgconfig.yml --min-severity warning src config tests mobile\",\n    \"lint:ast-grep-gates\": \"node config/scripts/static-analysis/structural-scan/ast-grep-gates.mjs\",\n    \"lint:ast-grep:flaky-tests\": \"ast-grep scan --config config/sgconfig.yml --filter \\\"^test-\\\" src config tests mobile\",\n    \"test:ast-grep\": \"ast-grep test --config config/sgconfig.yml --skip-snapshot-tests\",\n    \"check:dead-classes\": \"oxlint --config config/oxlint-dead-classes.json src/renderer\",\n    \"lint:design-system\": \"oxlint --config config/oxlint-design-system.json src/renderer\",\n    \"check:react-doctor:changed\": \"node config/scripts/static-analysis/react-doctor/check-react-doctor-changed.mjs\",\n    \"doctor\": \"node config/scripts/dependency-security/audit-tools/run-audit-tool.mjs react-doctor . --no-telemetry\",\n    \"lint:react-doctor\": \"oxlint --config config/oxlint-react-doctor.json src/renderer mobile\",\n    \"lint:react-doctor:changed\": \"node config/scripts/static-analysis/react-doctor/lint-react-doctor-changed.mjs\",\n    \"lint:rust\": \"node config/scripts/native-build/rust-clippy.mjs\",\n    \"test:rust\": \"node config/scripts/native-build/rust-clippy.mjs --test\",\n    \"prepare\": \"husky\",\n    \"test\": \"node config/scripts/workspace-package-build/build-workspace-packages.mjs && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && node config/scripts/test-runtime/execution-policy/run-vitest.mjs run --config config/vitest.config.ts\",\n    \"test:changed\": \"node config/scripts/workspace-package-build/build-workspace-packages.mjs && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && node config/scripts/test-runtime/execution-policy/run-vitest.mjs run --config config/vitest.config.ts --changed=HEAD\",\n    \"test:node\": \"pnpm run build:packages && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && vitest run --config config/vitest.config.ts\",\n    \"test:node-server\": \"node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/ci/unit-selection/run-node-server-tests.mjs\",\n    \"test:skill-sharing:release\": \"vitest run --config config/vitest.config.ts src/main/skills\",\n    \"test:repro:remote-agent-session\": \"pnpm run build:cli && pnpm run build:electron-vite && node config/scripts/diagnostics/remote-agent-authority/remote-agent-session-authority-repro.mjs\",\n    \"capture:agent-transcript\": \"node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && node config/scripts/diagnostics/terminal-transcripts/capture-agent-pty-transcript.mjs\",\n    \"check:reliab",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "runtime",
+      "workspace",
+      "eval",
+      "automation"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 11,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 93
+    },
+    "strategic_score": 93,
+    "capability_tags": [
+      "并行编码",
+      "任务管理",
+      "远程开发"
+    ],
+    "brief_zh": {
+      "summary": "在桌面、移动端或远程环境中管理多个并行编码 Agent，使用已有模型订阅推进开发任务。",
+      "audience": "需要同时运行多个编码 Agent、并在不同终端统一管理它们的开发者和团队",
+      "capabilities": "并行编码、任务管理、远程开发",
+      "risk": "多 Agent 协作的真实收益依赖调度体验和失败恢复机制，需重点验证复杂任务下的稳定性",
+      "verified_at": "2026-09-26",
+      "evidence_sources": [
+        "https://github.com/stablyai/orca"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "magnitudedev",
+    "name": "magnitude",
+    "full_name": "magnitudedev/magnitude",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+    "language": "Rust",
+    "total_stars": 16318,
+    "forks": 1376,
+    "stars_this_period": 1750,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "rust"
+    ],
+    "metadata": {
+      "topics": [],
+      "license": "Apache-2.0",
+      "open_issues": 132,
+      "created_at": "2026-06-12T09:06:26Z",
+      "pushed_at": "2026-12-10T20:19:37Z",
+      "homepage": "https://magnitude.dev",
+      "default_branch": "main",
+      "forks": 1376,
+      "watchers": 69,
+      "archived": false,
+      "size_kb": 207402
+    },
+    "readme_content": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/brand/icon-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/brand/icon-light.svg\">\n    <img alt=\"Magnitude icon\" src=\"assets/brand/icon-light.svg\" width=\"120\">\n  </picture>\n</p>\n\n<h1 align=\"center\">Magnitude</h1>\n\n<p align=\"center\"><strong>Run powerful open models on the hardware you already own</strong></p>\n\n<p align=\"center\">\n  <a href=\"https://magnitude.dev/download\"><img src=\"https://img.shields.io/badge/-Download-gray?style=flat-square&labelColor=0369a1&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI%2BPHBhdGggZD0iTTEyIDN2MTIiLz48cGF0aCBkPSJtNyAxMCA1IDUgNS01Ii8%2BPHBhdGggZD0iTTQgMTd2MmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJ2LTIiLz48L3N2Zz4%3D\" alt=\"Download Magnitude\"></a>\n  <a href=\"https://docs.magnitude.dev\"><img src=\"https://img.shields.io/badge/%F0%9F%93%95-Docs-0369a1?style=flat-square&labelColor=0369a1&color=gray\" alt=\"Documentation\"></a>\n  <a href=\"https://discord.gg/EHt48pPWdC\"><img src=\"https://img.shields.io/badge/-Discord-gray?style=flat-square&logo=discord&logoColor=white&labelColor=5865F2\" alt=\"Discord\"></a>\n  <a href=\"https://x.com/usemagnitude\"><img src=\"https://img.shields.io/badge/-Twitter-gray?style=flat-square&logo=x&logoColor=white&labelColor=000000\" alt=\"Follow Magnitude on Twitter\"></a>\n  <a href=\"https://github.com/magnitudedev/magnitude/stargazers\"><img src=\"https://img.shields.io/github/stars/magnitudedev/magnitude\" alt=\"GitHub Repo stars\"></a>\n</p>\n\nMagnitude is an open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. One click connects it to the agent you already use (Pi, OpenCode, Hermes, Codex, and more).\n\n⭐ Help us reach more developers and grow the Magnitude community. Star this repo!\n\n## Get started\n\nDownload the installer:\n\n- **macOS:** [Apple silicon](https://magnitude.dev/api/installer?os=darwin&arch=arm64&package=dmg) · [Intel](https://magnitude.dev/api/installer?os=darwin&arch=x64&package=dmg)\n- **Windows:** [x64](https://magnitude.dev/api/installer?os=windows&arch=x64&package=windows-exe)\n- **Linux x64:** [.deb](https://magnitude.dev/api/installer?os=linux&arch=x64&package=deb) · [.rpm](https://magnitude.dev/api/installer?os=linux&arch=x64&package=rpm) · [.pkg.tar.zst](https://magnitude.dev/api/installer?os=linux&arch=x64&package=pacman)\n- **Linux ARM64:** [.deb](https://magnitude.dev/api/installer?os=linux&arch=arm64&package=deb) · [.rpm](https://magnitude.dev/api/installer?os=linux&arch=arm64&package=rpm)\n\n> [!NOTE]\n> **Updating from Desktop 0.3.21 or 0.3.22?** In-app updates fail on those two versions. Download and run the latest installer above (or from [magnitude.dev/download](https://magnitude.dev/download)) — it upgrades in-place and keeps your models, chats, and settings.\n\nSetting up a server? Install the CLI only:\n\n```sh\ncurl -fsSL https://magnitude.dev/install.sh | sh     # macOS / Linux\nirm https://magnitude.dev/install.ps1 | iex          # Windows PowerShell\n```\n\nFor more info, see [CLI only](https://docs.magnitude.dev/installation/cli-only). For Docker container installs, see [Docker](https://docs.magnitude.dev/installation/docker).\n\n## Why Magnitude?\n\n- **Use your whole machine:** streams experts from RAM and SSD, not just your GPU\n- **Tuned to your chip:** compiles and optimizes kernels per model on your exact hardware\n- **Works out of the box:** configures itself for your machine, no flags or manual tuning\n- **Built for concurrent agents:** flexing KV memory and shared prefix caches\n- **Works with your agent:** one click connects Pi, OpenCode, Hermes, Codex, and more\n- **Free, private, open source:** no token costs, nothing leaves your machine, Apache 2.0\n\n## How it runs on everyday hardware\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/benchmarks/machines-dark.svg\">\n  <img alt=\"Decode speed of Qwen 3.8 Flash Next and DeepSeek V4.1 Flash across Mac mini M5 Pro, RTX 3090, DGX Spark, and RTX 5090\" src=\"assets/benchmarks/machines-light.svg\" width=\"800\">\n</picture>\n\n[View full benchmarks →](https://magnitude.dev/benchmarks)\n\n## FAQ\n\n### How does it run models bigger than my memory?\n\nMost large open models today are ultra sparse MoEs: they are split into hundreds of small parts called experts, and only ~5% activate for each token. Magnitude spreads the model into tiers (GPU VRAM holds the shared layers and most used experts, system RAM holds the next tier of frequently used experts, and your NVMe SSD holds the rest). On every token, Magnitude predicts and prefetches upcoming experts up from SSD to RAM to VRAM before the GPU needs them.\n\n### Why is it faster than other local engines?\n\nOther engines ship one-size-fits-all kernels, because tuning each model for each chip by hand would take forever. Magnitude tunes kernels automatically on your actual chip when you download a model, pairs each model with its best speculative decoding drafter, and predicts and prefetches streamed experts off RAM and SSD ahead of time. [See the full benchmarks.](https://magnitude.dev/benchmarks)\n\n### What hardware do I need?\n\nAny Apple Silicon, NVIDIA, AMD, or Intel GPU, or nothing but a CPU, on macOS, Linux, or Windows (desktop app, headless CLI, or Docker). VRAM needs to fit at least the active experts for a model; beyond that, the more experts you can cache in VRAM and RAM the faster it runs, and a faster NVMe SSD (like PCIe 5.0) speeds up anything that spills to disk. Magnitude profiles your machine and recommends the best models before you download anything.\n\n### Which models can I run?\n\nAny GGUF model from Hugging Face in a supported family, including fine-tunes and other people's quants. We write optimized kernels for each of the most popular open-weight families, including sparse MoE models that stream from RAM and SSD. See the families and the models we recommend at [magnitude.dev/models](https://magnitude.dev/models).\n\n### Which agents work with it?\n\nOne click connects Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi, and Cline. Anything else works through the OpenAI-compatible API.\n\n### Will streaming wear out my SSD or slow down my computer?\n\nNo. Streaming model weights from your SSD is strictly read-only, so it causes zero flash wear. Magnitude also uses direct uncached reads instead of OS disk swap, and dynamically shrinks KV memory when sessions go idle so your computer stays responsive.\n\n### Is it free and private?\n\nYes. Magnitude is 100% free and open source under Apache 2.0. Prompts, files, and models stay on your machine, with no token costs, API keys, or internet connection needed once a model is downloaded.\n",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "memory",
+      "inference"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 11,
+      "productize": 14,
+      "adoption": 8,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 91
+    },
+    "strategic_score": 91,
+    "capability_tags": [
+      "本地推理",
+      "硬件适配",
+      "模型接入"
+    ],
+    "brief_zh": {
+      "summary": "检测本机硬件并推荐、下载和运行适配的本地模型，通过推理服务接入现有编码 Agent。",
+      "capabilities": "本地推理、硬件适配、模型接入",
+      "verified_at": "2026-09-06",
+      "evidence_sources": [
+        "https://github.com/magnitudedev/magnitude"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description 与 README；功能声明未做运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "PurpleDoubleD",
+    "name": "locally-uncensored",
+    "full_name": "PurpleDoubleD/locally-uncensored",
+    "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+    "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+    "language": "TypeScript",
+    "total_stars": 7252,
+    "forks": 1042,
+    "stars_this_period": 1094,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "typescript"
+    ],
+    "metadata": {
+      "topics": [
+        "agent",
+        "ai-chat",
+        "ai-studio",
+        "all-in-one",
+        "coding-agent",
+        "desktop-app",
+        "flux",
+        "image-generation",
+        "linux",
+        "llm",
+        "local-ai",
+        "local-llm",
+        "open-source",
+        "privacy",
+        "self-hosted",
+        "stable-diffusion",
+        "uncensored",
+        "uncensored-ai",
+        "video-generation",
+        "windows"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 39,
+      "created_at": "2026-03-24T21:52:47Z",
+      "pushed_at": "2026-12-10T19:31:57Z",
+      "homepage": "https://locallyuncensored.com",
+      "default_branch": "master",
+      "forks": 1042,
+      "watchers": 69,
+      "archived": false,
+      "size_kb": 82537
+    },
+    "readme_content": "<div align=\"center\">\n\n<img src=\"logos/LU-monogram-bw.png\" alt=\"Locally Uncensored\" width=\"80\">\n\n# Locally Uncensored\n\n**The all-in-one local AI studio for your desktop. Chat, images, video and a coding agent in one app. Install it, pick a model, go.**\n\nFree and open source. In local mode everything runs on your own machine. No Docker, no terminal, no config files. The platforms are listed under [Download](#download).\n\n[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)\n[![GitHub stars](https://img.shields.io/github/stars/PurpleDoubleD/locally-uncensored?style=social)](https://github.com/PurpleDoubleD/locally-uncensored/stargazers)\n[![GitHub last commit](https://img.shields.io/github/last-commit/PurpleDoubleD/locally-uncensored)](https://github.com/PurpleDoubleD/locally-uncensored/commits)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/PurpleDoubleD/locally-uncensored/badge)](https://scorecard.dev/viewer/?uri=github.com/PurpleDoubleD/locally-uncensored)\n[![CodeQL](https://github.com/PurpleDoubleD/locally-uncensored/actions/workflows/codeql.yml/badge.svg)](https://github.com/PurpleDoubleD/locally-uncensored/actions/workflows/codeql.yml)\n[![GitHub Discussions](https://img.shields.io/github/discussions/PurpleDoubleD/locally-uncensored)](https://github.com/PurpleDoubleD/locally-uncensored/discussions)\n[![Discord](https://img.shields.io/discord/1496087522042843146?style=flat-square&logo=discord&label=Discord&color=5865F2)](https://locallyuncensored.com/discord)\n[![Website](https://img.shields.io/badge/Website-locallyuncensored.com-8b5cf6)](https://locallyuncensored.com)\n\n<img src=\"docs/demo.gif\" alt=\"Locally Uncensored in use\" width=\"700\">\n\n[Download](#download) · [Three steps](#three-steps) · [What is in the box](#what-is-in-the-box) · [How it compares](#how-it-compares) · [Models](#models-that-run-well) · [FAQ](#faq)\n\n| Chat that draws your images | Images and video in the same window |\n|:---:|:---:|\n| ![Chat](docs/screenshots/chat_generate_dark.webp) | ![Create](docs/screenshots/create_gallery_dark.webp) |\n| **The coding agent shows the diff first** | **Agent mode does the legwork** |\n| ![Coding agent](docs/screenshots/coding_review_dark.webp) | ![Agent mode](docs/screenshots/agent_mode_dark.webp) |\n\n</div>\n\n---\n\n## In short\n\n- **What it is:** one desktop app for AI on your own machine: chat, a coding agent, images and video. Free and open source (AGPL-3.0), no account needed for local use.\n- **Who it is for:** anyone who wants local AI without a terminal, Docker or config files, from first try to daily use.\n- **Download:** Windows 10 and 11 (`setup.exe`), macOS 14 or newer on Apple Silicon (`.dmg`), Linux (`.AppImage`, `.deb`, `.rpm`) and Android (`.apk`). The files are in the [Download](#download) table.\n- **Your hardware:** chat runs on most PCs with 8 GB of RAM. Images want a graphics card with 6 to 8 GB of VRAM, the bigger video models 12 GB or more.\n- **Not enough GPU?** Optional LU Cloud runs the big models on hosted GPUs from the same app, with the Cloud switch: a credit pack for €15 with no subscription, or Hosted for €19 a month. [Plans and packs](https://lu-labs.ai/pricing?src=github&utm_source=github&utm_medium=readme). Local mode stays free.\n\n## Download\n\nTake the latest build from [Releases](https://github.com/PurpleDoubleD/locally-uncensored/releases/latest).\n\n| Platform | File | Status |\n|----------|------|--------|\n| Windows 10 and 11 | [`Locally.Uncensored_3.1.6_x64-setup.exe`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/Locally.Uncensored_3.1.6_x64-setup.exe) (NSIS, recommended) or [`Locally.Uncensored_3.1.6_x64_en-US.msi`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/Locally.Uncensored_3.1.6_x64_en-US.msi) | Tested every release, signed auto update channel |\n| Linux | [`Locally.Uncensored_3.1.6_amd64.AppImage`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/Locally.Uncensored_3.1.6_amd64.AppImage), [`Locally.Uncensored_3.1.6_amd64.deb`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/Locally.Uncensored_3.1.6_amd64.deb) or [`Locally.Uncensored-3.1.6-1.x86_64.rpm`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/Locally.Uncensored-3.1.6-1.x86_64.rpm) | Built on every release |\n| macOS 14 or newer, Apple Silicon (Beta) | [`LU_3.1.6_aarch64.dmg`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/LU_3.1.6_aarch64.dmg) | Signed with an Apple Developer ID and notarized by Apple. Intel Macs are not supported. The app has run on one Mac so far. Voice has been tried by hand in the app on a Mac and works. Computer control is in the Mac app but not fully tested yet on macOS. Remote Access and the automatic update are not confirmed on macOS |\n| Android 7.0 or newer (arm64) | [`LU-3.1.6-Android.apk`](https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.6/LU-3.1.6-Android.apk) | The phone app. Not in the Play Store yet: install the file from this page. SHA-256 `46e78c38677007f088574b4e998eb2e313bd53eb1bf1f8c55521c1aec1bafdfb` |\n\n<!-- MAC: the macOS row above is the one place in this file that says whether there is a Mac build. This is the Mac version of the row. It is true only for the .dmg that the release run built, signed and notarized, so it goes out after that run is green. -->\n\nSome antivirus engines flag unsigned NSIS installers that download other binaries, which is a false positive. The installer is built by GitHub Actions from the public source on `master`, and the update channel is signed against a public minisign key, so you can verify both: see [SECURITY.md](SECURITY.md#antivirus--browser-false-positives).\n\n**Windows shows a blue \"Windows protected your PC\" box?** That is SmartScreen, and it is expected for now: the installer does not carry a code signing certificate yet, so Windows does not know it. Click **More info**, then **Run anyway**. The installer is built by GitHub Actions from the public source, and [SECURITY.md](SECURITY.md#antivirus--browser-false-positives) shows how to check it before you run it.\n\nCode signing for the Windows installers: free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). SignPath Foundation has accepted the project, and the box goes away once the certificate is in place.\n\nCurrent release: **v3.1.6** (December 2026). Every change since 1.0.0 is in [CHANGELOG.md](CHANGELOG.md).\n\n3.1.6 loads Qwen 4 models and fixes the image model install on a Mac. 3.1.5 puts two or three of your trained characters in one picture, makes long videos from scenes, and frees the graphics card by itself before a run. 3.1.3 brought Scene to Video to the desktop app.\n\n3.1.0 rebuilds the coding agent (review changes hunk by hunk, steer a running task, rewind to before any message), adds watchers that run a task on a schedule, makes 3D models in Create on your own computer or on LU Cloud, and gives your characters one place in Create. Web search reads the pages for you with sources, the gallery keeps every picture, the chat gets its own look, Neurons is back as a plugin, and Parakeet joins Whisper for dictation. The full list is in [CHANGELOG.md](CHANGELOG.md).\n\n3.0.10 fixed lost chats from 3.0.8 and 3.0.9. Short summaries of the earlier releases, 3.0.9 back to 3.0.1, are at the end of [CHANGELOG.md](CHANGELOG.md#release-summaries-from-the-readme).\n\n## Mobile app (Android, iPhone)\n\nLU is also available as an app for your phone. The current APK comes from the 3.1.6 release.\n\n- **Android:** download `LU-3.1.6-Android.apk` from the [3.1.6 release](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.6). Needs Android 7.0 or newer on a 64-bit (arm64) phone. Allow installing apps from your browser or file app when Android asks. SHA-256: `46e78c38677007f088574b4e998eb2e313bd53eb1bf1f8c55521c1aec1bafdfb`\n- **iPhone:** in review at the App Store.\n- **Google Play:** coming later.\n\nWhat the app does:\n- Run AI models on your phone and chat offline. Chats with on-device models stay on the phone.\n- Ask questions about your own documents. Memory and personas.\n- Optional LU Cloud with your account: larger hosted chat models, Create (images and video) and dictation.\n- Connect to LU on your own computer over your home Wi-Fi and chat with the models on your PC.\n\nLater APKs install over this one and keep your data. The Google Play version will be signed by Google: to switch to it, export your chats first (Settings, Data) and uninstall the APK.\n\n## Three steps\n\n1. **Install.** Run the installer like any other program. On first launch a wizard looks for an AI engine that is already running on your machine, and installs one for you with a single click if there is none. It does the same for ComfyUI, which draws the images and video.\n2. **Pick a model.** The model manager marks which models fit your hardware and downloads them in one click. It works with the engine you already have (Ollama, LM Studio and others) and can link models those tools already store, without copying them. Loading a model in Ollama or LM Studio can be cancelled, and an Ollama model that runs partly on the processor says so.\n3. **Create.** Chat, Create, Code and Agent are tabs in one window. Type in one, switch to the next, keep the same models.\n\nWalkthrough with screenshots: [Getting started guide](https://locallyuncensored.com/guide/). New to local AI: [the five minute beginner guide](https://locallyuncensored.com/blog/how-to-run-ai-locally.html).\n\n<details>\n<summary><strong>Build from source, or contribute</strong></summary>\n\n```bash\ngit clone https://github.com/PurpleDoubleD/locally-uncensored.git\ncd locally-uncensored\nnpm install\nnpm run dev          # browser dev mode\nnpm run tauri build  # desktop binary\n```\n\n`setup.bat` on Windows and `setup.sh` on Linux and macOS bootstrap Node, Git and Ollama for dev mode. See the [contributing guide](CONTRIBUTING.md).\n\n</details>\n\n## What is in the box\n\n**Chat.** Models that answer directly, without refusals, next to the mainstream ones in the same menu. Thinking is shown as it happens, with an effort control on the models that offer one. Upload an image and ask about it (a local model with image input is downloaded together with its image part, the second file it needs to see pictures), chat with your own documents through a local index, talk instead of typing and have answers read back, keep a memory across conversations, switch personas, and import your ChatGPT, Claude or Gemini export so the old threads come with you. A long conversation folds its older turns into a summary instead of running out of room.\n\n**Create.** Images and video on your own GPU through a ComfyUI the app installs, starts, repairs and updates for you. No node graphs. The lanes are text to image, edit and image to image with a mask for inpainting, remove background, video, animate an image, extend a clip, motion control, talking character, music, and Character Studio, which trains a character on your own card and drops it into your local LoRA folder. A LoRA picker with a stack and strength sliders reads the folder live, and everything you make lands in the gallery. Upscale and Erase Object are the two lanes that run in the cloud only. [How it works](https://locallyuncensored.com/blog/easiest-local-ai-image-generator.html).\n\n**Code.** A coding agent that builds a map of the repo, edits only the lines you asked for, shows the diff before it applies anything, runs your tests and reads the failures, and carries typed git tools and per project rules in a `.lurules` file. Ask, Plan and Bypass modes per conversation, a file explorer with preview, and a workspace per project. A Local API in Settings puts every local model on one OpenAI compatible address behind a token, so your other coding tools can use the same m",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"locally-uncensored\",\n  \"version\": \"3.1.6\",\n  \"private\": false,\n  \"description\": \"The all-in-one local AI studio for your desktop: chat, images, video and a coding agent in one app.\",\n  \"license\": \"AGPL-3.0-only\",\n  \"author\": \"purpledoubled\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/purpledoubled/locally-uncensored.git\"\n  },\n  \"keywords\": [\n    \"ai\",\n    \"local\",\n    \"ollama\",\n    \"comfyui\",\n    \"uncensored\",\n    \"private\",\n    \"chat\",\n    \"image-generation\",\n    \"video-generation\"\n  ],\n  \"engines\": {\n    \"node\": \">=22\"\n  },\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"node scripts/copy-face-assets.mjs && vite\",\n    \"build\": \"node scripts/copy-face-assets.mjs && vite build\",\n    \"dev:mobile\": \"VITE_LU_BUILD_TARGET=mobile vite\",\n    \"build:mobile\": \"VITE_LU_BUILD_TARGET=mobile vite build\",\n    \"lint\": \"eslint .\",\n    \"typecheck\": \"tsc -b --force\",\n    \"cycles\": \"madge --circular --extensions ts,tsx src\",\n    \"test\": \"vitest run\",\n    \"test:security-deps\": \"node --test scripts/security-dependencies.test.mjs\",\n    \"preview\": \"vite preview\",\n    \"tauri\": \"tauri\",\n    \"tauri:dev\": \"tauri dev\",\n    \"tauri:build\": \"tauri build\",\n    \"test:e2e\": \"playwright test\"\n  },\n  \"dependencies\": {\n    \"@mediapipe/tasks-vision\": \"1.2.3\",\n    \"@pipecat-ai/client-js\": \"1.13.1\",\n    \"@pipecat-ai/websocket-transport\": \"1.7.2\",\n    \"@react-three/drei\": \"^10.7.9\",\n    \"@react-three/fiber\": \"^9.8.2\",\n    \"@supabase/supabase-js\": \"^2.110.0\",\n    \"@tauri-apps/plugin-shell\": \"^2.3.5\",\n    \"@tauri-apps/plugin-updater\": \"2.12.0\",\n    \"@types/react-syntax-highlighter\": \"^15.5.13\",\n    \"@types/uuid\": \"^10.0.0\",\n    \"dotenv\": \"^17.3.1\",\n    \"framer-motion\": \"^12.38.0\",\n    \"jszip\": \"^3.10.2\",\n    \"katex\": \"^0.17.0\",\n    \"lucide-react\": \"^1.0.1\",\n    \"mammoth\": \"^1.12.0\",\n    \"pdfjs-dist\": \"^6.3.289\",\n    \"react\": \"^19.2.4\",\n    \"react-dom\": \"^19.2.4\",\n    \"react-markdown\": \"^10.1.0\",\n    \"react-syntax-highlighter\": \"^16.1.2\",\n    \"rehype-katex\": \"^7.0.1\",\n    \"remark-gfm\": \"^4.0.1\",\n    \"remark-math\": \"^6.0.0\",\n    \"tailwindcss\": \"^4.3.5\",\n    \"three\": \"0.183.2\",\n    \"uuid\": \"^14.0.3\",\n    \"zustand\": \"^5.1.0\"\n  },\n  \"devDependencies\": {\n    \"@eslint/js\": \"^9.39.4\",\n    \"@playwright/test\": \"^1.65.0\",\n    \"@tailwindcss/vite\": \"^4.3.5\",\n    \"@tauri-apps/api\": \"2.10.1\",\n    \"@tauri-apps/cli\": \"2.11.5\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@types/node\": \"^24.12.0\",\n    \"@types/react\": \"^19.2.14\",\n    \"@types/react-dom\": \"^19.2.3\",\n    \"@types/three\": \"0.183.1\",\n    \"@vitejs/plugin-react\": \"^6.3.0\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-plugin-react-hooks\": \"^7.0.1\",\n    \"eslint-plugin-react-refresh\": \"^0.5.7\",\n    \"globals\": \"^17.14.0\",\n    \"jsdom\": \"^30.0.1\",\n    \"madge\": \"^8.0.0\",\n    \"typescript\": \"~5.9.3\",\n    \"typescript-eslint\": \"^8.72.2\",\n    \"vite\": \"8.3.8\",\n    \"vitest\": \"^4.1.12\"\n  },\n  \"overrides\": {\n    \"@tauri-apps/plugin-updater\": {\n      \"@tauri-apps/api\": \"$@tauri-apps/api\"\n    }\n  }\n}\n",
+    "strategic_keywords": [
+      "agent",
+      "llm",
+      "workflow"
+    ],
+    "relationship_label": "Skill 来源",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 8,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 9,
+      "risk_signal": 8,
+      "total": 89
+    },
+    "strategic_score": 89,
+    "capability_tags": [
+      "本地 AI 工作室",
+      "聊天",
+      "图像生成"
+    ],
+    "summary_source": "project_brief",
+    "brief_zh": {
+      "summary": "一个面向 Windows 与 Linux 的本地 AI 桌面工作室；README 说明它把聊天、图像与视频生成和编码 Agent 集成在同一应用中，可在本机运行而无需 Docker、终端或云端账户。",
+      "capabilities": "本地 AI 工作室、聊天、图像生成、视频生成、编码 Agent、桌面应用",
+      "verified_at": "2026-12-11",
+      "evidence_sources": [
+        "https://github.com/PurpleDoubleD/locally-uncensored"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；不同模型、平台兼容性及本地生成效果未独立验证。"
+    }
+  },
+  {
+    "owner": "pingdotgg",
+    "name": "t3code",
+    "full_name": "pingdotgg/t3code",
+    "url": "https://github.com/pingdotgg/t3code",
+    "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+    "language": "TypeScript",
+    "total_stars": 95793,
+    "forks": 16315,
+    "stars_this_period": 1243,
+    "source_slice": "typescript",
+    "source_slices": [
+      "typescript"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-orchestration",
+        "agents",
+        "ai",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "code",
+        "vibe-coding"
+      ],
+      "license": "MIT",
+      "open_issues": 4856,
+      "created_at": "2026-02-08T23:46:22Z",
+      "pushed_at": "2026-12-10T22:01:28Z",
+      "homepage": "https://t3.codes",
+      "default_branch": "main",
+      "forks": 16315,
+      "watchers": 144,
+      "archived": false,
+      "size_kb": 1630306
+    },
+    "readme_content": "<p align=\"center\">\n  <a href=\"https://t3.codes\">\n    <img src=\"./assets/prod/t3-black-web-icon-192x192.png\" width=\"80\" height=\"80\" alt=\"T3 Code logo\" />\n  </a>\n</p>\n\n<h1 align=\"center\">T3 Code</h1>\n\n<p align=\"center\">The open-source control plane for coding agents.</p>\n\n<p align=\"center\">\n  <a href=\"https://t3.codes/download\"><strong>Download</strong></a> ·\n  <a href=\"https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824\">iOS</a> ·\n  <a href=\"https://play.google.com/store/apps/details?id=com.t3tools.t3code\">Android</a> ·\n  <a href=\"https://app.t3.codes\">Web</a> ·\n  <a href=\"./docs/README.md\">Docs</a> ·\n  <a href=\"https://discord.gg/jn4EGJjrvv\">Discord</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://t3.codes\">\n    <img src=\"./.github/readme/hero.webp\" width=\"100%\" alt=\"T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex\" />\n  </a>\n</p>\n\nT3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.\n\nIt works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.\n\n## What you get\n\n- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.\n- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.\n- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.\n- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).\n- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.\n- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.\n- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).\n\n## Install\n\n### Desktop app\n\n[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:\n\n| Platform       | Command                                                              |\n| -------------- | -------------------------------------------------------------------- |\n| macOS          | `brew install --cask t3-code`                                        |\n| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |\n| Arch Linux     | `yay -S t3code-bin`                                                  |\n| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |\n| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |\n\nIf you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.\n\n### Command line\n\nThis installs the `t3` command. Run `t3` to start the server and open the web app.\n\n```bash\ncurl -fsSL https://t3.codes/install.sh | sh\n```\n\nOn Windows, in PowerShell:\n\n```powershell\nirm https://t3.codes/install.ps1 | iex\n```\n\nTo try it once without an install, run `npx t3@latest`.\n\n### Phone\n\nGet the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.\n\n### Sign in to an agent\n\nT3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.\n\n[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.\n\n## \"Wait, what are you selling me?\"\n\nNothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.\n\nWe wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork the source code and build the tool that you want, under your own name and branding.\n\n## Documentation\n\n- [Install and first run](./docs/user/install.md)\n- [Remote access from a phone or another machine](./docs/user/remote-access.md)\n- [Permission modes](./docs/user/permission-modes.md)\n- [Source control](./docs/user/source-control.md)\n- [Connect outside agents over MCP](./docs/user/outside-agents.md)\n- [FAQ](./docs/user/faq.md)\n\n[All docs](./docs/README.md) has the full list.\n\n## Contributing\n\nWe have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.\n\n- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.\n- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).\n- Build from source with the [development runbook](./docs/operations/00_development.md#first-checkout). The [architecture overview](./docs/internals/01_architecture.md) explains how it works.\n- Get help in [Discord](https://discord.gg/jn4EGJjrvv).\n\n## License\n\nThe source code in this repository is licensed under the [MIT License](./LICENSE).\n\n## Trademarks and forks\n\nThe MIT license applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos, and application icons.\n\nIf you fork, redistribute, or build on T3 Code's source code:\n\n- **Use your own branding.** Replace the T3 Code name, wordmark, logos, and application icons in any public fork, redistributed build, website, package, or app store listing.\n- **Be explicitly clear that your project is unofficial.** Do not use the T3 Code name, wordmark, logo, or branding in your own projects without making it unmistakably clear that your project is unofficial and not affiliated with or endorsed by T3 Tools, Inc.\n\nUsing our name, wordmark, logo, or branding in a way that suggests official status or affiliation is trademark infringement and unlawful. **Any project indicating or implying that it is an official version of T3 Code when it is not will be pursued to the full extent of the law.**\n\nSee [TRADEMARK.md](./TRADEMARK.md) for the full trademark and branding policy.\n",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"@t3tools/monorepo\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"prepare\": \"vp config --no-agent\",\n    \"dev\": \"node scripts/dev-runner.ts dev\",\n    \"profile:startup\": \"node scripts/profile-startup.mjs\",\n    \"dev:share\": \"node scripts/dev-runner.ts dev --share\",\n    \"dev:server\": \"node scripts/dev-runner.ts dev:server\",\n    \"dev:web\": \"node scripts/dev-runner.ts dev:web\",\n    \"dev:marketing\": \"vp run --filter @t3tools/marketing dev\",\n    \"dev:desktop\": \"node scripts/dev-runner.ts dev:desktop\",\n    \"migrate-dev-db\": \"node apps/server/scripts/migrate-dev-db.ts\",\n    \"start\": \"vp run --filter t3 start\",\n    \"start:desktop\": \"vp run --filter @t3tools/desktop start\",\n    \"start:marketing\": \"vp run --filter @t3tools/marketing preview\",\n    \"start:mock-update-server\": \"node scripts/mock-update-server.ts\",\n    \"screenshots:mobile\": \"node scripts/mobile-showcase.ts\",\n    \"icons:export\": \"node scripts/export-brand-icons.ts\",\n    \"icons:check\": \"node scripts/export-brand-icons.ts --check\",\n    \"i18n:check\": \"node scripts/i18n-check.ts\",\n    \"licenses:sync\": \"node scripts/sync-third-party-license-notices.ts\",\n    \"icons:export:android\": \"node scripts/export-android-icons.ts\",\n    \"build\": \"vp run --filter './apps/*' build\",\n    \"build:marketing\": \"vp run --filter @t3tools/marketing build\",\n    \"build:desktop\": \"vp run --filter @t3tools/desktop --filter t3 build\",\n    \"build:desktop:bundle\": \"vp run --filter @t3tools/desktop build:bundle\",\n    \"build:resource-monitor\": \"cargo build --locked --release --manifest-path native/resource-monitor/Cargo.toml\",\n    \"typecheck\": \"vp run -r --cache --concurrency-limit 4 typecheck\",\n    \"tc\": \"vp run -r --cache --concurrency-limit 4 typecheck\",\n    \"check:changed\": \"node scripts/check-changed.ts\",\n    \"report:server\": \"node scripts/metrics/server/server-metrics.ts\",\n    \"report:client\": \"node scripts/metrics/web/client-metrics.ts\",\n    \"report:wire\": \"node scripts/metrics/wire/wire-metrics.ts\",\n    \"lint\": \"vp lint --report-unused-disable-directives\",\n    \"i18n:untranslated\": \"node scripts/i18n-untranslated.ts\",\n    \"knip\": \"knip --preprocessor ./scripts/knip-schemas.ts\",\n    \"knip:check\": \"node scripts/knip-check.ts\",\n    \"knip:production\": \"knip --production --preprocessor ./scripts/knip-schemas.ts\",\n    \"lint:mobile\": \"node scripts/mobile-native-static-check.ts\",\n    \"mobile:install\": \"node scripts/mobile-native-client.ts ensure\",\n    \"mobile:audit\": \"node scripts/mobile-audit.ts\",\n    \"mobile:behavior\": \"node scripts/mobile-behavior.ts\",\n    \"mobile:metrics\": \"node scripts/metrics/mobile/mobile-metrics.ts\",\n    \"mobile:e2e\": \"node scripts/mobile-e2e.ts\",\n    \"scenarios\": \"vp run --filter @t3tools/scripts scenarios\",\n    \"scenarios:prove\": \"node scripts/prove-scenario.ts\",\n    \"test\": \"vp run -r test\",\n    \"test:cached\": \"node scripts/test-cached.ts\",\n    \"test:resource-monitor\": \"cargo test --locked --manifest-path native/resource-monitor/Cargo.toml\",\n    \"fmt\": \"vp fmt\",\n    \"fmt:check\": \"vp fmt --check\",\n    \"dist:desktop:artifact\": \"node scripts/build-desktop-artifact.ts\",\n    \"dist:desktop:dmg\": \"node scripts/build-desktop-artifact.ts --platform mac --target dmg\",\n    \"dist:desktop:dmg:arm64\": \"node scripts/build-desktop-artifact.ts --platform mac --target dmg --arch arm64\",\n    \"dist:desktop:dmg:x64\": \"node scripts/build-desktop-artifact.ts --platform mac --target dmg --arch x64\",\n    \"dist:desktop:linux\": \"node scripts/build-desktop-artifact.ts --platform linux --target AppImage --arch x64\",\n    \"dist:gnome-extension\": \"gnome-extensions pack apps/desktop/gnome-extension --extra-source=captureService.js --extra-source=captureFeedback.js --extra-source=feedbackGeometry.js --out-dir=release --force\",\n    \"dist:desktop:win\": \"node scripts/build-desktop-artifact.ts --platform win --target nsis\",\n    \"dist:desktop:win:arm64\": \"node scripts/build-desktop-artifact.ts --platform win --target nsis --arch arm64\",\n    \"dist:desktop:win:x64\": \"node scripts/build-desktop-artifact.ts --platform win --target nsis --arch x64\",\n    \"release:smoke\": \"node scripts/release-smoke.ts\",\n    \"clean\": \"rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist apps/*/dist-electron packages/*/dist .vite-plus apps/*/.vite-plus packages/*/.vite-plus\",\n    \"sync:repos\": \"node scripts/sync-reference-repos.ts\"\n  },\n  \"devDependencies\": {\n    \"@coderabbitai/config\": \"1.2.0\",\n    \"@effect/tsgo\": \"0.67.1\",\n    \"@shadcn/lint\": \"0.1.5\",\n    \"@types/node\": \"catalog:\",\n    \"knip\": \"6.53.0\",\n    \"vite-plus\": \"catalog:\"\n  },\n  \"engines\": {\n    \"node\": \"26.14.0\"\n  },\n  \"packageManager\": \"pnpm@12.26.0\"\n}\n",
+    "strategic_keywords": [
+      "agent",
+      "agents"
+    ],
+    "relationship_label": "Workspace 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 16,
+      "novelty": 4,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 8,
+      "risk_signal": 8,
+      "total": 80
+    },
+    "strategic_score": 80,
+    "capability_tags": [
+      "Agent 控制界面",
+      "移动端远程访问",
+      "Web 与桌面端"
+    ],
+    "brief_zh": {
+      "summary": "一个用于控制本机编码 Agent 的开源控制界面：README 标注提供移动端、Web 与 Electron 桌面端，可连接已在本机配置的 Claude Code、Codex、Cursor、Grok Build、OpenCode 和 Antigravity。",
+      "audience": "需要从电脑、网页或移动端统一查看和控制本机多个编码 Agent 的开发者",
+      "capabilities": "Agent 控制界面、移动端远程访问、Web 与桌面端、多个编码 Agent 连接、后台服务、MCP 连接",
+      "risk": "项目 README 明确仍处于早期阶段；远程访问、本机 Agent 权限和多提供商账号凭据需按实际部署方式审查。",
+      "verified_at": "2026-10-08",
+      "evidence_sources": [
+        "https://github.com/pingdotgg/t3code"
+      ],
+      "evidence_note": "依据本日抓取的 README；未安装客户端、配置远程访问或连接任一 Agent 提供商。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "XiaomingX",
+    "name": "ai-money-maker-handbook",
+    "full_name": "XiaomingX/ai-money-maker-handbook",
+    "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+    "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+    "language": "CSS",
+    "total_stars": 10897,
+    "forks": 1002,
+    "stars_this_period": 1193,
+    "source_slice": "all",
+    "source_slices": [
+      "all"
+    ],
+    "metadata": {
+      "topics": [
+        "awesome",
+        "jobleap"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 18,
+      "created_at": "2024-11-12T09:39:58Z",
+      "pushed_at": "2026-12-10T11:23:24Z",
+      "homepage": "https://mp.jobleap4u.com/",
+      "default_branch": "main",
+      "forks": 1002,
+      "watchers": 46,
+      "archived": false,
+      "size_kb": 4311
+    },
+    "readme_content": "# 兼职赚钱方案博物馆\n\n## 贡献方式\n欢迎大家贡献关于使用AI赚钱的案例，包括文章、网站、博客、推文等。\n## 贡献方法\n - 欢迎投稿，推荐或自荐文章/软件/资源，请[提交 issue](https://github.com/XiaomingX/ai-money-maker-handbook/issues/new) 。\n## AI副业赚钱资讯合集\n这是一个关于AI副业赚钱方法、工具和平台的合集，希望帮助大家在AI时代利用智能技术赚取工作之余的额外收入。\n## 如何开始副业最稳妥\n### 四条建议\n- **做内容搞流量**：通过搞流量找到需要产品的用户，与别人合作促成交易。\n- **卖铲子而非挖金子**：挖金子风险大，卖工具更容易。\n- **不想花钱就花时间**：通过时间不断试错找到赚钱的方法。\n- **做资产而不是卖时间**：积累可以持续收益的资产，而不是一次性卖时间。\n### 一条策略\n自媒体流量是当下用AI做副业的最亲民路径。\n## 常用资源清单\n🌍 [跨境出海技术栈](https://github.com/XiaomingX/indie-hacker-tools-plus)\n\n🤖 [AI搞钱原则手册](https://github.com/XiaomingX/ai-money-maker-handbook)\n\n🛠️ [构建你自己的X](https://github.com/XiaomingX/build-your-own-xxx)\n\n📋 [1000个中国独立开发者项目](https://github.com/XiaomingX/1000-chinese-independent-developer-plus)\n\n📋 [100k-us-domains:ai导航站点数据集](https://github.com/XiaomingX/100k-us-domains)\n\n🧠 [世界上覆盖最全的优秀Qwen提示语大全](https://github.com/XiaomingX/awesome-qwen-prompt-insight)\n\n# 写给 0-1 岁的初创公司合伙人 系列文章汇总\n1. [什么是 MAU 指标，什么是 ARR、PMF](https://blog.csdn.net/2408_89348881/article/details/154359112)\n2. [可转债和可转换优先股区别](https://juejin.cn/post/7569810118169690127)\n3. [新型融资工具 SAFE 的定义和方案](https://juejin.cn/post/7570184234070573056)\n4. [出海产品运营的推广渠道](https://juejin.cn/post/7569960869959417902)\n5. [应用发布上线启动前的自查清单](https://juejin.cn/post/7570213477949636660)\n6. [出海常用技术栈组合](https://juejin.cn/post/7570341520550969359)\n7. [一文看懂：天使轮、A 轮、B 轮… 创业公司的融资轮次到底是啥？](https://juejin.cn/post/7571734313923231778)\n8. [LTV/CAC ＞ 3？详解单位经济模型的健康度](https://blog.csdn.net/2408_89348881/article/details/155064714)\n9. [定价权的艺术 —— 从成本加成到价值定价](https://blog.csdn.net/2408_89348881/article/details/155064842)\n10. [股权激励（ESOP）设计的陷阱与 “三个篮子” 理论](https://juejin.cn/spost/7574725286529335347)\n11. [VIE 架构（可变利益实体）的红线与红利](https://juejin.cn/post/7574382900860190747)\n12. [烧钱率（Burn Rate）与 “死亡谷” 的现金流规划](https://blog.csdn.net/2408_89348881/article/details/155064274)\n13. [网络效应与规模效应的区别 —— 为何有些 SaaS 无法指数增长](https://blog.csdn.net/2408_89348881/article/details/155064361)\n14. [PLG（产品驱动增长）与 SLG（销售驱动增长）的组织基因差异](https://blog.csdn.net/2408_89348881/article/details/155064459)\n15. [留存率（Retention）—— 比拉新更重要的 “复利” 指标](https://blog.csdn.net/2408_89348881/article/details/155064587)\n16. [GDPR 与 CCPA—— 出海合规的 “核按钮”](https://juejin.cn/post/7574625040659529778)\n17. [创始人协议与动态股权分配（Dynamic Equity Split）](https://juejin.cn/post/7574568258802139163)\n18. [ODI（境外直接投资）备案与资金出境合规路径](https://juejin.cn/post/7574600119749885962)\n19. [董事会的博弈——如何管理你的投资人](https://blog.csdn.net/2408_89348881/article/details/155096399)\n20. [反稀释条款与估值下调融资（Down Round）的生存指南](https://blog.csdn.net/2408_89348881/article/details/155096690)\n21. [全球支付通道对比——Stripe, PayPal与本地化钱包的费率陷阱](https://blog.csdn.net/2408_89348881/article/details/155094962)\n22. [知识产权（IP）布局 —— 商标、专利与开源协议的风险](https://juejin.cn/post/7574620713228075059)\n23. [尽职调查（Due Diligence）清单 ——VC 到底在查什么？](https://juejin.cn/post/7574568258802122779)\n24. [逆向思考法——预演你的公司是如何倒闭的](https://blog.csdn.net/2408_89348881/article/details/155096946)\n25. [能力圈边界 —— 什么时候该转型，什么时候该坚持](https://juejin.cn/post/7574620713227829299)\n26. [招聘中的 “护城河”—— 如何识别雇佣兵与传教士](https://juejin.cn/post/7574600119749738506)\n27. [并购（M&A）与 IPO—— 退出的逻辑与时机选择](https://juejin.cn/post/7574600119749754890)\n28. [品牌资产 —— 在算法推荐时代重构用户心智](https://juejin.cn/post/7574382900860485659)\n29. [跨文化管理的熵增 —— 如何管理不同时区的团队](https://juejin.cn/post/7574625040659660850)\n30. [复盘与决策日志 —— 如何避免认知偏差（Bias）](https://juejin.cn/post/7574382925762215974)\n31. [长期贪婪 —— 建立基于诚信的商业声誉](https://juejin.cn/post/7574584245152399411)\n\n# 程序员的副业赚钱宝典 系列文章汇总\n1. [第443章：搭建 AI 辅助图文创作工具赚订阅费](程序员的副业赚钱宝典/ch0443.md)\n2. [第444章：代客安装 OpenClaw 与 Claude Code 赚取服务费](程序员的副业赚钱宝典/ch0444.md)\n3. [第445章：搭建出海货运代理网站赚取利差与服务费](程序员的副业赚钱宝典/ch0445.md)\n4. [第446章：利用 Agent 接入海外广告 API 赚取高额佣金](程序员的副业赚钱宝典/ch0446.md)\n\n## AI技术赚钱思路分享\n### 技术赚钱的一些认知\n- **做垂类而非平台**：聚焦特定领域，比做一个通用平台更容易脱颖而出。\n- **顺应人性**：做顺应人性的事情，如小说创作，而非逆人性的教育内容。\n- **从小切入**：从最小的需求切入，如先做Midjourney的API服务。\n- **开源赚流量**：开源可以为你带来更多资源和公共认同。\n- **做国外市场**：国外市场付费能力更强，审核限制较少。\n- **赚有钱人的钱**：有钱人和想赚钱的人付费意愿更高。\n- **目标明确**：了解用户、功能、卖点、用户聚集地后，推广会变得简单。\n- **AI 自动化工作流**：为企业定制基于 Agent 的办公自动化流程（如精简报表、自动周报）。\n- **插件与模板开发**：为低代码平台或电商平台（Shopify/WP）开发垂类 AI 插件。\n- **SaaS 化工具**：针对特定开发痛点（如代码审查、API 模拟）的 AI 生产力工具。\n### 已验证的技术赚钱方案\n1. **套壳站**：如GPT套壳站，制作站点并出售私有化部署。\n2. **API聚合**：聚合各类AI API，帮助开发者快速调用。\n3. **发卡站**：自动售卖AI账号，简化交易流程。\n4. **聚焦AI工具**：针对特定需求的AI工具，如AI写论文。\n5. **模型训练**：为客户做AI模型训练，但效果要求较高。\n6. **行业垂直 SaaS**：利用 AI 解决特定行业流程问题（如律师文书、医疗记录）。\n## AI自媒体赚钱思路分享\n### ai脚本视频赚钱\n- **图片绘本故事**：用AI制作故事，发布吸引流量。\n- **虚拟人口播**：使用AI生成虚拟人进行口播视频。\n- **小说漫画推文**：将小说转为漫画，通过AI实现内容创作。\n- **电影剧情解说**：用AI生成电影解说视频，快速制作内容。\n### 视频变幻赚钱\n- **瞬息全宇宙**：制作炫酷转场动画视频，吸引观众。\n- **热舞小姐姐**：通过动效制作增加内容吸引力。\n- **无限穿越放大&缩小景别**：制作视觉效果独特的视频内容。\n### 视频翻译&搬运\n- **视频搬运**：使用AI工具翻译和搬运国外视频，扩大受众。\n### AI图片赚钱副业\n- **个人头像**：用AI生成个性化头像，进行售卖。\n- **桌面壁纸**：制作壁纸图片并进行多渠道变现。\n- **模特换装**：通过AI生成不同的模特换装效果。\n- **商品广告**：制作商品广告图片，降低营销成本。\n- **儿童绘本**：制作AI绘制的儿童绘本，满足家庭需求。\n- **表情包**：批量生成表情包，获取被动收入。\n- **家具&装修**：生成家装效果图，方便客户选择。\n- **LOGO制作**：快速生成品牌LOGO，服务商家需求。\n- **照片修复**：用AI修复老照片，提供个性化服务。\n### AI文案赚钱副业\n- **新媒体推文**：用AI生成新媒体文案，提高创作效率。\n- **AI论文代写**：为学术写作提供润色和辅助撰写。\n- **AI小说编剧**：用AI生成剧本，提升内容创作质量。\n- **AI简历改写**：用AI生成竞争力强的简历，帮助求职。\n### AI音频赚钱副业\n- **AI声音克隆**：用AI克隆声音，制作个性化音频内容。\n- **AI音乐**：用AI生成音乐，提供免版权音乐创作。\n### AI直播\n- **无人货架直播**：利用AI进行无人直播，减少人工成本。\n- **虚拟人直播**：生成虚拟人形象进行直播，增加内容趣味性。\n### 更多副业思路\n- **AI 辅助出版**：利用 AI 撰写小说或绘本，在 Amazon KDP 平台赚取美金。\n- **利基数据分发**：售卖 AI 整理的高价值行业数据包（如红人清单、选品数据）。\n- **AI 咨询与顾问**：为传统企业提供 AI 降本增效的方案咨询与工具部署。\n",
+    "strategic_keywords": [
+      "agent",
+      "rag"
+    ],
+    "relationship_label": "Workspace 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 16,
+      "novelty": 8,
+      "productize": 14,
+      "adoption": 8,
+      "relation": 8,
+      "risk_signal": 6,
+      "total": 80
+    },
+    "strategic_score": 80,
+    "capability_tags": [
+      "AI 副业资源",
+      "案例与文章索引",
+      "工具平台清单"
+    ],
+    "summary_source": "project_brief",
+    "brief_zh": {
+      "summary": "一个收集 AI 副业案例、工具、文章和平台资源的中文清单；README 同时给出内容流量、工具服务和长期资产积累等实践建议。",
+      "capabilities": "AI 副业资源、案例与文章索引、工具平台清单、内容创业建议",
+      "verified_at": "2026-12-11",
+      "evidence_sources": [
+        "https://github.com/XiaomingX/ai-money-maker-handbook"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；其外部资源、案例与收益表述未逐项验证。"
+    }
+  },
+  {
+    "owner": "zed-industries",
+    "name": "gpui",
+    "full_name": "zed-industries/gpui",
+    "url": "https://github.com/zed-industries/gpui",
+    "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+    "language": "Rust",
+    "total_stars": 4451,
+    "forks": 143,
+    "stars_this_period": 918,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "rust"
+    ],
+    "metadata": {
+      "topics": [
+        "cross-platform",
+        "desktop",
+        "framework",
+        "gpu",
+        "gpu-acceleration",
+        "gpui",
+        "gui",
+        "mobile",
+        "rust",
+        "web"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 262,
+      "created_at": "2022-06-20T19:43:39Z",
+      "pushed_at": "2026-12-10T20:50:06Z",
+      "homepage": "https://gpui.rs/",
+      "default_branch": "main",
+      "forks": 143,
+      "watchers": 27,
+      "archived": false,
+      "size_kb": 34414
+    },
+    "readme_content": "# GPUI\n\n[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE)\n[![Crates.io](https://img.shields.io/crates/v/gpui.svg)](https://crates.io/crates/gpui)\n[![Downloads](https://img.shields.io/crates/d/gpui.svg)](https://crates.io/crates/gpui)\n[![Docs](https://docs.rs/gpui/badge.svg)](https://docs.rs/gpui)\n[![Discord](https://img.shields.io/badge/discord-%23gpui-7389D8.svg?logo=discord&logoColor=ffffff)](https://discord.com/invite/zedindustries)\n\n## What is GPUI?\n\nGPUI is a GPU-accelerated UI framework for Rust from the creators of [Zed](https://zed.dev) and [Delta](https://delta.dev). It runs natively on macOS, Windows, Linux, and in the browser via WebAssembly (with experimental iOS support), and is free and open source under Apache-2.0.\n\n## Pre-1.0 Status\n\nGPUI is pre-1.0 and evolves actively alongside Zed and Delta, so releases can include breaking API changes.\n\n**Rust version:** GPUI makes no guarantees about a minimum supported Rust version (MSRV) and tracks the latest stable release (`rustup update stable`).\n\n## Design Goals\n\n* **Fast:** Draws directly on each platform's graphics API (`Metal`, `DirectX 11`, `wgpu`, WebAssembly) at 120fps.\n* **Familiar layout & styling:** Flexbox layout alongside spacing, colors, borders, and hover states written as Rust method calls that read like Tailwind classes.\n* **Declarative views, explicit state:** Views build element trees from state like React, without a Virtual DOM or hooks: update a plain Rust struct, call `cx.notify()`, and GPUI draws the next frame.\n* **Proven in production:** Powers [Zed](https://zed.dev) and [Delta](https://delta.dev) every millisecond across desktop and the web.\n\n## Docs\n\n* **[Get Started Guide](https://gpui.rs/get-started):** Set up your platform toolchain and open your first interactive window.\n* **[Documentation](https://gpui.rs/docs/):** Guides on entities, contexts, views and elements, actions, async, accessibility, and testing.\n* **[GPUI Rust API Docs (`docs.rs`)](https://docs.rs/gpui):** Searchable reference for every GPUI type, trait, and styling method.\n* **[Official Examples](https://github.com/zed-industries/gpui/tree/main/crates/gpui/examples):** Runnable examples covering layout, text input, virtualized lists, custom shaders, menus, and AccessKit (`cargo run -p gpui --example hello_world`).\n\n## Optional Dependency Patches\n\nSome of GPUI's transitive dependencies have bugs that are fixed in forks but not in any release GPUI can use yet. GPUI doesn't apply these fixes itself, because Cargo ignores `[patch]` sections from dependencies. If you need a fix, add the matching entry to your application's root `Cargo.toml`:\n\n```toml\n[patch.crates-io]\n# Linux: limits idle callbacks to about 10 ms per event-loop dispatch, so a flood\n# of them can't starve input and display events. Not in any calloop release.\ncalloop = { git = \"https://github.com/zed-industries/calloop\", rev = \"3759371fee14c40066d64777e2a36b6ffcc22590\" }\n\n# Linux and other EGL users: returns an error instead of panicking when an EGL call\n# fails but eglGetError reports EGL_SUCCESS, which some drivers do. Not upstream.\nkhronos-egl = { git = \"https://github.com/zed-industries/khronos-egl\", rev = \"42214b36347b108fd9630ca6254b96dde59e04fe\" }\n\n# Windows with the `screen-capture` feature: fixes monitor names in the screen\n# capture source list. Upstream fixed this in windows-capture 2.x\n# (NiiightmareXD/windows-capture#148), but scap still depends on 1.x.\nwindows-capture = { git = \"https://github.com/zed-industries/windows-capture.git\", rev = \"f0d6c1b6691db75461b732f6d5ff56eed002eeb9\" }\n\n# Web with the `multithreaded` feature: silences wasm-bindgen's \"using deprecated\n# parameters for the initialization function\" warning that each worker thread\n# logs at startup. Threads work the same without it. Not upstream.\nwasm_thread = { git = \"https://github.com/zed-industries/wasm_thread\", rev = \"0cf96c7708dfb97ccf3da50347e25edcf75d6937\" }\n```\n\n## Community\n\nBefore contributing or participating in community spaces, please read the **[Zed Code of Conduct](https://zed.dev/code-of-conduct)**.\n\n* **[Discord (`#gpui`)](https://discord.com/invite/zedindustries):** Chat with other builders and the Zed team, ask questions, and share screenshots.\n* **[GitHub Discussions](https://github.com/zed-industries/gpui/discussions):** Suggest ideas, ask architectural questions, and share projects.\n* **[Showcase & Ecosystem (`gpui.rs`)](https://gpui.rs/community):** Browse apps and community crates built with GPUI, or [add your own to awesome-gpui](https://github.com/zed-industries/awesome-gpui/blob/main/CONTRIBUTING.md).\n\n### Contributing\n\nIf you'd like to help improve GPUI, read the **[Contributing Guide](https://github.com/zed-industries/gpui/blob/main/CONTRIBUTING.md)**:\n\n* For bug fixes, docs, and examples, [open an issue](https://github.com/zed-industries/gpui/issues) and link your pull request to it.\n* For new core features or architectural changes, start a [GitHub Discussion](https://github.com/zed-industries/gpui/discussions) first to align with maintainers.\n\n## Thanks\n\nGPUI is the work of the team at Zed alongside everyone in the community who has contributed code, platform fixes, bug reports, docs, and ecosystem crates.\n\n## License\n\nGPUI is free, open source, and licensed under **[Apache-2.0](https://github.com/zed-industries/gpui/blob/main/LICENSE-APACHE)**.\n\nBundled fonts have their own licenses in [assets/fonts](https://github.com/zed-industries/gpui/tree/main/assets/fonts). The [SVG example artwork](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/svg/dragon.svg) is from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dragon_clip_art.svg) and is licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The color-channel fixture is adapted from [Lucide Grip](https://lucide.dev/icons/grip); see its [license notice](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/image/color.svg.LICENSE).\n",
+    "manifest_file": "Cargo.toml",
+    "manifest_content": "[workspace]\nresolver = \"2\"\nmembers = [\n    \"crates/bench_metrics\",\n    \"crates/gpui\",\n    \"crates/gpui_macros\",\n    \"crates/gpui_platform\",\n    \"crates/gpui_platform_apple\",\n    \"crates/gpui_platform_ios\",\n    \"crates/gpui_platform_linux\",\n    \"crates/gpui_platform_macos\",\n    \"crates/gpui_platform_web\",\n    \"crates/gpui_platform_windows\",\n    \"crates/gpui_renderer_d3d11\",\n    \"crates/gpui_renderer_wgpu\",\n    \"crates/gpui_scheduler\",\n    \"crates/gpui_shared_string\",\n    \"crates/gpui_util\",\n    \"crates/http_client\",\n    \"crates/refineable\",\n    \"crates/refineable/derive_refineable\",\n    \"crates/sum_tree\",\n]\n\n[workspace.package]\nversion = \"0.3.0\"\npublish = false\nedition = \"2024\"\nrepository = \"https://github.com/zed-industries/gpui\"\n\n[workspace.dependencies]\nbench_metrics = { path = \"crates/bench_metrics\", package = \"gpui_bench_metrics\", version = \"=0.3.0\" }\nderive_refineable = { path = \"crates/refineable/derive_refineable\", package = \"gpui_derive_refineable\", version = \"=0.3.0\" }\ngpui = { path = \"crates/gpui\", version = \"=0.3.0\", default-features = false }\ngpui_macros = { path = \"crates/gpui_macros\", package = \"gpui-macros\", version = \"=0.3.0\" }\ngpui_platform = { path = \"crates/gpui_platform\", version = \"=0.3.0\", default-features = false }\ngpui_platform_apple = { path = \"crates/gpui_platform_apple\", version = \"=0.3.0\" }\ngpui_platform_ios = { path = \"crates/gpui_platform_ios\", version = \"=0.3.0\" }\ngpui_platform_linux = { path = \"crates/gpui_platform_linux\", version = \"=0.3.0\", default-features = false }\ngpui_platform_macos = { path = \"crates/gpui_platform_macos\", version = \"=0.3.0\", default-features = false }\ngpui_platform_web = { path = \"crates/gpui_platform_web\", version = \"=0.3.0\", default-features = false }\ngpui_platform_windows = { path = \"crates/gpui_platform_windows\", version = \"=0.3.0\" }\ngpui_renderer_d3d11 = { path = \"crates/gpui_renderer_d3d11\", version = \"=0.3.0\" }\ngpui_renderer_wgpu = { path = \"crates/gpui_renderer_wgpu\", version = \"=0.3.0\" }\ngpui_scheduler = { path = \"crates/gpui_scheduler\", version = \"=0.3.0\" }\ngpui_shared_string = { path = \"crates/gpui_shared_string\", version = \"=0.3.0\" }\ngpui_util = { path = \"crates/gpui_util\", version = \"=0.3.0\" }\nhttp_client = { path = \"crates/http_client\", package = \"gpui_http_client\", version = \"=0.3.0\" }\nrefineable = { path = \"crates/refineable\", package = \"gpui_refineable\", version = \"=0.3.0\" }\nsum_tree = { path = \"crates/sum_tree\", package = \"gpui_sum_tree\", version = \"=0.3.0\" }\n\nfont-kit = { git = \"https://github.com/zed-industries/font-kit\", rev = \"94b0f28166665e8fd2f53ff6d268a14955c82269\", package = \"zed-font-kit\", version = \"0.14.1-zed\", default-features = false }\nscap = { git = \"https://github.com/zed-industries/scap\", rev = \"b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82\", default-features = false, package = \"zed-scap\", version = \"0.0.8-zed\" }\n\naccesskit = { version = \"0.25.2\", features = [\"enumn\"] }\naccesskit_macos = \"0.27.3\"\naccesskit_unix = \"0.24\"\naccesskit_windows = \"0.35\"\nanyhow = \"1.0.86\"\nashpd = { version = \"0.14\", default-features = false, features = [\"async-io\", \"inhibit\", \"open_uri\", \"file_chooser\", \"settings\"] }\nasync-channel = { version = \"2.5\", default-features = false }\nasync-io = \"2.6\"\nasync-process = \"2.6\"\nasync-task = \"4.8.0\"\nasync-tungstenite = \"0.33\"\nbacktrace = \"0.3\"\nbitflags = \"2.6.0\"\nblock2 = \"0.6\"\nbytemuck = \"1\"\nbytes = \"1.0\"\ncbindgen = { version = \"0.29.4\", default-features = false }\nconsole_error_panic_hook = \"0.1.7\"\ncore-foundation = \"0.10\"\ncore-foundation-sys = \"0.8.6\"\ncore-graphics = \"0.24\"\ncore-text = \"21\"\ncriterion = { version = \"0.8.2\", features = [\"html_reports\"] }\nctor = \"1.0.12\"\nderive_more = { version = \"2.1\", features = [\"deref\", \"deref_mut\", \"from_str\"] }\ndispatch2 = { version = \"0.3\", default-features = false, features = [\"std\"] }\ndunce = \"1.0\"\nenv_logger = \"0.11\"\netagere = \"0.3\"\nfind-msvc-tools = \"0.1.11\"\nflume = { version = \"0.12\", default-features = false, features = [\"async\"] }\nforeign-types = \"0.5\"\nfutures = \"0.3.34\"\nfutures-concurrency = \"7.7.1\"\nhdrhistogram = { version = \"7\", default-features = false }\nheapless = \"0.9.2\"\nheck = \"0.5\"\nhttp = \"1.1\"\nhttp-body = \"1.0\"\nicu_properties = { version = \"2.4.0\", default-features = false, features = [\"compiled_data\"] }\nicu_segmenter = { version = \"2.3.0\", default-features = false, features = [\"compiled_data\"] }\nimage = { version = \"0.25.1\", default-features = false, features = [\"bmp\", \"dds\", \"exr\", \"ff\", \"gif\", \"hdr\", \"ico\", \"jpeg\", \"png\", \"pnm\", \"qoi\", \"rayon\", \"tga\", \"tiff\", \"webp\"] }\ninventory = \"0.3.19\"\nitertools = \"0.14.0\"\njiff = \"1\"\njs-sys = \"0.3\"\nlibc = \"0.2\"\nlog = { version = \"0.4\", default-features = false, features = [\"std\"] }\nmach2 = \"0.8\"\nnotify-rust = \"4\"\nobjc2 = \"0.6\"\nobjc2-app-kit = { version = \"0.3.2\", default-features = false, features = [\"NSAlert\", \"NSAppearance\", \"NSApplication\", \"NSButton\", \"NSCell\", \"NSColor\", \"NSControl\", \"NSCursor\", \"NSDocumentController\", \"NSDragging\", \"NSDraggingItem\", \"NSEvent\", \"NSGraphics\", \"NSImage\", \"NSMenu\", \"NSMenuItem\", \"N",
+    "strategic_keywords": [
+      "workspace"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "Cargo.toml"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 8,
+      "novelty": 8,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 7,
+      "risk_signal": 8,
+      "total": 75
+    },
+    "strategic_score": 75,
+    "capability_tags": [
+      "Rust UI 框架",
+      "GPU 加速",
+      "跨平台桌面"
+    ],
+    "summary_source": "project_brief",
+    "brief_zh": {
+      "summary": "Zed 团队开源的 Rust GPU 加速 UI 框架，兼容 macOS、Windows、Linux 与 WebAssembly；README 说明它结合即时与保留模式，以显式状态驱动声明式视图。",
+      "capabilities": "Rust UI 框架、GPU 加速、跨平台桌面、WebAssembly、声明式视图、可访问性",
+      "verified_at": "2026-12-11",
+      "evidence_sources": [
+        "https://github.com/zed-industries/gpui"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；性能目标及生产适用性为项目说明，未独立复现。"
+    }
+  }
+]
