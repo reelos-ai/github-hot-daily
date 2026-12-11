@@ -598,18 +598,18 @@
     },
     "strategic_score": 95,
     "capability_tags": [
-      "红队测试 Agent",
-      "本地 CLI",
-      "终端界面"
+      "安全测试",
+      "AI Agent 工具",
+      "红队自动化"
     ],
     "brief_zh": {
-      "summary": "一个用于红队测试的自主 Agent；README 将其定位为可通过 Docker Compose 在本地使用的开源 CLI/TUI，并说明项目正迁移至 Rust、准备桌面端。",
-      "capabilities": "红队测试 Agent、本地 CLI、终端界面、Docker Compose 部署",
-      "verified_at": "2026-12-08",
+      "summary": "一个定位为红队使用的自主安全测试 Agent。",
+      "capabilities": "安全测试、AI Agent 工具、红队自动化",
+      "verified_at": "2026-12-12",
       "evidence_sources": [
         "https://github.com/BitterSecurity/Decepticon"
       ],
-      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；未执行安全测试，也未验证攻击能力或适用范围。"
+      "evidence_note": "依据本次抓取的仓库 description 与 topics；功能范围和输出可靠性未独立验证，使用须限于授权测试。"
     },
     "summary_source": "project_brief"
   },
@@ -785,18 +785,18 @@
     },
     "strategic_score": 94,
     "capability_tags": [
-      "即时通信机器人",
-      "RAG 知识库",
-      "可视化工作流"
+      "聊天机器人",
+      "Agent 编排",
+      "知识库集成"
     ],
     "brief_zh": {
-      "summary": "一个构建生产级即时通信 AI 机器人的开源平台；README 列出多轮对话、工具调用、RAG、可视化工作流、多平台 IM 接入、插件和 MCP 支持。",
-      "capabilities": "即时通信机器人、RAG 知识库、可视化工作流、多平台接入、插件与 MCP",
-      "verified_at": "2026-12-08",
+      "summary": "一个把 AI Agent、工作流、知识库与插件接入企业微信、飞书、钉钉、Discord、Slack、Telegram 等聊天渠道的开源机器人平台。",
+      "capabilities": "聊天机器人、Agent 编排、知识库集成",
+      "verified_at": "2026-12-12",
       "evidence_sources": [
         "https://github.com/langbot-app/LangBot"
       ],
-      "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；企业级可用性和各平台接入效果未独立验证。"
+      "evidence_note": "依据本次抓取的仓库 description 与 topics；各聊天平台的实际兼容性和模型连接器未逐项测试。"
     },
     "summary_source": "project_brief"
   },

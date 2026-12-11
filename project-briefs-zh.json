@@ -1659,5 +1659,47 @@
     "verified_at": "2026-12-11",
     "evidence_sources": ["https://github.com/zed-industries/gpui"],
     "evidence_note": "依据本次抓取的 README、仓库 description 与 topics；性能目标及生产适用性为项目说明，未独立复现。"
+  },
+  "langbot-app/LangBot": {
+    "summary": "一个把 AI Agent、工作流、知识库与插件接入企业微信、飞书、钉钉、Discord、Slack、Telegram 等聊天渠道的开源机器人平台。",
+    "capabilities": "聊天机器人、Agent 编排、知识库集成",
+    "verified_at": "2026-12-12",
+    "evidence_sources": ["https://github.com/langbot-app/LangBot"],
+    "evidence_note": "依据本次抓取的仓库 description 与 topics；各聊天平台的实际兼容性和模型连接器未逐项测试。"
+  },
+  "hindsightai/hindsight": {
+    "summary": "一个面向 Agent 的学习型记忆项目，仓库将其定位为会持续学习的 Agent Memory。",
+    "capabilities": "Agent 记忆、上下文工程、AI Agent 工具",
+    "verified_at": "2026-12-12",
+    "evidence_sources": ["https://github.com/hindsightai/hindsight"],
+    "evidence_note": "依据本次抓取的仓库 description 与 topics；记忆学习机制、检索质量和生产性能尚未独立验证。"
+  },
+  "BaaRai/ARTEX": {
+    "summary": "一个可自托管、模型无关的 AI 自主渗透测试系统，项目强调以证据支撑安全发现。",
+    "capabilities": "安全自动化、渗透测试、MCP 集成",
+    "verified_at": "2026-12-12",
+    "evidence_sources": ["https://github.com/BaaRai/ARTEX"],
+    "evidence_note": "依据本次抓取的仓库 description 与 topics；仅应在获得授权的环境中评估，发现准确性与安全边界未实测。"
+  },
+  "BitterSecurity/Decepticon": {
+    "summary": "一个定位为红队使用的自主安全测试 Agent。",
+    "capabilities": "安全测试、AI Agent 工具、红队自动化",
+    "verified_at": "2026-12-12",
+    "evidence_sources": ["https://github.com/BitterSecurity/Decepticon"],
+    "evidence_note": "依据本次抓取的仓库 description 与 topics；功能范围和输出可靠性未独立验证，使用须限于授权测试。"
+  },
+  "PurpleDoubleD/locally-uncensored": {
+    "summary": "一个面向 Windows 与 Linux 的本地 AI 桌面工作室，将聊天、图像与视频生成及编码 Agent 汇集在同一开源应用中。",
+    "capabilities": "本地 AI、图像生成、编码 Agent",
+    "verified_at": "2026-12-12",
+    "evidence_sources": ["https://github.com/PurpleDoubleD/locally-uncensored"],
+    "evidence_note": "依据本次抓取的仓库 description 与 topics；未安装验证模型兼容性、硬件需求或内容安全控制。"
+  },
+  "serhii-londar/open-source-mac-os-apps": {
+    "summary": "一个汇集 macOS 开源应用的精选清单，覆盖多种原生与跨平台软件类别。",
+    "capabilities": "开源目录、macOS 应用、开发者资源",
+    "verified_at": "2026-12-12",
+    "evidence_sources": ["https://github.com/serhii-londar/open-source-mac-os-apps"],
+    "evidence_note": "依据本次抓取的仓库 description 与 topics；清单中各应用的维护状态与安全性未逐项复核。"
   }
 }
