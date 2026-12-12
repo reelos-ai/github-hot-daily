@@ -1695,6 +1695,27 @@
     "evidence_sources": ["https://github.com/PurpleDoubleD/locally-uncensored"],
     "evidence_note": "依据本次抓取的仓库 description 与 topics；未安装验证模型兼容性、硬件需求或内容安全控制。"
   },
+  "weave-os/router": {
+    "summary": "一个面向 Agent 系统的模型路由代理：按每次 API 请求选择模型，兼容 Anthropic、OpenAI 与 Gemini，并支持流式输出、工具调用和视觉请求。",
+    "capabilities": "模型路由、Agent 系统、工具调用、多模型接口",
+    "verified_at": "2026-12-13",
+    "evidence_sources": ["https://github.com/weave-os/router"],
+    "evidence_note": "依据本次抓取的 README 与仓库 description；路由时延、成本效果和模型选择质量均为项目自述，未独立复现。"
+  },
+  "genspark-ai/genoffice": {
+    "summary": "一个开源 AI 办公套件，提供文档、表格、演示、PDF、Markdown 和 HTML 编辑器，并让内置 Agent、CLI 与 Agent Skill 在本地处理 .docx、.xlsx、.pptx 等真实文件格式。",
+    "capabilities": "AI 办公套件、文档编辑、Agent 技能包、CLI、本地文件处理",
+    "verified_at": "2026-12-13",
+    "evidence_sources": ["https://github.com/genspark-ai/genoffice"],
+    "evidence_note": "依据本次抓取的 README 与仓库 description；格式兼容性、各平台安装体验和 Agent 编辑结果未独立测试。"
+  },
+  "MiniMax-AI/minimax-code": {
+    "summary": "MiniMax 开源的 Agent 编码工具与本地运行时，包含终端 TUI、无头 CLI、TypeScript 与 Python SDK、ACP 服务，以及用于并行工作流的 Bunny 协调器预览版。",
+    "capabilities": "编码 Agent、终端界面、命令行工具、SDK、ACP 服务、多任务协调",
+    "verified_at": "2026-12-13",
+    "evidence_sources": ["https://github.com/MiniMax-AI/minimax-code"],
+    "evidence_note": "依据本次抓取的 README 与仓库 description；运行时能力、兼容性和编码效果未独立验证。"
+  },
   "serhii-londar/open-source-mac-os-apps": {
     "summary": "一个汇集 macOS 开源应用的精选清单，覆盖多种原生与跨平台软件类别。",
     "capabilities": "开源目录、macOS 应用、开发者资源",
