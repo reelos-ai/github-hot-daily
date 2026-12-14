@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:29+08:00",
+  "generated_at": "2026-12-15T06:04+08:00",
   "methodology": {
     "name": "ReelOS Open Source Signal Index",
     "version": 2,
@@ -17,9 +17,9 @@
   },
   "source": {
     "first_snapshot": "2026-06-25",
-    "last_snapshot": "2026-12-14",
-    "snapshot_count": 137,
-    "repository_count": 280,
+    "last_snapshot": "2026-12-15",
+    "snapshot_count": 138,
+    "repository_count": 283,
     "languages": [
       "C",
       "C++",
@@ -37,7 +37,8 @@
     ],
     "summary_sources": {
       "project_brief": 209,
-      "original_description": 71
+      "original_description": 73,
+      "missing": 1
     }
   },
   "ui": {
@@ -80,10 +81,45 @@
         "strategic": 19.2,
         "heat": 14.4,
         "best_rank": 10.0,
+        "recency": 4.8
+      },
+      "rank_score": 96.1,
+      "rank": 1
+    },
+    {
+      "full_name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "summary": "一个让 Agent 直接用 HTML 驱动视频生成的开源引擎，把时间轴、动画和渲染流程压缩成更轻量的可编排接口。",
+      "summary_source": "project_brief",
+      "original_description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "latest_stars": 103936,
+      "observed_star_change": 68799,
+      "peak_period_growth": 22303,
+      "growth_signal": 68799,
+      "appearances": 26,
+      "best_rank": 1,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-15",
+      "strategic_score": 94.8,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "HTML 渲染视频",
+        "Agent 视频工作流",
+        "模板化动画",
+        "自动化出片"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 10.7,
+        "growth": 17.2,
+        "strategic": 19.0,
+        "heat": 14.1,
+        "best_rank": 10.0,
         "recency": 5.0
       },
-      "rank_score": 96.3,
-      "rank": 1
+      "rank_score": 75.9,
+      "rank": 2
     },
     {
       "full_name": "stablyai/orca",
@@ -115,10 +151,10 @@
         "strategic": 18.5,
         "heat": 11.4,
         "best_rank": 10.0,
-        "recency": 4.7
+        "recency": 4.5
       },
-      "rank_score": 73.8,
-      "rank": 2
+      "rank_score": 73.6,
+      "rank": 3
     },
     {
       "full_name": "thedotmack/claude-mem",
@@ -150,44 +186,9 @@
         "strategic": 19.1,
         "heat": 13.5,
         "best_rank": 10.0,
-        "recency": 2.8
+        "recency": 2.7
       },
-      "rank_score": 73.6,
-      "rank": 3
-    },
-    {
-      "full_name": "heygen-com/hyperframes",
-      "url": "https://github.com/heygen-com/hyperframes",
-      "summary": "一个让 Agent 直接用 HTML 驱动视频生成的开源引擎，把时间轴、动画和渲染流程压缩成更轻量的可编排接口。",
-      "summary_source": "project_brief",
-      "original_description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
-      "language": "TypeScript",
-      "latest_stars": 93581,
-      "observed_star_change": 58444,
-      "peak_period_growth": 22303,
-      "growth_signal": 58444,
-      "appearances": 25,
-      "best_rank": 1,
-      "first_seen": "2026-07-15",
-      "last_seen": "2026-12-01",
-      "strategic_score": 95.0,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "HTML 渲染视频",
-        "Agent 视频工作流",
-        "模板化动画",
-        "自动化出片"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 10.3,
-        "growth": 16.9,
-        "strategic": 19.0,
-        "heat": 14.1,
-        "best_rank": 10.0,
-        "recency": 2.8
-      },
-      "rank_score": 73.2,
+      "rank_score": 73.4,
       "rank": 4
     },
     {
@@ -226,6 +227,41 @@
       "rank": 5
     },
     {
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "Nous Research 开源的自学习个人 Agent，可从任务经验生成和改进 Skills，并用跨会话记忆、多渠道入口和子 Agent 持续工作。",
+      "summary_source": "project_brief",
+      "original_description": "The agent that grows with you",
+      "language": "Python",
+      "latest_stars": 272246,
+      "observed_star_change": 64255,
+      "peak_period_growth": 3000,
+      "growth_signal": 64255,
+      "appearances": 20,
+      "best_rank": 1,
+      "first_seen": "2026-07-03",
+      "last_seen": "2026-12-15",
+      "strategic_score": 95.8,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "自学习 Agent",
+        "跨会话记忆",
+        "Skills 生成",
+        "多渠道接入"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 8.2,
+        "growth": 17.1,
+        "strategic": 19.2,
+        "heat": 11.3,
+        "best_rank": 10.0,
+        "recency": 5.0
+      },
+      "rank_score": 70.7,
+      "rank": 6
+    },
+    {
       "full_name": "alibaba/open-code-review",
       "url": "https://github.com/alibaba/open-code-review",
       "summary": "阿里开源的 AI 代码审查 CLI，结合固定审查流程和 LLM Agent，对 Git 变更生成精确到代码行的审查意见。",
@@ -255,45 +291,45 @@
         "strategic": 19.0,
         "heat": 14.1,
         "best_rank": 10.0,
-        "recency": 4.2
+        "recency": 4.0
       },
-      "rank_score": 70.8,
-      "rank": 6
+      "rank_score": 70.6,
+      "rank": 7
     },
     {
-      "full_name": "NousResearch/hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "Nous Research 开源的自学习个人 Agent，可从任务经验生成和改进 Skills，并用跨会话记忆、多渠道入口和子 Agent 持续工作。",
+      "full_name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "summary": "通过沙箱处理工具输出，并用 SQLite 保存会话事件和检索相关上下文，帮助编码 Agent 延续任务。",
       "summary_source": "project_brief",
-      "original_description": "The agent that grows with you",
-      "language": "Python",
-      "latest_stars": 271621,
-      "observed_star_change": 63630,
-      "peak_period_growth": 3000,
-      "growth_signal": 63630,
+      "original_description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "latest_stars": 40243,
+      "observed_star_change": 15679,
+      "peak_period_growth": 8881,
+      "growth_signal": 15679,
       "appearances": 19,
       "best_rank": 1,
-      "first_seen": "2026-07-03",
-      "last_seen": "2026-12-14",
-      "strategic_score": 96.1,
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-12-15",
+      "strategic_score": 95.4,
       "relationship_label": "Memory 组件",
       "capabilities": [
-        "自学习 Agent",
-        "跨会话记忆",
-        "Skills 生成",
-        "多渠道接入"
+        "工具输出隔离",
+        "会话记忆",
+        "上下文检索",
+        "Memory 组件"
       ],
-      "data_confidence": "high",
+      "data_confidence": "medium",
       "score_breakdown": {
         "continuity": 7.8,
-        "growth": 17.0,
-        "strategic": 19.2,
-        "heat": 11.3,
+        "growth": 14.9,
+        "strategic": 19.1,
+        "heat": 12.8,
         "best_rank": 10.0,
         "recency": 5.0
       },
-      "rank_score": 70.4,
-      "rank": 7
+      "rank_score": 69.6,
+      "rank": 8
     },
     {
       "full_name": "debpalash/VoiceStudio",
@@ -328,41 +364,6 @@
         "recency": 0
       },
       "rank_score": 69.1,
-      "rank": 8
-    },
-    {
-      "full_name": "mksglu/context-mode",
-      "url": "https://github.com/mksglu/context-mode",
-      "summary": "通过沙箱处理工具输出，并用 SQLite 保存会话事件和检索相关上下文，帮助编码 Agent 延续任务。",
-      "summary_source": "project_brief",
-      "original_description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
-      "language": "JavaScript",
-      "latest_stars": 37833,
-      "observed_star_change": 13269,
-      "peak_period_growth": 8881,
-      "growth_signal": 13269,
-      "appearances": 18,
-      "best_rank": 1,
-      "first_seen": "2026-09-01",
-      "last_seen": "2026-12-13",
-      "strategic_score": 95.7,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "工具输出隔离",
-        "会话记忆",
-        "上下文检索",
-        "Memory 组件"
-      ],
-      "data_confidence": "medium",
-      "score_breakdown": {
-        "continuity": 7.4,
-        "growth": 14.6,
-        "strategic": 19.1,
-        "heat": 12.8,
-        "best_rank": 10.0,
-        "recency": 4.8
-      },
-      "rank_score": 68.8,
       "rank": 9
     },
     {
@@ -401,41 +402,6 @@
       "rank": 10
     },
     {
-      "full_name": "pbakaus/impeccable",
-      "url": "https://github.com/pbakaus/impeccable",
-      "summary": "一套专门为 AI harness 准备的设计语言，目标是让 Agent 生成的界面更统一、更耐看，也更容易落地到产品。",
-      "summary_source": "project_brief",
-      "original_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-      "language": "Rust",
-      "latest_stars": 119795,
-      "observed_star_change": 67574,
-      "peak_period_growth": 25479,
-      "growth_signal": 67574,
-      "appearances": 11,
-      "best_rank": 1,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-01",
-      "strategic_score": 95.2,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "设计语言",
-        "界面规范",
-        "AI 生成 UI 约束",
-        "视觉一致性"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 4.5,
-        "growth": 17.1,
-        "strategic": 19.0,
-        "heat": 14.3,
-        "best_rank": 10.0,
-        "recency": 2.8
-      },
-      "rank_score": 67.9,
-      "rank": 11
-    },
-    {
       "full_name": "morluto/rea",
       "url": "https://github.com/morluto/rea",
       "summary": "一个面向 Agent 的逆向工程 MCP 与 CLI：可在本地检查原生二进制、JavaScript/Electron 应用、.NET 程序和网站，并把证据、限制与分析结果一并返回。",
@@ -468,6 +434,41 @@
         "recency": 0
       },
       "rank_score": 67.8,
+      "rank": 11
+    },
+    {
+      "full_name": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "summary": "一套专门为 AI harness 准备的设计语言，目标是让 Agent 生成的界面更统一、更耐看，也更容易落地到产品。",
+      "summary_source": "project_brief",
+      "original_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "language": "Rust",
+      "latest_stars": 119795,
+      "observed_star_change": 67574,
+      "peak_period_growth": 25479,
+      "growth_signal": 67574,
+      "appearances": 11,
+      "best_rank": 1,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-01",
+      "strategic_score": 95.2,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "设计语言",
+        "界面规范",
+        "AI 生成 UI 约束",
+        "视觉一致性"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.5,
+        "growth": 17.1,
+        "strategic": 19.0,
+        "heat": 14.3,
+        "best_rank": 10.0,
+        "recency": 2.7
+      },
+      "rank_score": 67.7,
       "rank": 12
     },
     {
@@ -477,15 +478,15 @@
       "summary_source": "project_brief",
       "original_description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
       "language": "TypeScript",
-      "latest_stars": 94104,
-      "observed_star_change": 29011,
+      "latest_stars": 94742,
+      "observed_star_change": 29649,
       "peak_period_growth": 12085,
-      "growth_signal": 29011,
-      "appearances": 10,
+      "growth_signal": 29649,
+      "appearances": 11,
       "best_rank": 1,
       "first_seen": "2026-07-21",
-      "last_seen": "2026-12-14",
-      "strategic_score": 95.1,
+      "last_seen": "2026-12-15",
+      "strategic_score": 94.6,
       "relationship_label": "Skill 来源",
       "capabilities": [
         "情报聚合",
@@ -493,16 +494,16 @@
         "MCP 服务",
         "Skill 来源"
       ],
-      "data_confidence": "high",
+      "data_confidence": "medium",
       "score_breakdown": {
-        "continuity": 4.1,
-        "growth": 15.8,
-        "strategic": 19.0,
+        "continuity": 4.5,
+        "growth": 15.9,
+        "strategic": 18.9,
         "heat": 13.3,
         "best_rank": 10.0,
         "recency": 5.0
       },
-      "rank_score": 67.2,
+      "rank_score": 67.6,
       "rank": 13
     },
     {
@@ -535,9 +536,9 @@
         "strategic": 18.9,
         "heat": 11.6,
         "best_rank": 9.0,
-        "recency": 4.3
+        "recency": 4.2
       },
-      "rank_score": 66.5,
+      "rank_score": 66.4,
       "rank": 14
     },
     {
@@ -605,115 +606,10 @@
         "strategic": 18.5,
         "heat": 11.9,
         "best_rank": 10.0,
-        "recency": 3.2
+        "recency": 3.0
       },
-      "rank_score": 65.3,
+      "rank_score": 65.2,
       "rank": 16
-    },
-    {
-      "full_name": "thesysdev/openui",
-      "url": "https://github.com/thesysdev/openui",
-      "summary": "一个面向生成式 UI 的开源框架：用紧凑、流式的 OpenUI Lang 描述模型可生成的组件，并为 React、Vue、Svelte 与 Angular 提供渐进渲染运行时。",
-      "summary_source": "project_brief",
-      "original_description": "The Open Standard for Generative UI",
-      "language": "TypeScript",
-      "latest_stars": 23380,
-      "observed_star_change": 12815,
-      "peak_period_growth": 5302,
-      "growth_signal": 12815,
-      "appearances": 11,
-      "best_rank": 1,
-      "first_seen": "2026-10-10",
-      "last_seen": "2026-12-14",
-      "strategic_score": 95.5,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "生成式 UI 语言",
-        "组件驱动提示词",
-        "流式渲染",
-        "多框架运行时"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 4.5,
-        "growth": 14.6,
-        "strategic": 19.1,
-        "heat": 12.1,
-        "best_rank": 10.0,
-        "recency": 5.0
-      },
-      "rank_score": 65.3,
-      "rank": 17
-    },
-    {
-      "full_name": "unslothai/unsloth",
-      "url": "https://github.com/unslothai/unsloth",
-      "summary": "一个可在桌面端本地运行和训练大模型与扩散模型的应用，把模型下载、推理和训练入口整合进统一 UI。",
-      "summary_source": "project_brief",
-      "original_description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
-      "language": "Python",
-      "latest_stars": 83841,
-      "observed_star_change": 13214,
-      "peak_period_growth": 2729,
-      "growth_signal": 13214,
-      "appearances": 13,
-      "best_rank": 1,
-      "first_seen": "2026-08-12",
-      "last_seen": "2026-12-14",
-      "strategic_score": 95.5,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "本地模型运行",
-        "桌面训练界面",
-        "多模型管理",
-        "扩散模型支持"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 5.3,
-        "growth": 14.6,
-        "strategic": 19.1,
-        "heat": 11.2,
-        "best_rank": 10.0,
-        "recency": 5.0
-      },
-      "rank_score": 65.2,
-      "rank": 18
-    },
-    {
-      "full_name": "TauricResearch/TradingAgents",
-      "url": "https://github.com/TauricResearch/TradingAgents",
-      "summary": "一个多 Agent 金融交易框架，利用 LLM Agent 组织市场分析、研究和交易决策流程。",
-      "summary_source": "project_brief",
-      "original_description": "TradingAgents: Towards Agentic Finance Research",
-      "language": "TypeScript",
-      "latest_stars": 125450,
-      "observed_star_change": 22043,
-      "peak_period_growth": 5483,
-      "growth_signal": 22043,
-      "appearances": 12,
-      "best_rank": 1,
-      "first_seen": "2026-09-09",
-      "last_seen": "2026-12-06",
-      "strategic_score": 95.4,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "多 Agent 交易",
-        "市场分析",
-        "LLM 研究流程",
-        "金融决策支持"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 4.9,
-        "growth": 15.4,
-        "strategic": 19.1,
-        "heat": 12.2,
-        "best_rank": 10.0,
-        "recency": 3.7
-      },
-      "rank_score": 65.2,
-      "rank": 19
     },
     {
       "full_name": "OpenCut-app/OpenCut",
@@ -748,6 +644,111 @@
         "recency": 0
       },
       "rank_score": 65.1,
+      "rank": 17
+    },
+    {
+      "full_name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "一个可在桌面端本地运行和训练大模型与扩散模型的应用，把模型下载、推理和训练入口整合进统一 UI。",
+      "summary_source": "project_brief",
+      "original_description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "language": "Python",
+      "latest_stars": 83841,
+      "observed_star_change": 13214,
+      "peak_period_growth": 2729,
+      "growth_signal": 13214,
+      "appearances": 13,
+      "best_rank": 1,
+      "first_seen": "2026-08-12",
+      "last_seen": "2026-12-14",
+      "strategic_score": 95.5,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "本地模型运行",
+        "桌面训练界面",
+        "多模型管理",
+        "扩散模型支持"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 5.3,
+        "growth": 14.6,
+        "strategic": 19.1,
+        "heat": 11.2,
+        "best_rank": 10.0,
+        "recency": 4.8
+      },
+      "rank_score": 65.1,
+      "rank": 18
+    },
+    {
+      "full_name": "TauricResearch/TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "summary": "一个多 Agent 金融交易框架，利用 LLM Agent 组织市场分析、研究和交易决策流程。",
+      "summary_source": "project_brief",
+      "original_description": "TradingAgents: Towards Agentic Finance Research",
+      "language": "TypeScript",
+      "latest_stars": 125450,
+      "observed_star_change": 22043,
+      "peak_period_growth": 5483,
+      "growth_signal": 22043,
+      "appearances": 12,
+      "best_rank": 1,
+      "first_seen": "2026-09-09",
+      "last_seen": "2026-12-06",
+      "strategic_score": 95.4,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "多 Agent 交易",
+        "市场分析",
+        "LLM 研究流程",
+        "金融决策支持"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.9,
+        "growth": 15.4,
+        "strategic": 19.1,
+        "heat": 12.2,
+        "best_rank": 10.0,
+        "recency": 3.5
+      },
+      "rank_score": 65.1,
+      "rank": 19
+    },
+    {
+      "full_name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "一个面向生成式 UI 的开源框架：用紧凑、流式的 OpenUI Lang 描述模型可生成的组件，并为 React、Vue、Svelte 与 Angular 提供渐进渲染运行时。",
+      "summary_source": "project_brief",
+      "original_description": "The Open Standard for Generative UI",
+      "language": "TypeScript",
+      "latest_stars": 23380,
+      "observed_star_change": 12815,
+      "peak_period_growth": 5302,
+      "growth_signal": 12815,
+      "appearances": 11,
+      "best_rank": 1,
+      "first_seen": "2026-10-10",
+      "last_seen": "2026-12-14",
+      "strategic_score": 95.5,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "生成式 UI 语言",
+        "组件驱动提示词",
+        "流式渲染",
+        "多框架运行时"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.5,
+        "growth": 14.6,
+        "strategic": 19.1,
+        "heat": 12.1,
+        "best_rank": 10.0,
+        "recency": 4.8
+      },
+      "rank_score": 65.1,
       "rank": 20
     },
     {
@@ -780,9 +781,9 @@
         "strategic": 18.8,
         "heat": 13.8,
         "best_rank": 9.0,
-        "recency": 2.8
+        "recency": 2.7
       },
-      "rank_score": 64.5,
+      "rank_score": 64.4,
       "rank": 21
     },
     {
@@ -815,9 +816,9 @@
         "strategic": 19.4,
         "heat": 14.3,
         "best_rank": 10.0,
-        "recency": 2.8
+        "recency": 2.7
       },
-      "rank_score": 64.1,
+      "rank_score": 63.9,
       "rank": 22
     },
     {
@@ -885,9 +886,9 @@
         "strategic": 18.5,
         "heat": 9.9,
         "best_rank": 7.0,
-        "recency": 3.3
+        "recency": 3.2
       },
-      "rank_score": 63.0,
+      "rank_score": 62.8,
       "rank": 24
     },
     {
@@ -920,9 +921,9 @@
         "strategic": 18.9,
         "heat": 10.0,
         "best_rank": 9.0,
-        "recency": 4.2
+        "recency": 4.0
       },
-      "rank_score": 62.9,
+      "rank_score": 62.7,
       "rank": 25
     },
     {
@@ -955,9 +956,9 @@
         "strategic": 18.6,
         "heat": 13.0,
         "best_rank": 10.0,
-        "recency": 3.5
+        "recency": 3.3
       },
-      "rank_score": 62.6,
+      "rank_score": 62.4,
       "rank": 26
     },
     {
@@ -990,9 +991,9 @@
         "strategic": 19.2,
         "heat": 12.6,
         "best_rank": 10.0,
-        "recency": 5.0
+        "recency": 4.8
       },
-      "rank_score": 62.5,
+      "rank_score": 62.4,
       "rank": 27
     },
     {
@@ -1066,41 +1067,6 @@
       "rank": 29
     },
     {
-      "full_name": "jub0t/Concat",
-      "url": "https://github.com/jub0t/Concat",
-      "summary": "一个免费、开源、local-first 的跨平台视频剪辑应用，定位为 CapCut 的替代方案。",
-      "summary_source": "project_brief",
-      "original_description": "The open-source CapCut alternative.",
-      "language": "Rust",
-      "latest_stars": 23733,
-      "observed_star_change": 12207,
-      "peak_period_growth": 10686,
-      "growth_signal": 12207,
-      "appearances": 6,
-      "best_rank": 2,
-      "first_seen": "2026-10-26",
-      "last_seen": "2026-12-01",
-      "strategic_score": 95.5,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "本地优先",
-        "跨平台视频剪辑",
-        "开源 CapCut 替代",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 14.5,
-        "strategic": 19.1,
-        "heat": 13.1,
-        "best_rank": 9.0,
-        "recency": 2.8
-      },
-      "rank_score": 61.0,
-      "rank": 30
-    },
-    {
       "full_name": "can1357/oh-my-pi",
       "url": "https://github.com/can1357/oh-my-pi",
       "summary": "一个运行在终端中的 AI 编码 Agent，集成精确编辑、LSP、浏览器和子 Agent 调度能力。",
@@ -1133,6 +1099,41 @@
         "recency": 0
       },
       "rank_score": 60.9,
+      "rank": 30
+    },
+    {
+      "full_name": "jub0t/Concat",
+      "url": "https://github.com/jub0t/Concat",
+      "summary": "一个免费、开源、local-first 的跨平台视频剪辑应用，定位为 CapCut 的替代方案。",
+      "summary_source": "project_brief",
+      "original_description": "The open-source CapCut alternative.",
+      "language": "Rust",
+      "latest_stars": 23733,
+      "observed_star_change": 12207,
+      "peak_period_growth": 10686,
+      "growth_signal": 12207,
+      "appearances": 6,
+      "best_rank": 2,
+      "first_seen": "2026-10-26",
+      "last_seen": "2026-12-01",
+      "strategic_score": 95.5,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "本地优先",
+        "跨平台视频剪辑",
+        "开源 CapCut 替代",
+        "Memory 组件"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 2.5,
+        "growth": 14.5,
+        "strategic": 19.1,
+        "heat": 13.1,
+        "best_rank": 9.0,
+        "recency": 2.7
+      },
+      "rank_score": 60.8,
       "rank": 31
     },
     {
@@ -1165,45 +1166,10 @@
         "strategic": 19.6,
         "heat": 9.9,
         "best_rank": 10.0,
-        "recency": 3.3
+        "recency": 3.2
       },
-      "rank_score": 60.8,
+      "rank_score": 60.7,
       "rank": 32
-    },
-    {
-      "full_name": "langbot-app/LangBot",
-      "url": "https://github.com/langbot-app/LangBot",
-      "summary": "一个把 AI Agent、工作流、知识库与插件接入企业微信、飞书、钉钉、Discord、Slack、Telegram 等聊天渠道的开源机器人平台。",
-      "summary_source": "project_brief",
-      "original_description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
-      "language": "Python",
-      "latest_stars": 24398,
-      "observed_star_change": 4595,
-      "peak_period_growth": 4248,
-      "growth_signal": 4595,
-      "appearances": 6,
-      "best_rank": 2,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-14",
-      "strategic_score": 96.2,
-      "relationship_label": "Skill 来源",
-      "capabilities": [
-        "聊天机器人",
-        "Agent 编排",
-        "知识库集成",
-        "Skill 来源"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 13.0,
-        "strategic": 19.2,
-        "heat": 11.8,
-        "best_rank": 9.0,
-        "recency": 5.0
-      },
-      "rank_score": 60.5,
-      "rank": 33
     },
     {
       "full_name": "farion1231/cc-switch",
@@ -1236,6 +1202,41 @@
         "heat": 14.3,
         "best_rank": 6.0,
         "recency": 0
+      },
+      "rank_score": 60.3,
+      "rank": 33
+    },
+    {
+      "full_name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "summary": "一个把 AI Agent、工作流、知识库与插件接入企业微信、飞书、钉钉、Discord、Slack、Telegram 等聊天渠道的开源机器人平台。",
+      "summary_source": "project_brief",
+      "original_description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "language": "Python",
+      "latest_stars": 24398,
+      "observed_star_change": 4595,
+      "peak_period_growth": 4248,
+      "growth_signal": 4595,
+      "appearances": 6,
+      "best_rank": 2,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-14",
+      "strategic_score": 96.2,
+      "relationship_label": "Skill 来源",
+      "capabilities": [
+        "聊天机器人",
+        "Agent 编排",
+        "知识库集成",
+        "Skill 来源"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 2.5,
+        "growth": 13.0,
+        "strategic": 19.2,
+        "heat": 11.8,
+        "best_rank": 9.0,
+        "recency": 4.8
       },
       "rank_score": 60.3,
       "rank": 34
@@ -1305,9 +1306,9 @@
         "strategic": 18.6,
         "heat": 11.0,
         "best_rank": 6.0,
-        "recency": 4.5
+        "recency": 4.3
       },
-      "rank_score": 60.1,
+      "rank_score": 60.0,
       "rank": 36
     },
     {
@@ -1416,41 +1417,6 @@
       "rank": 39
     },
     {
-      "full_name": "obra/superpowers",
-      "url": "https://github.com/obra/superpowers",
-      "summary": "一套面向编码 Agent 的软件开发方法论与 Skills 集，强调先澄清需求、再做计划、再用子 Agent 推进实现。",
-      "summary_source": "project_brief",
-      "original_description": "An agentic skills framework & software development methodology that works.",
-      "language": "Shell",
-      "latest_stars": 332212,
-      "observed_star_change": 79810,
-      "peak_period_growth": 1020,
-      "growth_signal": 79810,
-      "appearances": 14,
-      "best_rank": 6,
-      "first_seen": "2026-07-12",
-      "last_seen": "2026-12-04",
-      "strategic_score": 91.6,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "Agent 技能包",
-        "规格澄清",
-        "计划驱动开发",
-        "子 Agent 协作"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 5.8,
-        "growth": 17.4,
-        "strategic": 18.3,
-        "heat": 9.8,
-        "best_rank": 5.0,
-        "recency": 3.3
-      },
-      "rank_score": 59.6,
-      "rank": 40
-    },
-    {
       "full_name": "tt-a1i/archify",
       "url": "https://github.com/tt-a1i/archify",
       "summary": "一个把架构图、时序图、数据流和生命周期图封装为 Agent Skill 的可验证制图工具，输出自包含 HTML。",
@@ -1483,42 +1449,42 @@
         "recency": 0
       },
       "rank_score": 59.6,
-      "rank": 41
+      "rank": 40
     },
     {
-      "full_name": "anthropics/skills",
-      "url": "https://github.com/anthropics/skills",
-      "summary": "Anthropic 公开的 Agent Skills 示例与规范仓库：每个技能以包含 SKILL.md、脚本和资源的独立目录封装，用于让 Claude 在专门任务中按可复用流程工作。",
+      "full_name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "一套面向编码 Agent 的软件开发方法论与 Skills 集，强调先澄清需求、再做计划、再用子 Agent 推进实现。",
       "summary_source": "project_brief",
-      "original_description": "Public repository for Agent Skills",
-      "language": "Python",
-      "latest_stars": 202310,
-      "observed_star_change": 33796,
-      "peak_period_growth": 3625,
-      "growth_signal": 33796,
-      "appearances": 7,
-      "best_rank": 3,
-      "first_seen": "2026-08-12",
-      "last_seen": "2026-11-30",
-      "strategic_score": 91.0,
-      "relationship_label": "Skill 来源",
+      "original_description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "latest_stars": 332212,
+      "observed_star_change": 79810,
+      "peak_period_growth": 1020,
+      "growth_signal": 79810,
+      "appearances": 14,
+      "best_rank": 6,
+      "first_seen": "2026-07-12",
+      "last_seen": "2026-12-04",
+      "strategic_score": 91.6,
+      "relationship_label": "Memory 组件",
       "capabilities": [
         "Agent 技能包",
-        "技能模板",
-        "任务流程封装",
-        "文档与开发技能示例"
+        "规格澄清",
+        "计划驱动开发",
+        "子 Agent 协作"
       ],
-      "data_confidence": "medium",
+      "data_confidence": "high",
       "score_breakdown": {
-        "continuity": 2.9,
-        "growth": 16.1,
-        "strategic": 18.2,
-        "heat": 11.6,
-        "best_rank": 8.0,
-        "recency": 2.7
+        "continuity": 5.8,
+        "growth": 17.4,
+        "strategic": 18.3,
+        "heat": 9.8,
+        "best_rank": 5.0,
+        "recency": 3.2
       },
       "rank_score": 59.4,
-      "rank": 42
+      "rank": 41
     },
     {
       "full_name": "zhouxiaoka/autoclip",
@@ -1550,80 +1516,80 @@
         "strategic": 18.8,
         "heat": 12.1,
         "best_rank": 8.0,
-        "recency": 3.8
+        "recency": 3.7
       },
-      "rank_score": 59.3,
+      "rank_score": 59.2,
+      "rank": 42
+    },
+    {
+      "full_name": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "summary": "Cloudflare 开源的一套编码 Agent 安全审计技能：将侦察、覆盖率驱动排查、候选漏洞验证、机器可读发现记录和独立复核组织成六阶段流程，并区分已确认、待验证与已否定的结论。",
+      "summary_source": "project_brief",
+      "original_description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "language": "JavaScript",
+      "latest_stars": 87620,
+      "observed_star_change": 61049,
+      "peak_period_growth": 2706,
+      "growth_signal": 61049,
+      "appearances": 7,
+      "best_rank": 6,
+      "first_seen": "2026-10-09",
+      "last_seen": "2026-12-15",
+      "strategic_score": 91.1,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "多阶段安全审计",
+        "覆盖率账本",
+        "独立候选验证",
+        "结构化发现"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 2.9,
+        "growth": 17.0,
+        "strategic": 18.2,
+        "heat": 11.2,
+        "best_rank": 5.0,
+        "recency": 5.0
+      },
+      "rank_score": 59.2,
       "rank": 43
     },
     {
-      "full_name": "andrewyng/openworker",
-      "url": "https://github.com/andrewyng/openworker",
-      "summary": "一个面向日常任务的 AI 桌面应用，同时提供 Harness SDK 以构建 Agent 桌面和 Web 应用，并支持权限审批与本地模型选择。",
+      "full_name": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "summary": "Anthropic 公开的 Agent Skills 示例与规范仓库：每个技能以包含 SKILL.md、脚本和资源的独立目录封装，用于让 Claude 在专门任务中按可复用流程工作。",
       "summary_source": "project_brief",
-      "original_description": "",
+      "original_description": "Public repository for Agent Skills",
       "language": "Python",
-      "latest_stars": 23461,
-      "observed_star_change": 4251,
-      "peak_period_growth": 2656,
-      "growth_signal": 4251,
-      "appearances": 6,
-      "best_rank": 2,
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-12-14",
-      "strategic_score": 94.3,
-      "relationship_label": "Runtime 参考",
+      "latest_stars": 202310,
+      "observed_star_change": 33796,
+      "peak_period_growth": 3625,
+      "growth_signal": 33796,
+      "appearances": 7,
+      "best_rank": 3,
+      "first_seen": "2026-08-12",
+      "last_seen": "2026-11-30",
+      "strategic_score": 91.0,
+      "relationship_label": "Skill 来源",
       "capabilities": [
-        "智能体桌面应用",
-        "智能体开发工具包",
-        "权限审批",
-        "本地模型"
+        "Agent 技能包",
+        "技能模板",
+        "任务流程封装",
+        "文档与开发技能示例"
       ],
-      "data_confidence": "high",
+      "data_confidence": "medium",
       "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 12.9,
-        "strategic": 18.9,
-        "heat": 11.1,
-        "best_rank": 9.0,
-        "recency": 5.0
-      },
-      "rank_score": 59.3,
-      "rank": 44
-    },
-    {
-      "full_name": "dream-num/univer",
-      "url": "https://github.com/dream-num/univer",
-      "summary": "为应用嵌入电子表格、文档和演示文稿等办公界面，并通过统一接口供程序或 Agent 操作。",
-      "summary_source": "project_brief",
-      "original_description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
-      "language": "TypeScript",
-      "latest_stars": 24433,
-      "observed_star_change": 2237,
-      "peak_period_growth": 7993,
-      "growth_signal": 7993,
-      "appearances": 8,
-      "best_rank": 1,
-      "first_seen": "2026-09-01",
-      "last_seen": "2026-11-15",
-      "strategic_score": 96.2,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "办公文档",
-        "电子表格",
-        "统一操作接口",
-        "Runtime 参考"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 3.3,
-        "growth": 13.9,
-        "strategic": 19.2,
-        "heat": 12.7,
-        "best_rank": 10.0,
-        "recency": 0.2
+        "continuity": 2.9,
+        "growth": 16.1,
+        "strategic": 18.2,
+        "heat": 11.6,
+        "best_rank": 8.0,
+        "recency": 2.5
       },
       "rank_score": 59.2,
-      "rank": 45
+      "rank": 44
     },
     {
       "full_name": "firecrawl/pdf-inspector",
@@ -1658,77 +1624,77 @@
         "recency": 0
       },
       "rank_score": 59.2,
+      "rank": 45
+    },
+    {
+      "full_name": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "summary": "一个面向日常任务的 AI 桌面应用，同时提供 Harness SDK 以构建 Agent 桌面和 Web 应用，并支持权限审批与本地模型选择。",
+      "summary_source": "project_brief",
+      "original_description": "",
+      "language": "Python",
+      "latest_stars": 23461,
+      "observed_star_change": 4251,
+      "peak_period_growth": 2656,
+      "growth_signal": 4251,
+      "appearances": 6,
+      "best_rank": 2,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-12-14",
+      "strategic_score": 94.3,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "智能体桌面应用",
+        "智能体开发工具包",
+        "权限审批",
+        "本地模型"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 2.5,
+        "growth": 12.9,
+        "strategic": 18.9,
+        "heat": 11.1,
+        "best_rank": 9.0,
+        "recency": 4.8
+      },
+      "rank_score": 59.2,
       "rank": 46
     },
     {
-      "full_name": "hieunc229/mailflare",
-      "url": "https://github.com/hieunc229/mailflare",
-      "summary": "一个面向专业人士和团队的邮件项目；当前公开 description 仅提供该定位，具体功能仍需查阅原文确认。",
+      "full_name": "dream-num/univer",
+      "url": "https://github.com/dream-num/univer",
+      "summary": "为应用嵌入电子表格、文档和演示文稿等办公界面，并通过统一接口供程序或 Agent 操作。",
       "summary_source": "project_brief",
-      "original_description": "Email and Workspace, open-source for Professionals and Teams",
+      "original_description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
       "language": "TypeScript",
-      "latest_stars": 8789,
-      "observed_star_change": 3213,
-      "peak_period_growth": 894,
-      "growth_signal": 3213,
-      "appearances": 11,
+      "latest_stars": 24433,
+      "observed_star_change": 2237,
+      "peak_period_growth": 7993,
+      "growth_signal": 7993,
+      "appearances": 8,
       "best_rank": 1,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-07",
-      "strategic_score": 92.8,
-      "relationship_label": "Memory 组件",
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-11-15",
+      "strategic_score": 96.2,
+      "relationship_label": "Runtime 参考",
       "capabilities": [
-        "团队邮件",
-        "Cloudflare Workers 应用",
-        "Web 应用",
-        "Memory 组件"
+        "办公文档",
+        "电子表格",
+        "统一操作接口",
+        "Runtime 参考"
       ],
       "data_confidence": "high",
       "score_breakdown": {
-        "continuity": 4.5,
-        "growth": 12.4,
-        "strategic": 18.6,
-        "heat": 9.6,
+        "continuity": 3.3,
+        "growth": 13.9,
+        "strategic": 19.2,
+        "heat": 12.7,
         "best_rank": 10.0,
-        "recency": 3.8
+        "recency": 0
       },
-      "rank_score": 59.0,
+      "rank_score": 59.1,
       "rank": 47
-    },
-    {
-      "full_name": "coreyhaines31/marketingskills",
-      "url": "https://github.com/coreyhaines31/marketingskills",
-      "summary": "为编码 Agent 提供营销技能库，覆盖转化优化、文案、搜索优化、分析和增长工作流。",
-      "summary_source": "project_brief",
-      "original_description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
-      "language": "JavaScript",
-      "latest_stars": 64776,
-      "observed_star_change": 17308,
-      "peak_period_growth": 1433,
-      "growth_signal": 17308,
-      "appearances": 10,
-      "best_rank": 4,
-      "first_seen": "2026-09-07",
-      "last_seen": "2026-12-07",
-      "strategic_score": 93.3,
-      "relationship_label": "Skill 来源",
-      "capabilities": [
-        "营销技能",
-        "转化优化",
-        "搜索优化",
-        "Skill 来源"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 4.1,
-        "growth": 15.0,
-        "strategic": 18.7,
-        "heat": 10.3,
-        "best_rank": 7.0,
-        "recency": 3.8
-      },
-      "rank_score": 58.9,
-      "rank": 48
     },
     {
       "full_name": "jamiepine/voicebox",
@@ -1763,7 +1729,7 @@
         "recency": 0
       },
       "rank_score": 58.9,
-      "rank": 49
+      "rank": 48
     },
     {
       "full_name": "usestrix/strix",
@@ -1798,7 +1764,77 @@
         "recency": 0
       },
       "rank_score": 58.9,
+      "rank": 49
+    },
+    {
+      "full_name": "hieunc229/mailflare",
+      "url": "https://github.com/hieunc229/mailflare",
+      "summary": "一个面向专业人士和团队的邮件项目；当前公开 description 仅提供该定位，具体功能仍需查阅原文确认。",
+      "summary_source": "project_brief",
+      "original_description": "Email and Workspace, open-source for Professionals and Teams",
+      "language": "TypeScript",
+      "latest_stars": 8789,
+      "observed_star_change": 3213,
+      "peak_period_growth": 894,
+      "growth_signal": 3213,
+      "appearances": 11,
+      "best_rank": 1,
+      "first_seen": "2026-11-04",
+      "last_seen": "2026-12-07",
+      "strategic_score": 92.8,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "团队邮件",
+        "Cloudflare Workers 应用",
+        "Web 应用",
+        "Memory 组件"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.5,
+        "growth": 12.4,
+        "strategic": 18.6,
+        "heat": 9.6,
+        "best_rank": 10.0,
+        "recency": 3.7
+      },
+      "rank_score": 58.8,
       "rank": 50
+    },
+    {
+      "full_name": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "summary": "为编码 Agent 提供营销技能库，覆盖转化优化、文案、搜索优化、分析和增长工作流。",
+      "summary_source": "project_brief",
+      "original_description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+      "language": "JavaScript",
+      "latest_stars": 64776,
+      "observed_star_change": 17308,
+      "peak_period_growth": 1433,
+      "growth_signal": 17308,
+      "appearances": 10,
+      "best_rank": 4,
+      "first_seen": "2026-09-07",
+      "last_seen": "2026-12-07",
+      "strategic_score": 93.3,
+      "relationship_label": "Skill 来源",
+      "capabilities": [
+        "营销技能",
+        "转化优化",
+        "搜索优化",
+        "Skill 来源"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.1,
+        "growth": 15.0,
+        "strategic": 18.7,
+        "heat": 10.3,
+        "best_rank": 7.0,
+        "recency": 3.7
+      },
+      "rank_score": 58.7,
+      "rank": 51
     },
     {
       "full_name": "DietrichGebert/ponytail",
@@ -1833,7 +1869,7 @@
         "recency": 0
       },
       "rank_score": 58.5,
-      "rank": 51
+      "rank": 52
     },
     {
       "full_name": "Egonex-AI/Understand-Anything",
@@ -1868,7 +1904,7 @@
         "recency": 0
       },
       "rank_score": 58.5,
-      "rank": 52
+      "rank": 53
     },
     {
       "full_name": "colbymchenry/codegraph",
@@ -1900,7 +1936,7 @@
         "recency": 0
       },
       "rank_score": 58.3,
-      "rank": 53
+      "rank": 54
     },
     {
       "full_name": "AgriciDaniel/claude-seo",
@@ -1932,10 +1968,10 @@
         "strategic": 19.1,
         "heat": 12.8,
         "best_rank": 7.0,
-        "recency": 2.8
+        "recency": 2.7
       },
-      "rank_score": 58.2,
-      "rank": 54
+      "rank_score": 58.0,
+      "rank": 55
     },
     {
       "full_name": "jackwener/OpenCLI",
@@ -1967,42 +2003,7 @@
         "strategic": 19.0,
         "heat": 10.3,
         "best_rank": 8.0,
-        "recency": 5.0
-      },
-      "rank_score": 58.2,
-      "rank": 55
-    },
-    {
-      "full_name": "magnitudedev/magnitude",
-      "url": "https://github.com/magnitudedev/magnitude",
-      "summary": "检测本机硬件并推荐、下载和运行适配的本地模型，通过推理服务接入现有编码 Agent。",
-      "summary_source": "project_brief",
-      "original_description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
-      "language": "Rust",
-      "latest_stars": 17506,
-      "observed_star_change": 15095,
-      "peak_period_growth": 1750,
-      "growth_signal": 15095,
-      "appearances": 6,
-      "best_rank": 4,
-      "first_seen": "2026-09-05",
-      "last_seen": "2026-12-12",
-      "strategic_score": 92.3,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "本地推理",
-        "硬件适配",
-        "模型接入",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 14.8,
-        "strategic": 18.5,
-        "heat": 10.5,
-        "best_rank": 7.0,
-        "recency": 4.7
+        "recency": 4.8
       },
       "rank_score": 58.0,
       "rank": 56
@@ -2037,115 +2038,10 @@
         "strategic": 18.4,
         "heat": 12.9,
         "best_rank": 10.0,
-        "recency": 0.2
-      },
-      "rank_score": 58.0,
-      "rank": 57
-    },
-    {
-      "full_name": "flectar/mail",
-      "url": "https://github.com/flectar/mail",
-      "summary": "一个以 Rust 构建的轻量原生邮件客户端，README 说明它整合邮件、日历和联系人，并支持本地存储及 IMAP、POP3、SMTP、JMAP、CalDAV、CardDAV 等服务。",
-      "summary_source": "project_brief",
-      "original_description": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
-      "language": "Rust",
-      "latest_stars": 4317,
-      "observed_star_change": 1406,
-      "peak_period_growth": 2033,
-      "growth_signal": 2033,
-      "appearances": 3,
-      "best_rank": 1,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-14",
-      "strategic_score": 96.3,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "原生邮件客户端",
-        "日历与联系人",
-        "本地存储",
-        "邮件与日历协议支持"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 1.2,
-        "growth": 11.7,
-        "strategic": 19.3,
-        "heat": 10.8,
-        "best_rank": 10.0,
-        "recency": 5.0
-      },
-      "rank_score": 58.0,
-      "rank": 58
-    },
-    {
-      "full_name": "xerj-org/xerj",
-      "url": "https://github.com/xerj-org/xerj",
-      "summary": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
-      "summary_source": "original_description",
-      "original_description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
-      "language": "Rust",
-      "latest_stars": 23044,
-      "observed_star_change": 17485,
-      "peak_period_growth": 8134,
-      "growth_signal": 17485,
-      "appearances": 6,
-      "best_rank": 5,
-      "first_seen": "2026-10-16",
-      "last_seen": "2026-12-01",
-      "strategic_score": 94.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "长期记忆",
-        "MCP 集成",
-        "RAG 检索",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 15.1,
-        "strategic": 18.8,
-        "heat": 12.7,
-        "best_rank": 6.0,
-        "recency": 2.8
+        "recency": 0
       },
       "rank_score": 57.9,
-      "rank": 59
-    },
-    {
-      "full_name": "Tracer-Cloud/opensre",
-      "url": "https://github.com/Tracer-Cloud/opensre",
-      "summary": "一个用于自建 AI SRE Agent 的开源框架：README 表明它可连接既有运维工具、定义工作流，并提供训练与评测环境来处理生产环境问题。",
-      "summary_source": "project_brief",
-      "original_description": "The open-source agent for CI/CD reliability.",
-      "language": "Python",
-      "latest_stars": 17990,
-      "observed_star_change": 8199,
-      "peak_period_growth": 523,
-      "growth_signal": 8199,
-      "appearances": 12,
-      "best_rank": 3,
-      "first_seen": "2026-08-02",
-      "last_seen": "2026-12-04",
-      "strategic_score": 93.9,
-      "relationship_label": "Workspace 组件",
-      "capabilities": [
-        "智能运维助手",
-        "运维工具连接",
-        "工作流定义",
-        "训练评测"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 4.9,
-        "growth": 13.9,
-        "strategic": 18.8,
-        "heat": 8.8,
-        "best_rank": 8.0,
-        "recency": 3.3
-      },
-      "rank_score": 57.8,
-      "rank": 60
+      "rank": 57
     },
     {
       "full_name": "ogulcancelik/herdr",
@@ -2180,6 +2076,111 @@
         "recency": 0
       },
       "rank_score": 57.8,
+      "rank": 58
+    },
+    {
+      "full_name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "summary": "检测本机硬件并推荐、下载和运行适配的本地模型，通过推理服务接入现有编码 Agent。",
+      "summary_source": "project_brief",
+      "original_description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "latest_stars": 17506,
+      "observed_star_change": 15095,
+      "peak_period_growth": 1750,
+      "growth_signal": 15095,
+      "appearances": 6,
+      "best_rank": 4,
+      "first_seen": "2026-09-05",
+      "last_seen": "2026-12-12",
+      "strategic_score": 92.3,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "本地推理",
+        "硬件适配",
+        "模型接入",
+        "Memory 组件"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 2.5,
+        "growth": 14.8,
+        "strategic": 18.5,
+        "heat": 10.5,
+        "best_rank": 7.0,
+        "recency": 4.5
+      },
+      "rank_score": 57.8,
+      "rank": 59
+    },
+    {
+      "full_name": "flectar/mail",
+      "url": "https://github.com/flectar/mail",
+      "summary": "一个以 Rust 构建的轻量原生邮件客户端，README 说明它整合邮件、日历和联系人，并支持本地存储及 IMAP、POP3、SMTP、JMAP、CalDAV、CardDAV 等服务。",
+      "summary_source": "project_brief",
+      "original_description": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+      "language": "Rust",
+      "latest_stars": 4317,
+      "observed_star_change": 1406,
+      "peak_period_growth": 2033,
+      "growth_signal": 2033,
+      "appearances": 3,
+      "best_rank": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-14",
+      "strategic_score": 96.3,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "原生邮件客户端",
+        "日历与联系人",
+        "本地存储",
+        "邮件与日历协议支持"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 1.2,
+        "growth": 11.7,
+        "strategic": 19.3,
+        "heat": 10.8,
+        "best_rank": 10.0,
+        "recency": 4.8
+      },
+      "rank_score": 57.8,
+      "rank": 60
+    },
+    {
+      "full_name": "xerj-org/xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "summary": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+      "summary_source": "original_description",
+      "original_description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+      "language": "Rust",
+      "latest_stars": 23044,
+      "observed_star_change": 17485,
+      "peak_period_growth": 8134,
+      "growth_signal": 17485,
+      "appearances": 6,
+      "best_rank": 5,
+      "first_seen": "2026-10-16",
+      "last_seen": "2026-12-01",
+      "strategic_score": 94.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "长期记忆",
+        "MCP 集成",
+        "RAG 检索",
+        "Memory 组件"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 2.5,
+        "growth": 15.1,
+        "strategic": 18.8,
+        "heat": 12.7,
+        "best_rank": 6.0,
+        "recency": 2.7
+      },
+      "rank_score": 57.7,
       "rank": 61
     },
     {
@@ -2212,45 +2213,10 @@
         "strategic": 18.8,
         "heat": 12.7,
         "best_rank": 6.0,
-        "recency": 2.8
-      },
-      "rank_score": 57.8,
-      "rank": 62
-    },
-    {
-      "full_name": "cloudflare/security-audit-skill",
-      "url": "https://github.com/cloudflare/security-audit-skill",
-      "summary": "Cloudflare 开源的一套编码 Agent 安全审计技能：将侦察、覆盖率驱动排查、候选漏洞验证、机器可读发现记录和独立复核组织成六阶段流程，并区分已确认、待验证与已否定的结论。",
-      "summary_source": "project_brief",
-      "original_description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
-      "language": "JavaScript",
-      "latest_stars": 86232,
-      "observed_star_change": 59661,
-      "peak_period_growth": 2706,
-      "growth_signal": 59661,
-      "appearances": 6,
-      "best_rank": 7,
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-13",
-      "strategic_score": 91.5,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "多阶段安全审计",
-        "覆盖率账本",
-        "独立候选验证",
-        "结构化发现"
-      ],
-      "data_confidence": "medium",
-      "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 16.9,
-        "strategic": 18.3,
-        "heat": 11.2,
-        "best_rank": 4.0,
-        "recency": 4.8
+        "recency": 2.7
       },
       "rank_score": 57.7,
-      "rank": 63
+      "rank": 62
     },
     {
       "full_name": "lexmount/moli",
@@ -2285,6 +2251,41 @@
         "recency": 0
       },
       "rank_score": 57.7,
+      "rank": 63
+    },
+    {
+      "full_name": "Tracer-Cloud/opensre",
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "summary": "一个用于自建 AI SRE Agent 的开源框架：README 表明它可连接既有运维工具、定义工作流，并提供训练与评测环境来处理生产环境问题。",
+      "summary_source": "project_brief",
+      "original_description": "The open-source agent for CI/CD reliability.",
+      "language": "Python",
+      "latest_stars": 17990,
+      "observed_star_change": 8199,
+      "peak_period_growth": 523,
+      "growth_signal": 8199,
+      "appearances": 12,
+      "best_rank": 3,
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-04",
+      "strategic_score": 93.9,
+      "relationship_label": "Workspace 组件",
+      "capabilities": [
+        "智能运维助手",
+        "运维工具连接",
+        "工作流定义",
+        "训练评测"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.9,
+        "growth": 13.9,
+        "strategic": 18.8,
+        "heat": 8.8,
+        "best_rank": 8.0,
+        "recency": 3.2
+      },
+      "rank_score": 57.6,
       "rank": 64
     },
     {
@@ -2352,9 +2353,9 @@
         "strategic": 18.4,
         "heat": 10.8,
         "best_rank": 6.0,
-        "recency": 3.3
+        "recency": 3.2
       },
-      "rank_score": 57.4,
+      "rank_score": 57.3,
       "rank": 66
     },
     {
@@ -2393,41 +2394,6 @@
       "rank": 67
     },
     {
-      "full_name": "superdesigndev/treg",
-      "url": "https://github.com/superdesigndev/treg",
-      "summary": "把外部工具、团队密钥和命令行工具汇成统一调用入口，让 Agent 查找并调用所需能力。",
-      "summary_source": "project_brief",
-      "original_description": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
-      "language": "Python",
-      "latest_stars": 10183,
-      "observed_star_change": 8015,
-      "peak_period_growth": 557,
-      "growth_signal": 8015,
-      "appearances": 10,
-      "best_rank": 3,
-      "first_seen": "2026-09-23",
-      "last_seen": "2026-12-04",
-      "strategic_score": 93.3,
-      "relationship_label": "Skill 来源",
-      "capabilities": [
-        "工具目录",
-        "统一调用",
-        "凭据管理",
-        "Skill 来源"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 4.1,
-        "growth": 13.9,
-        "strategic": 18.7,
-        "heat": 8.9,
-        "best_rank": 8.0,
-        "recency": 3.3
-      },
-      "rank_score": 56.9,
-      "rank": 68
-    },
-    {
       "full_name": "tester-army/e2e",
       "url": "https://github.com/tester-army/e2e",
       "summary": "一个面向 Web 与移动端的端到端测试框架：可用自然语言让 Agent 操作应用，再用定位器和断言验证结果；已验证的 Agent 操作可在后续运行中重放以减少模型调用。",
@@ -2460,7 +2426,77 @@
         "recency": 0
       },
       "rank_score": 56.9,
+      "rank": 68
+    },
+    {
+      "full_name": "superdesigndev/treg",
+      "url": "https://github.com/superdesigndev/treg",
+      "summary": "把外部工具、团队密钥和命令行工具汇成统一调用入口，让 Agent 查找并调用所需能力。",
+      "summary_source": "project_brief",
+      "original_description": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
+      "language": "Python",
+      "latest_stars": 10183,
+      "observed_star_change": 8015,
+      "peak_period_growth": 557,
+      "growth_signal": 8015,
+      "appearances": 10,
+      "best_rank": 3,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-04",
+      "strategic_score": 93.3,
+      "relationship_label": "Skill 来源",
+      "capabilities": [
+        "工具目录",
+        "统一调用",
+        "凭据管理",
+        "Skill 来源"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 4.1,
+        "growth": 13.9,
+        "strategic": 18.7,
+        "heat": 8.9,
+        "best_rank": 8.0,
+        "recency": 3.2
+      },
+      "rank_score": 56.7,
       "rank": 69
+    },
+    {
+      "full_name": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "summary": "一个可自托管、模型无关的 AI 自主渗透测试系统，项目强调以证据支撑安全发现。",
+      "summary_source": "project_brief",
+      "original_description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "language": "Go",
+      "latest_stars": 41490,
+      "observed_star_change": 3508,
+      "peak_period_growth": 1370,
+      "growth_signal": 3508,
+      "appearances": 3,
+      "best_rank": 2,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-15",
+      "strategic_score": 92.7,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "安全自动化",
+        "渗透测试",
+        "MCP 集成",
+        "Runtime 参考"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 1.2,
+        "growth": 12.6,
+        "strategic": 18.5,
+        "heat": 10.2,
+        "best_rank": 9.0,
+        "recency": 5.0
+      },
+      "rank_score": 56.6,
+      "rank": 70
     },
     {
       "full_name": "anthropics/claude-plugins-official",
@@ -2495,41 +2531,6 @@
         "recency": 0
       },
       "rank_score": 56.5,
-      "rank": 70
-    },
-    {
-      "full_name": "mvanhorn/last30days-skill",
-      "url": "https://github.com/mvanhorn/last30days-skill",
-      "summary": "一个面向 Agent 的近期研究 Skill，并行检索 Reddit、X、YouTube、HN、Polymarket 和网页，再按互动与来源证据合成近 30 天简报。",
-      "summary_source": "project_brief",
-      "original_description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
-      "language": "Python",
-      "latest_stars": 75038,
-      "observed_star_change": 25355,
-      "peak_period_growth": 950,
-      "growth_signal": 25355,
-      "appearances": 8,
-      "best_rank": 4,
-      "first_seen": "2026-07-07",
-      "last_seen": "2026-11-26",
-      "strategic_score": 92.8,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "近期研究",
-        "跨平台检索",
-        "信号排序",
-        "证据综合"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 3.3,
-        "growth": 15.6,
-        "strategic": 18.6,
-        "heat": 9.7,
-        "best_rank": 7.0,
-        "recency": 2.0
-      },
-      "rank_score": 56.2,
       "rank": 71
     },
     {
@@ -2568,6 +2569,41 @@
       "rank": 72
     },
     {
+      "full_name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "summary": "一个面向 Agent 的近期研究 Skill，并行检索 Reddit、X、YouTube、HN、Polymarket 和网页，再按互动与来源证据合成近 30 天简报。",
+      "summary_source": "project_brief",
+      "original_description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "language": "Python",
+      "latest_stars": 75038,
+      "observed_star_change": 25355,
+      "peak_period_growth": 950,
+      "growth_signal": 25355,
+      "appearances": 8,
+      "best_rank": 4,
+      "first_seen": "2026-07-07",
+      "last_seen": "2026-11-26",
+      "strategic_score": 92.8,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "近期研究",
+        "跨平台检索",
+        "信号排序",
+        "证据综合"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 3.3,
+        "growth": 15.6,
+        "strategic": 18.6,
+        "heat": 9.7,
+        "best_rank": 7.0,
+        "recency": 1.8
+      },
+      "rank_score": 56.0,
+      "rank": 73
+    },
+    {
       "full_name": "AstrBotDevs/AstrBot",
       "url": "https://github.com/AstrBotDevs/AstrBot",
       "summary": "一个开源的一体化 Agent 聊天机器人平台，把多种即时通信渠道、LLM、插件与 MCP 能力接入同一开发和运营框架。",
@@ -2600,7 +2636,7 @@
         "recency": 0
       },
       "rank_score": 55.9,
-      "rank": 73
+      "rank": 74
     },
     {
       "full_name": "infiniflow/ragflow",
@@ -2635,7 +2671,7 @@
         "recency": 0
       },
       "rank_score": 55.7,
-      "rank": 74
+      "rank": 75
     },
     {
       "full_name": "666ghj/MiroFish",
@@ -2670,42 +2706,42 @@
         "recency": 0
       },
       "rank_score": 55.7,
-      "rank": 75
+      "rank": 76
     },
     {
-      "full_name": "malisper/pgrust",
-      "url": "https://github.com/malisper/pgrust",
-      "summary": "一个用 Rust 重写、兼容 PostgreSQL 协议与 SQL 方言的分析型数据库；README 将其定位为可直接替换 PostgreSQL 的项目。",
+      "full_name": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "summary": "检测本机 CPU、内存与显卡，评估开源大模型的硬件适配、量化选项和运行性能，并支持本机基准测试。",
       "summary_source": "project_brief",
-      "original_description": "Postgres rewritten in Rust, now faster than Postgres and Clickhouse",
+      "original_description": "Hundreds of models & providers. One command to find what runs on your hardware.",
       "language": "Rust",
-      "latest_stars": 6237,
-      "observed_star_change": 4229,
-      "peak_period_growth": 1590,
-      "growth_signal": 4229,
-      "appearances": 5,
-      "best_rank": 2,
-      "first_seen": "2026-07-12",
-      "last_seen": "2026-11-29",
-      "strategic_score": 94.4,
+      "latest_stars": 40705,
+      "observed_star_change": 8799,
+      "peak_period_growth": 1949,
+      "growth_signal": 8799,
+      "appearances": 6,
+      "best_rank": 6,
+      "first_seen": "2026-08-16",
+      "last_seen": "2026-12-15",
+      "strategic_score": 92.0,
       "relationship_label": "Memory 组件",
       "capabilities": [
-        "PostgreSQL 兼容",
-        "分析型数据库",
-        "向量化查询",
-        "即时编译"
+        "硬件检测",
+        "模型适配",
+        "性能测试",
+        "Memory 组件"
       ],
-      "data_confidence": "high",
+      "data_confidence": "medium",
       "score_breakdown": {
-        "continuity": 2.1,
-        "growth": 12.9,
-        "strategic": 18.9,
-        "heat": 10.4,
-        "best_rank": 9.0,
-        "recency": 2.5
+        "continuity": 2.5,
+        "growth": 14.0,
+        "strategic": 18.4,
+        "heat": 10.7,
+        "best_rank": 5.0,
+        "recency": 5.0
       },
-      "rank_score": 55.7,
-      "rank": 76
+      "rank_score": 55.6,
+      "rank": 77
     },
     {
       "full_name": "hydra-db/hydradb",
@@ -2740,42 +2776,42 @@
         "recency": 0
       },
       "rank_score": 55.5,
-      "rank": 77
+      "rank": 78
     },
     {
-      "full_name": "cursor/plugins",
-      "url": "https://github.com/cursor/plugins",
-      "summary": "Cursor 官方插件规范与插件集合；各插件以独立目录和 manifest 组织，覆盖开发工作流、Agent 记忆、代码审查、SDK 与常用 SaaS 集成。",
+      "full_name": "malisper/pgrust",
+      "url": "https://github.com/malisper/pgrust",
+      "summary": "一个用 Rust 重写、兼容 PostgreSQL 协议与 SQL 方言的分析型数据库；README 将其定位为可直接替换 PostgreSQL 的项目。",
       "summary_source": "project_brief",
-      "original_description": "Cursor plugin specification and official plugins",
-      "language": "TypeScript",
-      "latest_stars": 21636,
-      "observed_star_change": 9367,
-      "peak_period_growth": 408,
-      "growth_signal": 9367,
-      "appearances": 10,
-      "best_rank": 4,
-      "first_seen": "2026-10-18",
-      "last_seen": "2026-12-05",
-      "strategic_score": 91.0,
+      "original_description": "Postgres rewritten in Rust, now faster than Postgres and Clickhouse",
+      "language": "Rust",
+      "latest_stars": 6237,
+      "observed_star_change": 4229,
+      "peak_period_growth": 1590,
+      "growth_signal": 4229,
+      "appearances": 5,
+      "best_rank": 2,
+      "first_seen": "2026-07-12",
+      "last_seen": "2026-11-29",
+      "strategic_score": 94.4,
       "relationship_label": "Memory 组件",
       "capabilities": [
-        "Cursor 插件规范",
-        "Agent 记忆",
-        "开发工作流",
-        "代码审查"
+        "PostgreSQL 兼容",
+        "分析型数据库",
+        "向量化查询",
+        "即时编译"
       ],
-      "data_confidence": "medium",
+      "data_confidence": "high",
       "score_breakdown": {
-        "continuity": 4.1,
-        "growth": 14.1,
-        "strategic": 18.2,
-        "heat": 8.5,
-        "best_rank": 7.0,
-        "recency": 3.5
+        "continuity": 2.1,
+        "growth": 12.9,
+        "strategic": 18.9,
+        "heat": 10.4,
+        "best_rank": 9.0,
+        "recency": 2.3
       },
-      "rank_score": 55.4,
-      "rank": 78
+      "rank_score": 55.5,
+      "rank": 79
     },
     {
       "full_name": "PostHog/posthog",
@@ -2810,7 +2846,7 @@
         "recency": 0
       },
       "rank_score": 55.4,
-      "rank": 79
+      "rank": 80
     },
     {
       "full_name": "facebook/astryx",
@@ -2845,7 +2881,42 @@
         "recency": 0
       },
       "rank_score": 55.4,
-      "rank": 80
+      "rank": 81
+    },
+    {
+      "full_name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "summary": "Cursor 官方插件规范与插件集合；各插件以独立目录和 manifest 组织，覆盖开发工作流、Agent 记忆、代码审查、SDK 与常用 SaaS 集成。",
+      "summary_source": "project_brief",
+      "original_description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "latest_stars": 21636,
+      "observed_star_change": 9367,
+      "peak_period_growth": 408,
+      "growth_signal": 9367,
+      "appearances": 10,
+      "best_rank": 4,
+      "first_seen": "2026-10-18",
+      "last_seen": "2026-12-05",
+      "strategic_score": 91.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "Cursor 插件规范",
+        "Agent 记忆",
+        "开发工作流",
+        "代码审查"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 4.1,
+        "growth": 14.1,
+        "strategic": 18.2,
+        "heat": 8.5,
+        "best_rank": 7.0,
+        "recency": 3.3
+      },
+      "rank_score": 55.2,
+      "rank": 82
     },
     {
       "full_name": "openclaw/openclaw",
@@ -2877,10 +2948,10 @@
         "strategic": 18.4,
         "heat": 7.7,
         "best_rank": 6.0,
-        "recency": 4.8
+        "recency": 4.7
       },
-      "rank_score": 55.1,
-      "rank": 81
+      "rank_score": 54.9,
+      "rank": 83
     },
     {
       "full_name": "n8n-io/nod",
@@ -2912,10 +2983,10 @@
         "strategic": 18.7,
         "heat": 10.8,
         "best_rank": 9.0,
-        "recency": 3.8
+        "recency": 3.7
       },
-      "rank_score": 55.0,
-      "rank": 82
+      "rank_score": 54.9,
+      "rank": 84
     },
     {
       "full_name": "cactus-compute/needle",
@@ -2950,42 +3021,7 @@
         "recency": 0
       },
       "rank_score": 54.8,
-      "rank": 83
-    },
-    {
-      "full_name": "BaaRai/ARTEX",
-      "url": "https://github.com/BaaRai/ARTEX",
-      "summary": "一个可自托管、模型无关的 AI 自主渗透测试系统，项目强调以证据支撑安全发现。",
-      "summary_source": "project_brief",
-      "original_description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
-      "language": "Go",
-      "latest_stars": 39070,
-      "observed_star_change": 1088,
-      "peak_period_growth": 1370,
-      "growth_signal": 1370,
-      "appearances": 2,
-      "best_rank": 2,
-      "first_seen": "2026-12-12",
-      "last_seen": "2026-12-13",
-      "strategic_score": 93.5,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "安全自动化",
-        "渗透测试",
-        "MCP 集成",
-        "Runtime 参考"
-      ],
-      "data_confidence": "medium",
-      "score_breakdown": {
-        "continuity": 0.8,
-        "growth": 11.1,
-        "strategic": 18.7,
-        "heat": 10.2,
-        "best_rank": 9.0,
-        "recency": 4.8
-      },
-      "rank_score": 54.7,
-      "rank": 84
+      "rank": 85
     },
     {
       "full_name": "BitterSecurity/Decepticon",
@@ -3017,10 +3053,10 @@
         "strategic": 18.9,
         "heat": 9.6,
         "best_rank": 7.0,
-        "recency": 4.7
+        "recency": 4.5
       },
-      "rank_score": 54.3,
-      "rank": 85
+      "rank_score": 54.2,
+      "rank": 86
     },
     {
       "full_name": "PrimeIntellect-ai/prime-agent",
@@ -3055,7 +3091,7 @@
         "recency": 0
       },
       "rank_score": 54.2,
-      "rank": 86
+      "rank": 87
     },
     {
       "full_name": "NVIDIA/SkillSpector",
@@ -3090,7 +3126,7 @@
         "recency": 0
       },
       "rank_score": 54.1,
-      "rank": 87
+      "rank": 88
     },
     {
       "full_name": "browser-use/video-use",
@@ -3125,7 +3161,7 @@
         "recency": 0
       },
       "rank_score": 53.8,
-      "rank": 88
+      "rank": 89
     },
     {
       "full_name": "alibaba/page-agent",
@@ -3160,7 +3196,7 @@
         "recency": 0
       },
       "rank_score": 53.8,
-      "rank": 89
+      "rank": 90
     },
     {
       "full_name": "mvschwarz/openrig",
@@ -3195,7 +3231,7 @@
         "recency": 0
       },
       "rank_score": 53.8,
-      "rank": 90
+      "rank": 91
     },
     {
       "full_name": "genspark-ai/genoffice",
@@ -3227,10 +3263,10 @@
         "strategic": 18.5,
         "heat": 11.8,
         "best_rank": 4.0,
-        "recency": 4.8
+        "recency": 4.7
       },
-      "rank_score": 53.8,
-      "rank": 91
+      "rank_score": 53.6,
+      "rank": 92
     },
     {
       "full_name": "makecindy/cindy",
@@ -3265,7 +3301,7 @@
         "recency": 0
       },
       "rank_score": 53.6,
-      "rank": 92
+      "rank": 93
     },
     {
       "full_name": "different-ai/openwork",
@@ -3300,7 +3336,7 @@
         "recency": 0
       },
       "rank_score": 53.6,
-      "rank": 93
+      "rank": 94
     },
     {
       "full_name": "google-research/timesfm",
@@ -3335,7 +3371,7 @@
         "recency": 0
       },
       "rank_score": 53.5,
-      "rank": 94
+      "rank": 95
     },
     {
       "full_name": "google/ax",
@@ -3370,7 +3406,7 @@
         "recency": 0
       },
       "rank_score": 53.4,
-      "rank": 95
+      "rank": 96
     },
     {
       "full_name": "cathrynlavery/diagram-design",
@@ -3405,41 +3441,6 @@
         "recency": 0
       },
       "rank_score": 53.1,
-      "rank": 96
-    },
-    {
-      "full_name": "Infisical/infisical",
-      "url": "https://github.com/Infisical/infisical",
-      "summary": "一个开源安全基础设施平台，用于集中管理密钥、证书、特权访问与 AI Agent 访问；README 列出多环境密钥版本管理、轮换、同步、动态凭据和泄露扫描等能力。",
-      "summary_source": "project_brief",
-      "original_description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-      "language": "TypeScript",
-      "latest_stars": 33360,
-      "observed_star_change": 2066,
-      "peak_period_growth": 738,
-      "growth_signal": 2066,
-      "appearances": 5,
-      "best_rank": 4,
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-09",
-      "strategic_score": 93.6,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "密钥管理",
-        "证书管理",
-        "特权访问",
-        "AI Agent 访问"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 2.1,
-        "growth": 11.8,
-        "strategic": 18.7,
-        "heat": 9.3,
-        "best_rank": 7.0,
-        "recency": 4.2
-      },
-      "rank_score": 53.0,
       "rank": 97
     },
     {
@@ -3478,6 +3479,41 @@
       "rank": 98
     },
     {
+      "full_name": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "summary": "一个开源安全基础设施平台，用于集中管理密钥、证书、特权访问与 AI Agent 访问；README 列出多环境密钥版本管理、轮换、同步、动态凭据和泄露扫描等能力。",
+      "summary_source": "project_brief",
+      "original_description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "language": "TypeScript",
+      "latest_stars": 33360,
+      "observed_star_change": 2066,
+      "peak_period_growth": 738,
+      "growth_signal": 2066,
+      "appearances": 5,
+      "best_rank": 4,
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09",
+      "strategic_score": 93.6,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "密钥管理",
+        "证书管理",
+        "特权访问",
+        "AI Agent 访问"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 2.1,
+        "growth": 11.8,
+        "strategic": 18.7,
+        "heat": 9.3,
+        "best_rank": 7.0,
+        "recency": 4.0
+      },
+      "rank_score": 52.9,
+      "rank": 99
+    },
+    {
       "full_name": "ruvnet/RuView",
       "url": "https://github.com/ruvnet/RuView",
       "summary": "利用普通 Wi-Fi 信号感知人员存在、动作和生命体征，不需要摄像头即可进行空间监测。",
@@ -3510,7 +3546,7 @@
         "recency": 0
       },
       "rank_score": 52.7,
-      "rank": 99
+      "rank": 100
     },
     {
       "full_name": "livekit/agents",
@@ -3545,7 +3581,7 @@
         "recency": 0
       },
       "rank_score": 52.6,
-      "rank": 100
+      "rank": 101
     },
     {
       "full_name": "NVIDIA/auto-ontology",
@@ -3580,41 +3616,6 @@
         "recency": 0
       },
       "rank_score": 52.4,
-      "rank": 101
-    },
-    {
-      "full_name": "Anil-matcha/Open-Generative-AI",
-      "url": "https://github.com/Anil-matcha/Open-Generative-AI",
-      "summary": "一个可自托管的开源图像与视频生成工作室，仓库说明其聚合多种生成模型，并明确标注为无内容过滤的替代方案。",
-      "summary_source": "project_brief",
-      "original_description": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 800+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
-      "language": "JavaScript",
-      "latest_stars": 36895,
-      "observed_star_change": 4339,
-      "peak_period_growth": 1097,
-      "growth_signal": 4339,
-      "appearances": 6,
-      "best_rank": 5,
-      "first_seen": "2026-11-06",
-      "last_seen": "2026-11-30",
-      "strategic_score": 91.7,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "图像生成",
-        "视频生成",
-        "自托管",
-        "Memory 组件"
-      ],
-      "data_confidence": "medium",
-      "score_breakdown": {
-        "continuity": 2.5,
-        "growth": 12.9,
-        "strategic": 18.3,
-        "heat": 9.9,
-        "best_rank": 6.0,
-        "recency": 2.7
-      },
-      "rank_score": 52.3,
       "rank": 102
     },
     {
@@ -3682,9 +3683,9 @@
         "strategic": 19.0,
         "heat": 9.0,
         "best_rank": 10.0,
-        "recency": 0.2
+        "recency": 0
       },
-      "rank_score": 52.3,
+      "rank_score": 52.2,
       "rank": 104
     },
     {
@@ -3758,6 +3759,41 @@
       "rank": 106
     },
     {
+      "full_name": "Anil-matcha/Open-Generative-AI",
+      "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+      "summary": "一个可自托管的开源图像与视频生成工作室，仓库说明其聚合多种生成模型，并明确标注为无内容过滤的替代方案。",
+      "summary_source": "project_brief",
+      "original_description": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 800+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
+      "language": "JavaScript",
+      "latest_stars": 36895,
+      "observed_star_change": 4339,
+      "peak_period_growth": 1097,
+      "growth_signal": 4339,
+      "appearances": 6,
+      "best_rank": 5,
+      "first_seen": "2026-11-06",
+      "last_seen": "2026-11-30",
+      "strategic_score": 91.7,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "图像生成",
+        "视频生成",
+        "自托管",
+        "Memory 组件"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 2.5,
+        "growth": 12.9,
+        "strategic": 18.3,
+        "heat": 9.9,
+        "best_rank": 6.0,
+        "recency": 2.5
+      },
+      "rank_score": 52.1,
+      "rank": 107
+    },
+    {
       "full_name": "unclecode/crawl4ai",
       "url": "https://github.com/unclecode/crawl4ai",
       "summary": "一个面向大模型与 Agent 工作流的开源网页抓取与爬取框架，强调把网页内容转换成更适合 LLM 消费的结构化输入。",
@@ -3790,7 +3826,7 @@
         "recency": 0
       },
       "rank_score": 52.1,
-      "rank": 107
+      "rank": 108
     },
     {
       "full_name": "Robbyant/lingbot-map",
@@ -3825,7 +3861,7 @@
         "recency": 0
       },
       "rank_score": 51.9,
-      "rank": 108
+      "rank": 109
     },
     {
       "full_name": "googleworkspace/cli",
@@ -3857,7 +3893,7 @@
         "recency": 0
       },
       "rank_score": 51.9,
-      "rank": 109
+      "rank": 110
     },
     {
       "full_name": "browser-use/browser-use",
@@ -3892,7 +3928,7 @@
         "recency": 0
       },
       "rank_score": 51.7,
-      "rank": 110
+      "rank": 111
     },
     {
       "full_name": "TencentCloud/TencentDB-Agent-Memory",
@@ -3927,7 +3963,7 @@
         "recency": 0
       },
       "rank_score": 51.6,
-      "rank": 111
+      "rank": 112
     },
     {
       "full_name": "Graphify-Labs/graphify",
@@ -3962,7 +3998,7 @@
         "recency": 0
       },
       "rank_score": 51.6,
-      "rank": 112
+      "rank": 113
     },
     {
       "full_name": "DuarteSantos8/openGym",
@@ -3997,7 +4033,7 @@
         "recency": 0
       },
       "rank_score": 51.5,
-      "rank": 113
+      "rank": 114
     },
     {
       "full_name": "chaitanyagiri/munder-difflin",
@@ -4032,7 +4068,7 @@
         "recency": 0
       },
       "rank_score": 51.5,
-      "rank": 114
+      "rank": 115
     },
     {
       "full_name": "QuantumNous/new-api",
@@ -4067,7 +4103,7 @@
         "recency": 0
       },
       "rank_score": 51.4,
-      "rank": 115
+      "rank": 116
     },
     {
       "full_name": "lobehub/lobehub",
@@ -4102,7 +4138,7 @@
         "recency": 0
       },
       "rank_score": 51.4,
-      "rank": 116
+      "rank": 117
     },
     {
       "full_name": "huangruiteng/loopx",
@@ -4137,7 +4173,7 @@
         "recency": 0
       },
       "rank_score": 51.4,
-      "rank": 117
+      "rank": 118
     },
     {
       "full_name": "wonderwhy-er/DesktopCommanderMCP",
@@ -4172,7 +4208,7 @@
         "recency": 0
       },
       "rank_score": 51.4,
-      "rank": 118
+      "rank": 119
     },
     {
       "full_name": "a2ui-project/a2ui",
@@ -4204,10 +4240,10 @@
         "strategic": 18.3,
         "heat": 10.1,
         "best_rank": 8.0,
-        "recency": 2.7
+        "recency": 2.5
       },
-      "rank_score": 51.4,
-      "rank": 119
+      "rank_score": 51.2,
+      "rank": 120
     },
     {
       "full_name": "Gitlawb/openclaude",
@@ -4242,7 +4278,7 @@
         "recency": 0
       },
       "rank_score": 50.1,
-      "rank": 120
+      "rank": 121
     },
     {
       "full_name": "vastsa/PI-Desktop",
@@ -4277,7 +4313,7 @@
         "recency": 0
       },
       "rank_score": 49.9,
-      "rank": 121
+      "rank": 122
     },
     {
       "full_name": "oblien/openship",
@@ -4312,7 +4348,7 @@
         "recency": 0
       },
       "rank_score": 49.8,
-      "rank": 122
+      "rank": 123
     },
     {
       "full_name": "n8n-io/n8n",
@@ -4345,41 +4381,6 @@
         "heat": 7.6,
         "best_rank": 7.0,
         "recency": 0
-      },
-      "rank_score": 49.6,
-      "rank": 123
-    },
-    {
-      "full_name": "github/spec-kit",
-      "url": "https://github.com/github/spec-kit",
-      "summary": "💫 Toolkit to help you get started with SDD or any other process!",
-      "summary_source": "original_description",
-      "original_description": "💫 Toolkit to help you get started with SDD or any other process!",
-      "language": "Python",
-      "latest_stars": 152260,
-      "observed_star_change": 5030,
-      "peak_period_growth": 810,
-      "growth_signal": 5030,
-      "appearances": 3,
-      "best_rank": 6,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-11-28",
-      "strategic_score": 92.3,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "MCP 集成",
-        "工作流",
-        "AI 编程助手",
-        "Runtime 参考"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 1.2,
-        "growth": 13.1,
-        "strategic": 18.5,
-        "heat": 9.5,
-        "best_rank": 5.0,
-        "recency": 2.3
       },
       "rank_score": 49.6,
       "rank": 124
@@ -4420,6 +4421,41 @@
       "rank": 125
     },
     {
+      "full_name": "github/spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "summary": "💫 Toolkit to help you get started with SDD or any other process!",
+      "summary_source": "original_description",
+      "original_description": "💫 Toolkit to help you get started with SDD or any other process!",
+      "language": "Python",
+      "latest_stars": 152260,
+      "observed_star_change": 5030,
+      "peak_period_growth": 810,
+      "growth_signal": 5030,
+      "appearances": 3,
+      "best_rank": 6,
+      "first_seen": "2026-11-05",
+      "last_seen": "2026-11-28",
+      "strategic_score": 92.3,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "MCP 集成",
+        "工作流",
+        "AI 编程助手",
+        "Runtime 参考"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 1.2,
+        "growth": 13.1,
+        "strategic": 18.5,
+        "heat": 9.5,
+        "best_rank": 5.0,
+        "recency": 2.2
+      },
+      "rank_score": 49.5,
+      "rank": 126
+    },
+    {
       "full_name": "herdrdev/herdr",
       "url": "https://github.com/herdrdev/herdr",
       "summary": "一个面向编码 Agent 的终端运行时与工作区管理工具：在后台保持终端和会话状态，并把本地与 SSH 机器中的 Agent 会话汇总到同一窗口。",
@@ -4452,7 +4488,7 @@
         "recency": 0
       },
       "rank_score": 49.5,
-      "rank": 126
+      "rank": 127
     },
     {
       "full_name": "vxcontrol/pentagi",
@@ -4487,7 +4523,7 @@
         "recency": 0
       },
       "rank_score": 49.3,
-      "rank": 127
+      "rank": 128
     },
     {
       "full_name": "every-app/open-seo",
@@ -4522,7 +4558,7 @@
         "recency": 0
       },
       "rank_score": 49.2,
-      "rank": 128
+      "rank": 129
     },
     {
       "full_name": "corsairdev/corsair",
@@ -4557,41 +4593,6 @@
         "recency": 0
       },
       "rank_score": 49.2,
-      "rank": 129
-    },
-    {
-      "full_name": "AlexsJones/llmfit",
-      "url": "https://github.com/AlexsJones/llmfit",
-      "summary": "检测本机 CPU、内存与显卡，评估开源大模型的硬件适配、量化选项和运行性能，并支持本机基准测试。",
-      "summary_source": "project_brief",
-      "original_description": "Hundreds of models & providers. One command to find what runs on your hardware.",
-      "language": "Rust",
-      "latest_stars": 36071,
-      "observed_star_change": 4165,
-      "peak_period_growth": 1949,
-      "growth_signal": 4165,
-      "appearances": 5,
-      "best_rank": 6,
-      "first_seen": "2026-08-16",
-      "last_seen": "2026-09-12",
-      "strategic_score": 92.6,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "硬件检测",
-        "模型适配",
-        "性能测试",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 2.1,
-        "growth": 12.8,
-        "strategic": 18.5,
-        "heat": 10.7,
-        "best_rank": 5.0,
-        "recency": 0
-      },
-      "rank_score": 49.1,
       "rank": 130
     },
     {
@@ -4805,41 +4806,6 @@
       "rank": 136
     },
     {
-      "full_name": "trycua/cua",
-      "url": "https://github.com/trycua/cua",
-      "summary": "一套面向 AI Agent 的计算机操作开源组件：README 列出跨 macOS、Windows、Linux 的桌面驱动、本地虚拟机、专用决策模型，以及用于任务创建、评测和轨迹导出的基准工具。",
-      "summary_source": "project_brief",
-      "original_description": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.",
-      "language": "Rust",
-      "latest_stars": 34915,
-      "observed_star_change": 6207,
-      "peak_period_growth": 361,
-      "growth_signal": 6207,
-      "appearances": 2,
-      "best_rank": 8,
-      "first_seen": "2026-10-08",
-      "last_seen": "2026-12-08",
-      "strategic_score": 93.5,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "跨系统桌面自动化",
-        "本地虚拟机",
-        "Agent 计算机操作",
-        "任务评测"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.8,
-        "growth": 13.5,
-        "strategic": 18.7,
-        "heat": 8.3,
-        "best_rank": 3.0,
-        "recency": 4.0
-      },
-      "rank_score": 48.3,
-      "rank": 137
-    },
-    {
       "full_name": "BuilderIO/agent-native",
       "url": "https://github.com/BuilderIO/agent-native",
       "summary": "把同一套操作同时开放给 Agent 和界面，方便构建可由人查看、编辑和批准的智能应用。",
@@ -4872,7 +4838,7 @@
         "recency": 0
       },
       "rank_score": 48.2,
-      "rank": 138
+      "rank": 137
     },
     {
       "full_name": "melgarafael/DeskcommCRM",
@@ -4907,42 +4873,7 @@
         "recency": 0
       },
       "rank_score": 48.2,
-      "rank": 139
-    },
-    {
-      "full_name": "yc-software/qm",
-      "url": "https://github.com/yc-software/qm",
-      "summary": "Multiplayer agent harness for teams",
-      "summary_source": "original_description",
-      "original_description": "Multiplayer agent harness for teams",
-      "language": "TypeScript",
-      "latest_stars": 16419,
-      "observed_star_change": 0,
-      "peak_period_growth": 530,
-      "growth_signal": 530,
-      "appearances": 1,
-      "best_rank": 5,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "strategic_score": 97.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "长期记忆",
-        "技能扩展",
-        "工作区",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 9.7,
-        "strategic": 19.4,
-        "heat": 8.9,
-        "best_rank": 6.0,
-        "recency": 3.8
-      },
-      "rank_score": 48.2,
-      "rank": 140
+      "rank": 138
     },
     {
       "full_name": "homeassistant-ai/ha-mcp",
@@ -4977,7 +4908,42 @@
         "recency": 0
       },
       "rank_score": 48.1,
-      "rank": 141
+      "rank": 139
+    },
+    {
+      "full_name": "trycua/cua",
+      "url": "https://github.com/trycua/cua",
+      "summary": "一套面向 AI Agent 的计算机操作开源组件：README 列出跨 macOS、Windows、Linux 的桌面驱动、本地虚拟机、专用决策模型，以及用于任务创建、评测和轨迹导出的基准工具。",
+      "summary_source": "project_brief",
+      "original_description": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.",
+      "language": "Rust",
+      "latest_stars": 34915,
+      "observed_star_change": 6207,
+      "peak_period_growth": 361,
+      "growth_signal": 6207,
+      "appearances": 2,
+      "best_rank": 8,
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-12-08",
+      "strategic_score": 93.5,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "跨系统桌面自动化",
+        "本地虚拟机",
+        "Agent 计算机操作",
+        "任务评测"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.8,
+        "growth": 13.5,
+        "strategic": 18.7,
+        "heat": 8.3,
+        "best_rank": 3.0,
+        "recency": 3.8
+      },
+      "rank_score": 48.1,
+      "rank": 140
     },
     {
       "full_name": "gitroomhq/postiz-app",
@@ -5012,77 +4978,42 @@
         "recency": 0
       },
       "rank_score": 48.0,
-      "rank": 142
+      "rank": 141
     },
     {
-      "full_name": "PurpleDoubleD/locally-uncensored",
-      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
-      "summary": "一个面向 Windows 与 Linux 的本地 AI 桌面工作室，将聊天、图像与视频生成及编码 Agent 汇集在同一开源应用中。",
-      "summary_source": "project_brief",
-      "original_description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+      "full_name": "yc-software/qm",
+      "url": "https://github.com/yc-software/qm",
+      "summary": "Multiplayer agent harness for teams",
+      "summary_source": "original_description",
+      "original_description": "Multiplayer agent harness for teams",
       "language": "TypeScript",
-      "latest_stars": 7972,
-      "observed_star_change": 720,
-      "peak_period_growth": 1094,
-      "growth_signal": 1094,
-      "appearances": 2,
-      "best_rank": 7,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-12",
-      "strategic_score": 89.0,
-      "relationship_label": "Skill 来源",
+      "latest_stars": 16419,
+      "observed_star_change": 0,
+      "peak_period_growth": 530,
+      "growth_signal": 530,
+      "appearances": 1,
+      "best_rank": 5,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "strategic_score": 97.0,
+      "relationship_label": "Memory 组件",
       "capabilities": [
-        "本地 AI",
-        "图像生成",
-        "编码 Agent",
-        "Skill 来源"
+        "长期记忆",
+        "技能扩展",
+        "工作区",
+        "Memory 组件"
       ],
       "data_confidence": "high",
       "score_breakdown": {
-        "continuity": 0.8,
-        "growth": 10.8,
-        "strategic": 17.8,
-        "heat": 9.9,
-        "best_rank": 4.0,
-        "recency": 4.7
-      },
-      "rank_score": 48.0,
-      "rank": 143
-    },
-    {
-      "full_name": "ag-ui-protocol/ag-ui",
-      "url": "https://github.com/ag-ui-protocol/ag-ui",
-      "summary": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
-      "summary_source": "original_description",
-      "original_description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
-      "language": "TypeScript",
-      "latest_stars": 22159,
-      "observed_star_change": 0,
-      "peak_period_growth": 1105,
-      "growth_signal": 1105,
-      "appearances": 1,
-      "best_rank": 5,
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30",
-      "strategic_score": 91.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "MCP 集成",
-        "RAG 检索",
-        "开放协议",
-        "Memory 组件"
-      ],
-      "data_confidence": "medium",
-      "score_breakdown": {
         "continuity": 0.4,
-        "growth": 10.8,
-        "strategic": 18.2,
-        "heat": 9.9,
+        "growth": 9.7,
+        "strategic": 19.4,
+        "heat": 8.9,
         "best_rank": 6.0,
-        "recency": 2.7
+        "recency": 3.7
       },
       "rank_score": 48.0,
-      "rank": 144
+      "rank": 142
     },
     {
       "full_name": "TencentCloud/Octop",
@@ -5117,7 +5048,7 @@
         "recency": 0
       },
       "rank_score": 47.9,
-      "rank": 145
+      "rank": 143
     },
     {
       "full_name": "AgriciDaniel/claude-obsidian",
@@ -5152,7 +5083,7 @@
         "recency": 0
       },
       "rank_score": 47.8,
-      "rank": 146
+      "rank": 144
     },
     {
       "full_name": "Shubhamsaboo/awesome-llm-apps",
@@ -5187,7 +5118,7 @@
         "recency": 0
       },
       "rank_score": 47.8,
-      "rank": 147
+      "rank": 145
     },
     {
       "full_name": "VectifyAI/PageIndex",
@@ -5222,7 +5153,42 @@
         "recency": 0
       },
       "rank_score": 47.8,
-      "rank": 148
+      "rank": 146
+    },
+    {
+      "full_name": "PurpleDoubleD/locally-uncensored",
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "summary": "一个面向 Windows 与 Linux 的本地 AI 桌面工作室，将聊天、图像与视频生成及编码 Agent 汇集在同一开源应用中。",
+      "summary_source": "project_brief",
+      "original_description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+      "language": "TypeScript",
+      "latest_stars": 7972,
+      "observed_star_change": 720,
+      "peak_period_growth": 1094,
+      "growth_signal": 1094,
+      "appearances": 2,
+      "best_rank": 7,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
+      "strategic_score": 89.0,
+      "relationship_label": "Skill 来源",
+      "capabilities": [
+        "本地 AI",
+        "图像生成",
+        "编码 Agent",
+        "Skill 来源"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.8,
+        "growth": 10.8,
+        "strategic": 17.8,
+        "heat": 9.9,
+        "best_rank": 4.0,
+        "recency": 4.5
+      },
+      "rank_score": 47.8,
+      "rank": 147
     },
     {
       "full_name": "refactoringhq/tolaria",
@@ -5255,6 +5221,41 @@
         "heat": 7.8,
         "best_rank": 10.0,
         "recency": 0
+      },
+      "rank_score": 47.8,
+      "rank": 148
+    },
+    {
+      "full_name": "ag-ui-protocol/ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "summary": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "summary_source": "original_description",
+      "original_description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "language": "TypeScript",
+      "latest_stars": 22159,
+      "observed_star_change": 0,
+      "peak_period_growth": 1105,
+      "growth_signal": 1105,
+      "appearances": 1,
+      "best_rank": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30",
+      "strategic_score": 91.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "MCP 集成",
+        "RAG 检索",
+        "开放协议",
+        "Memory 组件"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 10.8,
+        "strategic": 18.2,
+        "heat": 9.9,
+        "best_rank": 6.0,
+        "recency": 2.5
       },
       "rank_score": 47.8,
       "rank": 149
@@ -5429,9 +5430,9 @@
         "strategic": 18.4,
         "heat": 8.9,
         "best_rank": 3.0,
-        "recency": 2.3
+        "recency": 2.2
       },
-      "rank_score": 47.4,
+      "rank_score": 47.3,
       "rank": 154
     },
     {
@@ -6514,9 +6515,9 @@
         "strategic": 18.0,
         "heat": 8.0,
         "best_rank": 5.0,
-        "recency": 4.8
+        "recency": 4.7
       },
-      "rank_score": 45.0,
+      "rank_score": 44.9,
       "rank": 185
     },
     {
@@ -6555,41 +6556,6 @@
       "rank": 186
     },
     {
-      "full_name": "tradermonty/claude-trading-skills",
-      "url": "https://github.com/tradermonty/claude-trading-skills",
-      "summary": "为个人投资者设计的 Claude Skills 工作流工具包，覆盖市场复盘、技术图表、经济日历、筛选器、交易计划和复盘记录。",
-      "summary_source": "project_brief",
-      "original_description": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
-      "language": "Python",
-      "latest_stars": 4745,
-      "observed_star_change": 0,
-      "peak_period_growth": 556,
-      "growth_signal": 556,
-      "appearances": 1,
-      "best_rank": 4,
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-11-15",
-      "strategic_score": 93.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "智能体技能",
-        "市场分析",
-        "技术图表",
-        "交易计划"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 9.7,
-        "strategic": 18.6,
-        "heat": 8.9,
-        "best_rank": 7.0,
-        "recency": 0.2
-      },
-      "rank_score": 44.8,
-      "rank": 187
-    },
-    {
       "full_name": "logto-io/logto",
       "url": "https://github.com/logto-io/logto",
       "summary": "🧑‍🚀 Authentication and authorization infrastructure for SaaS and AI apps, built on OIDC and OAuth 2.1 with multi-tenancy, SSO, and RBAC.",
@@ -6619,6 +6585,41 @@
         "strategic": 18.9,
         "heat": 10.3,
         "best_rank": 3.0,
+        "recency": 0
+      },
+      "rank_score": 44.7,
+      "rank": 187
+    },
+    {
+      "full_name": "tradermonty/claude-trading-skills",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "summary": "为个人投资者设计的 Claude Skills 工作流工具包，覆盖市场复盘、技术图表、经济日历、筛选器、交易计划和复盘记录。",
+      "summary_source": "project_brief",
+      "original_description": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
+      "language": "Python",
+      "latest_stars": 4745,
+      "observed_star_change": 0,
+      "peak_period_growth": 556,
+      "growth_signal": 556,
+      "appearances": 1,
+      "best_rank": 4,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-11-15",
+      "strategic_score": 93.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "智能体技能",
+        "市场分析",
+        "技术图表",
+        "交易计划"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 9.7,
+        "strategic": 18.6,
+        "heat": 8.9,
+        "best_rank": 7.0,
         "recency": 0
       },
       "rank_score": 44.7,
@@ -6654,45 +6655,10 @@
         "strategic": 18.8,
         "heat": 9.4,
         "best_rank": 2.0,
-        "recency": 3.8
-      },
-      "rank_score": 44.7,
-      "rank": 189
-    },
-    {
-      "full_name": "agentscope-ai/agentscope",
-      "url": "https://github.com/agentscope-ai/agentscope",
-      "summary": "一个用于构建、运行并可观察多 Agent 应用的开源框架；仓库 topics 覆盖 MCP、多 Agent、多模态、实时与语音 Agent，并提供中英文文档入口。",
-      "summary_source": "project_brief",
-      "original_description": "Build and run agents you can see, understand and trust.",
-      "language": "Python",
-      "latest_stars": 36711,
-      "observed_star_change": 8970,
-      "peak_period_growth": 106,
-      "growth_signal": 8970,
-      "appearances": 4,
-      "best_rank": 9,
-      "first_seen": "2026-07-11",
-      "last_seen": "2026-11-26",
-      "strategic_score": 91.2,
-      "relationship_label": "开发者工具",
-      "capabilities": [
-        "多 Agent",
-        "MCP 集成",
-        "多模态",
-        "实时 Agent"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 1.6,
-        "growth": 14.0,
-        "strategic": 18.2,
-        "heat": 6.6,
-        "best_rank": 2.0,
-        "recency": 2.0
+        "recency": 3.7
       },
       "rank_score": 44.5,
-      "rank": 190
+      "rank": 189
     },
     {
       "full_name": "tokio-rs/topcoat",
@@ -6727,6 +6693,41 @@
         "recency": 0
       },
       "rank_score": 44.4,
+      "rank": 190
+    },
+    {
+      "full_name": "agentscope-ai/agentscope",
+      "url": "https://github.com/agentscope-ai/agentscope",
+      "summary": "一个用于构建、运行并可观察多 Agent 应用的开源框架；仓库 topics 覆盖 MCP、多 Agent、多模态、实时与语音 Agent，并提供中英文文档入口。",
+      "summary_source": "project_brief",
+      "original_description": "Build and run agents you can see, understand and trust.",
+      "language": "Python",
+      "latest_stars": 36711,
+      "observed_star_change": 8970,
+      "peak_period_growth": 106,
+      "growth_signal": 8970,
+      "appearances": 4,
+      "best_rank": 9,
+      "first_seen": "2026-07-11",
+      "last_seen": "2026-11-26",
+      "strategic_score": 91.2,
+      "relationship_label": "开发者工具",
+      "capabilities": [
+        "多 Agent",
+        "MCP 集成",
+        "多模态",
+        "实时 Agent"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 1.6,
+        "growth": 14.0,
+        "strategic": 18.2,
+        "heat": 6.6,
+        "best_rank": 2.0,
+        "recency": 1.8
+      },
+      "rank_score": 44.3,
       "rank": 191
     },
     {
@@ -6829,9 +6830,9 @@
         "strategic": 16.0,
         "heat": 10.0,
         "best_rank": 2.0,
-        "recency": 4.5
+        "recency": 4.3
       },
-      "rank_score": 43.8,
+      "rank_score": 43.7,
       "rank": 194
     },
     {
@@ -6870,41 +6871,6 @@
       "rank": 195
     },
     {
-      "full_name": "zzet/gortex",
-      "url": "https://github.com/zzet/gortex",
-      "summary": "High-performance code-intelligence engine for AI agents and IDE, supports 257 languages, multi repositories, based on graph, with access via CLI, MCP Server, and API. AI coding agents teammate - expose only needed information, cutting token usage up to 50x. 100% local. Discord: https://discord.gg/39MFHu3J5d",
-      "summary_source": "original_description",
-      "original_description": "High-performance code-intelligence engine for AI agents and IDE, supports 257 languages, multi repositories, based on graph, with access via CLI, MCP Server, and API. AI coding agents teammate - expose only needed information, cutting token usage up to 50x. 100% local. Discord: https://discord.gg/39MFHu3J5d",
-      "language": "Go",
-      "latest_stars": 2848,
-      "observed_star_change": 0,
-      "peak_period_growth": 724,
-      "growth_signal": 724,
-      "appearances": 1,
-      "best_rank": 10,
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "strategic_score": 94.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "MCP 集成",
-        "RAG 检索",
-        "工作流",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 10.2,
-        "strategic": 18.8,
-        "heat": 9.3,
-        "best_rank": 1.0,
-        "recency": 3.8
-      },
-      "rank_score": 43.5,
-      "rank": 196
-    },
-    {
       "full_name": "google-gemini/gemini-cli",
       "url": "https://github.com/google-gemini/gemini-cli",
       "summary": "Google 开源的终端 AI Agent，可在命令行中调用 Gemini 处理代码理解、生成、调试、运维自动化，并通过 MCP 扩展工具能力。",
@@ -6937,7 +6903,7 @@
         "recency": 0
       },
       "rank_score": 43.4,
-      "rank": 197
+      "rank": 196
     },
     {
       "full_name": "macro-inc/macro",
@@ -6970,6 +6936,41 @@
         "heat": 8.7,
         "best_rank": 2.0,
         "recency": 0
+      },
+      "rank_score": 43.3,
+      "rank": 197
+    },
+    {
+      "full_name": "zzet/gortex",
+      "url": "https://github.com/zzet/gortex",
+      "summary": "High-performance code-intelligence engine for AI agents and IDE, supports 257 languages, multi repositories, based on graph, with access via CLI, MCP Server, and API. AI coding agents teammate - expose only needed information, cutting token usage up to 50x. 100% local. Discord: https://discord.gg/39MFHu3J5d",
+      "summary_source": "original_description",
+      "original_description": "High-performance code-intelligence engine for AI agents and IDE, supports 257 languages, multi repositories, based on graph, with access via CLI, MCP Server, and API. AI coding agents teammate - expose only needed information, cutting token usage up to 50x. 100% local. Discord: https://discord.gg/39MFHu3J5d",
+      "language": "Go",
+      "latest_stars": 2848,
+      "observed_star_change": 0,
+      "peak_period_growth": 724,
+      "growth_signal": 724,
+      "appearances": 1,
+      "best_rank": 10,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "strategic_score": 94.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "MCP 集成",
+        "RAG 检索",
+        "工作流",
+        "Memory 组件"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 10.2,
+        "strategic": 18.8,
+        "heat": 9.3,
+        "best_rank": 1.0,
+        "recency": 3.7
       },
       "rank_score": 43.3,
       "rank": 198
@@ -7045,41 +7046,6 @@
       "rank": 200
     },
     {
-      "full_name": "dmtrKovalenko/fframes",
-      "url": "https://github.com/dmtrKovalenko/fframes",
-      "summary": "一个用 Rust 编写的代码驱动视频渲染框架；README 说明它以 SVG 帧树、时间线和实时预览组织视频，并面向 AI Agent 的快速迭代工作流。",
-      "summary_source": "project_brief",
-      "original_description": "programmatic video rendering framework that is actually fast",
-      "language": "Rust",
-      "latest_stars": 5687,
-      "observed_star_change": 0,
-      "peak_period_growth": 523,
-      "growth_signal": 523,
-      "appearances": 1,
-      "best_rank": 9,
-      "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06",
-      "strategic_score": 93.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "代码驱动视频",
-        "SVG 帧渲染",
-        "时间线动画",
-        "实时预览"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 9.7,
-        "strategic": 18.6,
-        "heat": 8.8,
-        "best_rank": 2.0,
-        "recency": 3.7
-      },
-      "rank_score": 43.2,
-      "rank": 201
-    },
-    {
       "full_name": "modem-dev/hunk",
       "url": "https://github.com/modem-dev/hunk",
       "summary": "Review-first terminal diff viewer for agentic coders",
@@ -7110,6 +7076,41 @@
         "heat": 9.3,
         "best_rank": 4.0,
         "recency": 0
+      },
+      "rank_score": 43.0,
+      "rank": 201
+    },
+    {
+      "full_name": "dmtrKovalenko/fframes",
+      "url": "https://github.com/dmtrKovalenko/fframes",
+      "summary": "一个用 Rust 编写的代码驱动视频渲染框架；README 说明它以 SVG 帧树、时间线和实时预览组织视频，并面向 AI Agent 的快速迭代工作流。",
+      "summary_source": "project_brief",
+      "original_description": "programmatic video rendering framework that is actually fast",
+      "language": "Rust",
+      "latest_stars": 5687,
+      "observed_star_change": 0,
+      "peak_period_growth": 523,
+      "growth_signal": 523,
+      "appearances": 1,
+      "best_rank": 9,
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
+      "strategic_score": 93.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "代码驱动视频",
+        "SVG 帧渲染",
+        "时间线动画",
+        "实时预览"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 9.7,
+        "strategic": 18.6,
+        "heat": 8.8,
+        "best_rank": 2.0,
+        "recency": 3.5
       },
       "rank_score": 43.0,
       "rank": 202
@@ -7150,6 +7151,41 @@
       "rank": 203
     },
     {
+      "full_name": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "summary": "暂无可靠项目说明，具体能力边界仍需核实。",
+      "summary_source": "missing",
+      "original_description": "",
+      "language": "Python",
+      "latest_stars": 28792,
+      "observed_star_change": 0,
+      "peak_period_growth": 304,
+      "growth_signal": 304,
+      "appearances": 1,
+      "best_rank": 8,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "strategic_score": 88.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "长期记忆",
+        "技能扩展",
+        "大模型应用",
+        "Memory 组件"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 8.8,
+        "strategic": 17.6,
+        "heat": 8.1,
+        "best_rank": 3.0,
+        "recency": 5.0
+      },
+      "rank_score": 42.9,
+      "rank": 204
+    },
+    {
       "full_name": "andrewyng/aisuite",
       "url": "https://github.com/andrewyng/aisuite",
       "summary": "一个统一多家生成式 AI 服务商接口的轻量封装，降低在不同模型供应商之间切换和测试的成本。",
@@ -7182,7 +7218,7 @@
         "recency": 0
       },
       "rank_score": 42.7,
-      "rank": 204
+      "rank": 205
     },
     {
       "full_name": "denoland/celld",
@@ -7217,7 +7253,7 @@
         "recency": 0
       },
       "rank_score": 42.7,
-      "rank": 205
+      "rank": 206
     },
     {
       "full_name": "alsk1992/CloddsBot",
@@ -7252,7 +7288,7 @@
         "recency": 0
       },
       "rank_score": 42.5,
-      "rank": 206
+      "rank": 207
     },
     {
       "full_name": "agentskills/agentskills",
@@ -7287,7 +7323,7 @@
         "recency": 0
       },
       "rank_score": 42.2,
-      "rank": 207
+      "rank": 208
     },
     {
       "full_name": "agentscope-ai/QwenPaw",
@@ -7322,7 +7358,7 @@
         "recency": 0
       },
       "rank_score": 42.2,
-      "rank": 208
+      "rank": 209
     },
     {
       "full_name": "JetBrains/thinkrail",
@@ -7357,7 +7393,7 @@
         "recency": 0
       },
       "rank_score": 42.1,
-      "rank": 209
+      "rank": 210
     },
     {
       "full_name": "warpdotdev/warp",
@@ -7392,7 +7428,7 @@
         "recency": 0
       },
       "rank_score": 42.0,
-      "rank": 210
+      "rank": 211
     },
     {
       "full_name": "max-sixty/worktrunk",
@@ -7427,7 +7463,7 @@
         "recency": 0
       },
       "rank_score": 42.0,
-      "rank": 211
+      "rank": 212
     },
     {
       "full_name": "tech-leads-club/agent-skills",
@@ -7462,7 +7498,7 @@
         "recency": 0
       },
       "rank_score": 42.0,
-      "rank": 212
+      "rank": 213
     },
     {
       "full_name": "serhii-londar/open-source-mac-os-apps",
@@ -7494,10 +7530,10 @@
         "strategic": 17.4,
         "heat": 8.8,
         "best_rank": 1.0,
-        "recency": 4.7
+        "recency": 4.5
       },
-      "rank_score": 41.8,
-      "rank": 213
+      "rank_score": 41.7,
+      "rank": 214
     },
     {
       "full_name": "davila7/claude-code-templates",
@@ -7530,41 +7566,6 @@
         "heat": 7.7,
         "best_rank": 6.0,
         "recency": 0
-      },
-      "rank_score": 41.6,
-      "rank": 214
-    },
-    {
-      "full_name": "GoogleChrome/modern-web-guidance-src",
-      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
-      "summary": "Chrome 团队维护的 Web 开发最佳实践源码仓库，目标是让编码 Agent 获取和使用最新的 Web 工程指导。",
-      "summary_source": "project_brief",
-      "original_description": "Keep your coding agent up to date with the latest web best practices",
-      "language": "TypeScript",
-      "latest_stars": 5909,
-      "observed_star_change": 0,
-      "peak_period_growth": 1225,
-      "growth_signal": 1225,
-      "appearances": 1,
-      "best_rank": 9,
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-11-15",
-      "strategic_score": 90.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "Web 最佳实践",
-        "编码 Agent 指导",
-        "工程规范",
-        "Memory 组件"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 11.0,
-        "strategic": 18.0,
-        "heat": 10.0,
-        "best_rank": 2.0,
-        "recency": 0.2
       },
       "rank_score": 41.6,
       "rank": 215
@@ -7605,6 +7606,41 @@
       "rank": 216
     },
     {
+      "full_name": "GoogleChrome/modern-web-guidance-src",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+      "summary": "Chrome 团队维护的 Web 开发最佳实践源码仓库，目标是让编码 Agent 获取和使用最新的 Web 工程指导。",
+      "summary_source": "project_brief",
+      "original_description": "Keep your coding agent up to date with the latest web best practices",
+      "language": "TypeScript",
+      "latest_stars": 5909,
+      "observed_star_change": 0,
+      "peak_period_growth": 1225,
+      "growth_signal": 1225,
+      "appearances": 1,
+      "best_rank": 9,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-11-15",
+      "strategic_score": 90.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "Web 最佳实践",
+        "编码 Agent 指导",
+        "工程规范",
+        "Memory 组件"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 11.0,
+        "strategic": 18.0,
+        "heat": 10.0,
+        "best_rank": 2.0,
+        "recency": 0
+      },
+      "rank_score": 41.4,
+      "rank": 217
+    },
+    {
       "full_name": "zerx-lab/FluxDown",
       "url": "https://github.com/zerx-lab/FluxDown",
       "summary": "一个由 Rust + Tokio 引擎驱动的多协议下载管理器，覆盖 HTTP、FTP、BitTorrent、HLS 与 DASH，并提供浏览器扩展、RSS/队列自动化和 MCP 控制入口。",
@@ -7637,7 +7673,7 @@
         "recency": 0
       },
       "rank_score": 41.4,
-      "rank": 217
+      "rank": 218
     },
     {
       "full_name": "Gentleman-Programming/gentle-ai",
@@ -7672,7 +7708,7 @@
         "recency": 0
       },
       "rank_score": 41.4,
-      "rank": 218
+      "rank": 219
     },
     {
       "full_name": "opensandbox-group/OpenSandbox",
@@ -7707,7 +7743,7 @@
         "recency": 0
       },
       "rank_score": 41.2,
-      "rank": 219
+      "rank": 220
     },
     {
       "full_name": "longbridge/gpui-kit",
@@ -7742,7 +7778,7 @@
         "recency": 0
       },
       "rank_score": 41.1,
-      "rank": 220
+      "rank": 221
     },
     {
       "full_name": "zed-industries/gpui",
@@ -7774,10 +7810,10 @@
         "strategic": 15.0,
         "heat": 9.6,
         "best_rank": 1.0,
-        "recency": 4.5
+        "recency": 4.3
       },
-      "rank_score": 41.1,
-      "rank": 221
+      "rank_score": 40.9,
+      "rank": 222
     },
     {
       "full_name": "SigNoz/signoz",
@@ -7810,41 +7846,6 @@
         "heat": 8.5,
         "best_rank": 4.0,
         "recency": 0
-      },
-      "rank_score": 40.9,
-      "rank": 222
-    },
-    {
-      "full_name": "MiniMax-AI/minimax-code",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "summary": "MiniMax 开源的 Agent 编码工具与本地运行时，包含终端 TUI、无头 CLI、TypeScript 与 Python SDK、ACP 服务，以及用于并行工作流的 Bunny 协调器预览版。",
-      "summary_source": "project_brief",
-      "original_description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "language": "TypeScript",
-      "latest_stars": 3474,
-      "observed_star_change": 0,
-      "peak_period_growth": 263,
-      "growth_signal": 263,
-      "appearances": 1,
-      "best_rank": 9,
-      "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13",
-      "strategic_score": 86.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "编码 Agent",
-        "终端界面",
-        "命令行工具",
-        "SDK"
-      ],
-      "data_confidence": "medium",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 8.6,
-        "strategic": 17.2,
-        "heat": 7.9,
-        "best_rank": 2.0,
-        "recency": 4.8
       },
       "rank_score": 40.9,
       "rank": 223
@@ -8060,6 +8061,41 @@
       "rank": 229
     },
     {
+      "full_name": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "summary": "MiniMax 开源的 Agent 编码工具与本地运行时，包含终端 TUI、无头 CLI、TypeScript 与 Python SDK、ACP 服务，以及用于并行工作流的 Bunny 协调器预览版。",
+      "summary_source": "project_brief",
+      "original_description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "language": "TypeScript",
+      "latest_stars": 3474,
+      "observed_star_change": 0,
+      "peak_period_growth": 263,
+      "growth_signal": 263,
+      "appearances": 1,
+      "best_rank": 9,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "strategic_score": 86.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "编码 Agent",
+        "终端界面",
+        "命令行工具",
+        "SDK"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 8.6,
+        "strategic": 17.2,
+        "heat": 7.9,
+        "best_rank": 2.0,
+        "recency": 4.7
+      },
+      "rank_score": 40.7,
+      "rank": 230
+    },
+    {
       "full_name": "NVIDIA/Model-Optimizer",
       "url": "https://github.com/NVIDIA/Model-Optimizer",
       "summary": "通过量化、剪枝和蒸馏等方法压缩模型，并导出到推理框架部署。",
@@ -8092,7 +8128,42 @@
         "recency": 0
       },
       "rank_score": 40.6,
-      "rank": 230
+      "rank": 231
+    },
+    {
+      "full_name": "arjun988/blender-skills",
+      "url": "https://github.com/arjun988/blender-skills",
+      "summary": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
+      "summary_source": "original_description",
+      "original_description": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
+      "language": "TypeScript",
+      "latest_stars": 7784,
+      "observed_star_change": 0,
+      "peak_period_growth": 317,
+      "growth_signal": 317,
+      "appearances": 1,
+      "best_rank": 10,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "strategic_score": 86.0,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "MCP 集成",
+        "RAG 检索",
+        "技能扩展",
+        "Runtime 参考"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 8.9,
+        "strategic": 17.2,
+        "heat": 8.1,
+        "best_rank": 1.0,
+        "recency": 5.0
+      },
+      "rank_score": 40.6,
+      "rank": 232
     },
     {
       "full_name": "alibaba/zvec",
@@ -8127,7 +8198,7 @@
         "recency": 0
       },
       "rank_score": 40.3,
-      "rank": 231
+      "rank": 233
     },
     {
       "full_name": "FoundationAgents/OpenManus",
@@ -8162,7 +8233,7 @@
         "recency": 0
       },
       "rank_score": 40.2,
-      "rank": 232
+      "rank": 234
     },
     {
       "full_name": "Panniantong/Agent-Reach",
@@ -8197,7 +8268,7 @@
         "recency": 0
       },
       "rank_score": 40.2,
-      "rank": 233
+      "rank": 235
     },
     {
       "full_name": "Thysrael/Horizon",
@@ -8232,7 +8303,42 @@
         "recency": 0
       },
       "rank_score": 40.2,
-      "rank": 234
+      "rank": 236
+    },
+    {
+      "full_name": "Marker-Inc-Korea/AutoRAG",
+      "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+      "summary": "Your Personal Librarian Agent. Ask anything on your computer, organize files, remember important info and files.",
+      "summary_source": "original_description",
+      "original_description": "Your Personal Librarian Agent. Ask anything on your computer, organize files, remember important info and files.",
+      "language": "TypeScript",
+      "latest_stars": 7009,
+      "observed_star_change": 0,
+      "peak_period_growth": 177,
+      "growth_signal": 177,
+      "appearances": 1,
+      "best_rank": 9,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "strategic_score": 87.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "MCP 集成",
+        "RAG 检索",
+        "技能扩展",
+        "Memory 组件"
+      ],
+      "data_confidence": "medium",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 8.0,
+        "strategic": 17.4,
+        "heat": 7.3,
+        "best_rank": 2.0,
+        "recency": 5.0
+      },
+      "rank_score": 40.1,
+      "rank": 237
     },
     {
       "full_name": "arcboxlabs/arcbox",
@@ -8267,7 +8373,7 @@
         "recency": 0
       },
       "rank_score": 40.0,
-      "rank": 235
+      "rank": 238
     },
     {
       "full_name": "earthtojake/text-to-cad",
@@ -8302,7 +8408,7 @@
         "recency": 0
       },
       "rank_score": 40.0,
-      "rank": 236
+      "rank": 239
     },
     {
       "full_name": "zhaoxuya520/reverse-skill",
@@ -8337,7 +8443,7 @@
         "recency": 0
       },
       "rank_score": 39.9,
-      "rank": 237
+      "rank": 240
     },
     {
       "full_name": "KnockOutEZ/wigolo",
@@ -8372,7 +8478,7 @@
         "recency": 0
       },
       "rank_score": 39.7,
-      "rank": 238
+      "rank": 241
     },
     {
       "full_name": "microsoft/agent-governance-toolkit",
@@ -8407,7 +8513,7 @@
         "recency": 0
       },
       "rank_score": 39.4,
-      "rank": 239
+      "rank": 242
     },
     {
       "full_name": "google-labs-code/stitch-skills",
@@ -8442,7 +8548,7 @@
         "recency": 0
       },
       "rank_score": 39.0,
-      "rank": 240
+      "rank": 243
     },
     {
       "full_name": "apache/maka",
@@ -8477,7 +8583,7 @@
         "recency": 0
       },
       "rank_score": 38.6,
-      "rank": 241
+      "rank": 244
     },
     {
       "full_name": "superradcompany/microsandbox",
@@ -8512,7 +8618,7 @@
         "recency": 0
       },
       "rank_score": 38.6,
-      "rank": 242
+      "rank": 245
     },
     {
       "full_name": "agalwood/Motrix",
@@ -8547,42 +8653,7 @@
         "recency": 0
       },
       "rank_score": 38.6,
-      "rank": 243
-    },
-    {
-      "full_name": "ModernRelay/omnigraph",
-      "url": "https://github.com/ModernRelay/omnigraph",
-      "summary": "面向长程 Agent 共享世界模型的对象存储原生图数据库，README 标注支持向量、BM25 与图检索，以及 Git 式分支工作流。",
-      "summary_source": "project_brief",
-      "original_description": "Object-storage native graph database with branching and typed ontology",
-      "language": "Rust",
-      "latest_stars": 2410,
-      "observed_star_change": 0,
-      "peak_period_growth": 212,
-      "growth_signal": 212,
-      "appearances": 1,
-      "best_rank": 7,
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-11-15",
-      "strategic_score": 91.0,
-      "relationship_label": "Memory 组件",
-      "capabilities": [
-        "图数据库",
-        "知识图谱",
-        "向量与 BM25 检索",
-        "对象存储"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 8.3,
-        "strategic": 18.2,
-        "heat": 7.6,
-        "best_rank": 4.0,
-        "recency": 0.2
-      },
-      "rank_score": 38.6,
-      "rank": 244
+      "rank": 246
     },
     {
       "full_name": "supermemoryai/supermemory",
@@ -8617,7 +8688,42 @@
         "recency": 0
       },
       "rank_score": 38.4,
-      "rank": 245
+      "rank": 247
+    },
+    {
+      "full_name": "ModernRelay/omnigraph",
+      "url": "https://github.com/ModernRelay/omnigraph",
+      "summary": "面向长程 Agent 共享世界模型的对象存储原生图数据库，README 标注支持向量、BM25 与图检索，以及 Git 式分支工作流。",
+      "summary_source": "project_brief",
+      "original_description": "Object-storage native graph database with branching and typed ontology",
+      "language": "Rust",
+      "latest_stars": 2410,
+      "observed_star_change": 0,
+      "peak_period_growth": 212,
+      "growth_signal": 212,
+      "appearances": 1,
+      "best_rank": 7,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-11-15",
+      "strategic_score": 91.0,
+      "relationship_label": "Memory 组件",
+      "capabilities": [
+        "图数据库",
+        "知识图谱",
+        "向量与 BM25 检索",
+        "对象存储"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 8.3,
+        "strategic": 18.2,
+        "heat": 7.6,
+        "best_rank": 4.0,
+        "recency": 0
+      },
+      "rank_score": 38.4,
+      "rank": 248
     },
     {
       "full_name": "ColeMurray/background-agents",
@@ -8652,7 +8758,7 @@
         "recency": 0
       },
       "rank_score": 38.3,
-      "rank": 246
+      "rank": 249
     },
     {
       "full_name": "jiji262/douyin-downloader",
@@ -8687,7 +8793,7 @@
         "recency": 0
       },
       "rank_score": 38.0,
-      "rank": 247
+      "rank": 250
     },
     {
       "full_name": "Osmantic/ODS",
@@ -8722,7 +8828,7 @@
         "recency": 0
       },
       "rank_score": 38.0,
-      "rank": 248
+      "rank": 251
     },
     {
       "full_name": "danny-avila/LibreChat",
@@ -8757,7 +8863,7 @@
         "recency": 0
       },
       "rank_score": 38.0,
-      "rank": 249
+      "rank": 252
     },
     {
       "full_name": "hugohe3/ppt-master",
@@ -8792,42 +8898,7 @@
         "recency": 0
       },
       "rank_score": 37.7,
-      "rank": 250
-    },
-    {
-      "full_name": "backnotprop/plannotator",
-      "url": "https://github.com/backnotprop/plannotator",
-      "summary": "用于批注 Agent 计划、规格、文档与交互式产物的工作区，也支持审查代码差异和 PR，并将反馈一键发送给 Agent。",
-      "summary_source": "project_brief",
-      "original_description": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.",
-      "language": "TypeScript",
-      "latest_stars": 11052,
-      "observed_star_change": 0,
-      "peak_period_growth": 412,
-      "growth_signal": 412,
-      "appearances": 1,
-      "best_rank": 10,
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-11-15",
-      "strategic_score": 90.0,
-      "relationship_label": "Skill 来源",
-      "capabilities": [
-        "Agent 协作",
-        "计划批注",
-        "代码审查",
-        "PR 审查"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 9.3,
-        "strategic": 18.0,
-        "heat": 8.5,
-        "best_rank": 1.0,
-        "recency": 0.2
-      },
-      "rank_score": 37.4,
-      "rank": 251
+      "rank": 253
     },
     {
       "full_name": "t8y2/dbx",
@@ -8862,7 +8933,42 @@
         "recency": 0
       },
       "rank_score": 37.3,
-      "rank": 252
+      "rank": 254
+    },
+    {
+      "full_name": "backnotprop/plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "summary": "用于批注 Agent 计划、规格、文档与交互式产物的工作区，也支持审查代码差异和 PR，并将反馈一键发送给 Agent。",
+      "summary_source": "project_brief",
+      "original_description": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.",
+      "language": "TypeScript",
+      "latest_stars": 11052,
+      "observed_star_change": 0,
+      "peak_period_growth": 412,
+      "growth_signal": 412,
+      "appearances": 1,
+      "best_rank": 10,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-11-15",
+      "strategic_score": 90.0,
+      "relationship_label": "Skill 来源",
+      "capabilities": [
+        "Agent 协作",
+        "计划批注",
+        "代码审查",
+        "PR 审查"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 9.3,
+        "strategic": 18.0,
+        "heat": 8.5,
+        "best_rank": 1.0,
+        "recency": 0
+      },
+      "rank_score": 37.2,
+      "rank": 255
     },
     {
       "full_name": "CursorTouch/Windows-MCP",
@@ -8897,7 +9003,7 @@
         "recency": 0
       },
       "rank_score": 37.2,
-      "rank": 253
+      "rank": 256
     },
     {
       "full_name": "stanfordnlp/dspy",
@@ -8932,7 +9038,7 @@
         "recency": 0
       },
       "rank_score": 37.1,
-      "rank": 254
+      "rank": 257
     },
     {
       "full_name": "ZSeven-W/openpencil",
@@ -8967,7 +9073,7 @@
         "recency": 0
       },
       "rank_score": 37.1,
-      "rank": 255
+      "rank": 258
     },
     {
       "full_name": "commaai/openpilot",
@@ -9002,7 +9108,7 @@
         "recency": 0
       },
       "rank_score": 36.9,
-      "rank": 256
+      "rank": 259
     },
     {
       "full_name": "gastownhall/gastown",
@@ -9037,7 +9143,7 @@
         "recency": 0
       },
       "rank_score": 36.8,
-      "rank": 257
+      "rank": 260
     },
     {
       "full_name": "mixelpixx/Konnect",
@@ -9072,7 +9178,7 @@
         "recency": 0
       },
       "rank_score": 36.7,
-      "rank": 258
+      "rank": 261
     },
     {
       "full_name": "southleft/figma-console-mcp",
@@ -9107,7 +9213,7 @@
         "recency": 0
       },
       "rank_score": 36.6,
-      "rank": 259
+      "rank": 262
     },
     {
       "full_name": "jo-inc/camofox-browser",
@@ -9142,7 +9248,7 @@
         "recency": 0
       },
       "rank_score": 36.5,
-      "rank": 260
+      "rank": 263
     },
     {
       "full_name": "keploy/keploy",
@@ -9177,42 +9283,7 @@
         "recency": 0
       },
       "rank_score": 36.5,
-      "rank": 261
-    },
-    {
-      "full_name": "appwrite/appwrite",
-      "url": "https://github.com/appwrite/appwrite",
-      "summary": "一个可托管或自托管的开源应用后端平台，把认证、数据库、存储、函数、消息、托管、实时能力和 MCP 接入统一提供给开发者与 Agent。",
-      "summary_source": "project_brief",
-      "original_description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
-      "language": "TypeScript",
-      "latest_stars": 58625,
-      "observed_star_change": 0,
-      "peak_period_growth": 121,
-      "growth_signal": 121,
-      "appearances": 1,
-      "best_rank": 9,
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-11-23",
-      "strategic_score": 92.0,
-      "relationship_label": "Runtime 参考",
-      "capabilities": [
-        "认证",
-        "数据库",
-        "对象存储",
-        "云函数"
-      ],
-      "data_confidence": "high",
-      "score_breakdown": {
-        "continuity": 0.4,
-        "growth": 7.4,
-        "strategic": 18.4,
-        "heat": 6.8,
-        "best_rank": 2.0,
-        "recency": 1.5
-      },
-      "rank_score": 36.5,
-      "rank": 262
+      "rank": 264
     },
     {
       "full_name": "microsoft/SkillOpt",
@@ -9247,7 +9318,42 @@
         "recency": 0
       },
       "rank_score": 36.3,
-      "rank": 263
+      "rank": 265
+    },
+    {
+      "full_name": "appwrite/appwrite",
+      "url": "https://github.com/appwrite/appwrite",
+      "summary": "一个可托管或自托管的开源应用后端平台，把认证、数据库、存储、函数、消息、托管、实时能力和 MCP 接入统一提供给开发者与 Agent。",
+      "summary_source": "project_brief",
+      "original_description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
+      "language": "TypeScript",
+      "latest_stars": 58625,
+      "observed_star_change": 0,
+      "peak_period_growth": 121,
+      "growth_signal": 121,
+      "appearances": 1,
+      "best_rank": 9,
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-11-23",
+      "strategic_score": 92.0,
+      "relationship_label": "Runtime 参考",
+      "capabilities": [
+        "认证",
+        "数据库",
+        "对象存储",
+        "云函数"
+      ],
+      "data_confidence": "high",
+      "score_breakdown": {
+        "continuity": 0.4,
+        "growth": 7.4,
+        "strategic": 18.4,
+        "heat": 6.8,
+        "best_rank": 2.0,
+        "recency": 1.3
+      },
+      "rank_score": 36.3,
+      "rank": 266
     },
     {
       "full_name": "Gentleman-Programming/engram",
@@ -9282,7 +9388,7 @@
         "recency": 0
       },
       "rank_score": 35.8,
-      "rank": 264
+      "rank": 267
     },
     {
       "full_name": "omnigent-ai/omnigent",
@@ -9317,7 +9423,7 @@
         "recency": 0
       },
       "rank_score": 35.8,
-      "rank": 265
+      "rank": 268
     },
     {
       "full_name": "xbtlin/ai-berkshire",
@@ -9352,7 +9458,7 @@
         "recency": 0
       },
       "rank_score": 35.6,
-      "rank": 266
+      "rank": 269
     },
     {
       "full_name": "Gitlawb/zero",
@@ -9387,7 +9493,7 @@
         "recency": 0
       },
       "rank_score": 35.6,
-      "rank": 267
+      "rank": 270
     },
     {
       "full_name": "bytedance/deer-flow",
@@ -9422,7 +9528,7 @@
         "recency": 0
       },
       "rank_score": 35.5,
-      "rank": 268
+      "rank": 271
     },
     {
       "full_name": "Stremio/stremio-web",
@@ -9457,7 +9563,7 @@
         "recency": 0
       },
       "rank_score": 35.2,
-      "rank": 269
+      "rank": 272
     },
     {
       "full_name": "Gaurav-Gosain/tuios",
@@ -9492,7 +9598,7 @@
         "recency": 0
       },
       "rank_score": 35.0,
-      "rank": 270
+      "rank": 273
     },
     {
       "full_name": "anthropics/defending-code-reference-harness",
@@ -9527,7 +9633,7 @@
         "recency": 0
       },
       "rank_score": 34.9,
-      "rank": 271
+      "rank": 274
     },
     {
       "full_name": "microsoft/data-formulator",
@@ -9562,7 +9668,7 @@
         "recency": 0
       },
       "rank_score": 34.7,
-      "rank": 272
+      "rank": 275
     },
     {
       "full_name": "browseros-ai/BrowserOS",
@@ -9597,7 +9703,7 @@
         "recency": 0
       },
       "rank_score": 33.5,
-      "rank": 273
+      "rank": 276
     },
     {
       "full_name": "MHSanaei/3x-ui",
@@ -9632,7 +9738,7 @@
         "recency": 0
       },
       "rank_score": 32.8,
-      "rank": 274
+      "rank": 277
     },
     {
       "full_name": "onyx-dot-app/onyx",
@@ -9667,7 +9773,7 @@
         "recency": 0
       },
       "rank_score": 32.7,
-      "rank": 275
+      "rank": 278
     },
     {
       "full_name": "nolabs-ai/nono",
@@ -9702,7 +9808,7 @@
         "recency": 0
       },
       "rank_score": 31.9,
-      "rank": 276
+      "rank": 279
     },
     {
       "full_name": "crynta/terax-ai",
@@ -9737,7 +9843,7 @@
         "recency": 0
       },
       "rank_score": 31.1,
-      "rank": 277
+      "rank": 280
     },
     {
       "full_name": "Hmbown/CodeWhale",
@@ -9772,7 +9878,7 @@
         "recency": 0
       },
       "rank_score": 31.0,
-      "rank": 278
+      "rank": 281
     },
     {
       "full_name": "CopilotKit/CopilotKit",
@@ -9804,7 +9910,7 @@
         "recency": 0
       },
       "rank_score": 30.8,
-      "rank": 279
+      "rank": 282
     },
     {
       "full_name": "sxyazi/yazi",
@@ -9839,7 +9945,7 @@
         "recency": 0
       },
       "rank_score": 30.8,
-      "rank": 280
+      "rank": 283
     }
   ]
 }
