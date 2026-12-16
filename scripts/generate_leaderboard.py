@@ -82,6 +82,7 @@ KEYWORD_LABELS = {
     "protocol": "开放协议",
     "rag": "RAG 检索",
     "graphrag": "图谱检索",
+    "game-engine": "游戏引擎",
     "runtime": "运行时",
     "sandbox": "沙箱",
     "search": "搜索",

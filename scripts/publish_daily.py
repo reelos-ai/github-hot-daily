@@ -86,6 +86,7 @@ CAPABILITY_TRANSLATIONS = {
     "protocol": "开放协议",
     "rag": "RAG 检索",
     "graphrag": "图谱检索",
+    "game-engine": "游戏引擎",
     "runtime": "运行时",
     "sandbox": "安全约束",
     "search": "搜索",
@@ -195,6 +196,9 @@ def enrich_top10_payload(path: Path, briefs: dict[str, dict]) -> bool:
             changed = True
         elif not brief.get("summary") and repo.get("description") and repo.get("summary_source") != "original_description":
             repo["summary_source"] = "original_description"
+            changed = True
+        elif not brief.get("summary") and not repo.get("description") and repo.get("summary_source") != "missing":
+            repo["summary_source"] = "missing"
             changed = True
     if changed:
         write_text(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
