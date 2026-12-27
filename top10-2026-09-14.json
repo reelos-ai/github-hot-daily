@@ -158,15 +158,18 @@
     },
     "strategic_score": 97,
     "capability_tags": [
-      "增量代码审查",
-      "全仓扫描",
+      "代码审查",
+      "静态规则",
       "行级评论"
     ],
     "brief_zh": {
-      "summary": "阿里开源的 AI 代码审查 CLI，结合固定审查流程和 LLM Agent，对 Git 变更生成精确到代码行的审查意见。",
-      "audience": "希望在本地或 CI 中自动审查 Pull Request 的研发团队",
-      "capabilities": "增量代码审查、全仓扫描、行级评论、安全规则、OpenAI 与 Anthropic 模型兼容",
-      "risk": "更强调审查精度而不是召回率，不能替代高风险变更的人工审查"
+      "summary": "结合规则流水线与大模型 Agent 的代码审查工具，可生成行级评论。",
+      "capabilities": "代码审查、静态规则、行级评论",
+      "verified_at": "2026-12-27",
+      "evidence_sources": [
+        "https://github.com/alibaba/open-code-review"
+      ],
+      "evidence_note": "依据本次抓取的仓库简介与 README；未运行验证。"
     },
     "summary_source": "project_brief"
   },
