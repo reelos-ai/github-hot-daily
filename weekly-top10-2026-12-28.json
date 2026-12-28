@@ -63,7 +63,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "代码审查",
+      "静态规则",
+      "行级评论"
+    ],
+    "brief_zh": {
+      "summary": "结合规则流水线与大模型 Agent 的代码审查工具，可生成行级评论。",
+      "capabilities": "代码审查、静态规则、行级评论",
+      "verified_at": "2026-12-27",
+      "evidence_sources": [
+        "https://github.com/alibaba/open-code-review"
+      ],
+      "evidence_note": "依据本次抓取的仓库简介与 README；未运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "pydantic",
@@ -126,7 +141,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "Python 沙箱",
+      "代码执行",
+      "Rust 运行时"
+    ],
+    "brief_zh": {
+      "summary": "使用 Rust 编写的 Python 沙箱，面向执行 AI 生成的代码。",
+      "capabilities": "Python 沙箱、代码执行、Rust 运行时",
+      "verified_at": "2026-12-27",
+      "evidence_sources": [
+        "https://github.com/pydantic/monty"
+      ],
+      "evidence_note": "依据本次抓取的仓库简介与 README；未运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "awslabs",
@@ -182,7 +212,13 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "工作流",
+      "架构参考",
+      "Agent 工具"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "pascalorg",
@@ -264,7 +300,22 @@
       "risk_signal": 8,
       "total": 96
     },
-    "strategic_score": 96
+    "strategic_score": 96,
+    "capability_tags": [
+      "三维建筑编辑",
+      "项目分享",
+      "本地 MCP 接口"
+    ],
+    "brief_zh": {
+      "summary": "用 React Three Fiber 和 WebGPU 构建的 3D 建筑编辑器，可创建和分享建筑项目，并提供本地编辑器与 MCP 接口。",
+      "capabilities": "三维建筑编辑、项目分享、本地 MCP 接口",
+      "verified_at": "2026-09-09",
+      "evidence_sources": [
+        "https://github.com/pascalorg/editor"
+      ],
+      "evidence_note": "依据本日 README 与 description；功能未经运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "fastrepl",
@@ -335,7 +386,13 @@
       "risk_signal": 6,
       "total": 95
     },
-    "strategic_score": 95
+    "strategic_score": 95,
+    "capability_tags": [
+      "MCP 集成",
+      "工作区",
+      "ai-notetaker"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "ardia-browser",
@@ -406,7 +463,13 @@
       "risk_signal": 10,
       "total": 95
     },
-    "strategic_score": 95
+    "strategic_score": 95,
+    "capability_tags": [
+      "RAG 检索",
+      "工作区",
+      "自动化"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "HiveForensics-AI",
@@ -486,7 +549,13 @@
       "risk_signal": 8,
       "total": 95
     },
-    "strategic_score": 95
+    "strategic_score": 95,
+    "capability_tags": [
+      "MCP 集成",
+      "RAG 检索",
+      "技能扩展"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "openhackai",
@@ -551,7 +620,13 @@
       "risk_signal": 10,
       "total": 94
     },
-    "strategic_score": 94
+    "strategic_score": 94,
+    "capability_tags": [
+      "大模型应用",
+      "cybersecurity",
+      "hacking"
+    ],
+    "summary_source": "original_description"
   },
   {
     "owner": "google-research",
@@ -609,7 +684,13 @@
       "risk_signal": 8,
       "total": 94
     },
-    "strategic_score": 94
+    "strategic_score": 94,
+    "capability_tags": [
+      "长期记忆",
+      "技能扩展",
+      "大模型应用"
+    ],
+    "summary_source": "missing"
   },
   {
     "owner": "earendil-works",
@@ -669,6 +750,18 @@
       "risk_signal": 8,
       "total": 94
     },
-    "strategic_score": 94
+    "strategic_score": 94,
+    "capability_tags": [
+      "统一 LLM API",
+      "Agent 循环",
+      "终端界面"
+    ],
+    "brief_zh": {
+      "summary": "一个构建 AI Agent 的开发工具包，提供统一模型接口、Agent 循环、终端 UI 和编码 Agent CLI。",
+      "audience": "想快速搭建命令行 Agent 或统一接入多家 LLM 的开发者",
+      "capabilities": "统一 LLM API、Agent Loop、终端界面、编码 Agent、CLI",
+      "risk": "与现有 Agent 框架重叠较多，需重点验证扩展性和长期维护情况"
+    },
+    "summary_source": "project_brief"
   }
 ]
