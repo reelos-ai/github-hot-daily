@@ -1,0 +1,896 @@
+[
+  {
+    "owner": "heygen-com",
+    "name": "hyperframes",
+    "full_name": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+    "language": "TypeScript",
+    "total_stars": 118165,
+    "forks": 11611,
+    "stars_this_period": 527,
+    "source_slice": "typescript",
+    "source_slices": [
+      "typescript"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editor",
+        "animation",
+        "claude-code",
+        "ffmpeg",
+        "gsap",
+        "html",
+        "html-to-video",
+        "mcp",
+        "motion-graphics",
+        "puppeteer",
+        "remotion-alternative",
+        "rendering",
+        "typescript",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 251,
+      "created_at": "2026-03-10T01:51:06Z",
+      "pushed_at": "2027-01-01T22:00:31Z",
+      "homepage": "https://hyperframes.studio",
+      "default_branch": "main",
+      "forks": 11611,
+      "watchers": 271,
+      "archived": false,
+      "size_kb": 615649
+    },
+    "readme_content": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo/dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/logo/light.svg\">\n    <img alt=\"HyperFrames\" src=\"docs/logo/light.svg\" width=\"300\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://skills.sh/heygen-com/hyperframes\"><img src=\"https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fheygen-com%2Fhyperframes\" alt=\"Skills downloads\"></a>\n  <a href=\"https://www.star-history.com/heygen-com/hyperframes\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank&theme=dark\"><img alt=\"GitHub top repository global rank\" src=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank\" height=\"36\"></picture></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/v/hyperframes.svg?style=flat\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/dm/hyperframes.svg?style=flat\" alt=\"npm downloads\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-blue.svg\" alt=\"License\"></a>\n  <a href=\"https://nodejs.org\"><img src=\"https://img.shields.io/badge/node-%3E%3D22.19-brightgreen\" alt=\"Node.js\"></a>\n  <a href=\"https://discord.gg/fzbdWyjphr\"><img src=\"https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\"><b>The open-source AI video editor: create, edit, remake.</b></p>\n\n<p align=\"center\">Write HTML. Render video. Built for agents.</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.studio/agent?src=github-readme-top&utm_source=github&utm_medium=readme&utm_content=top\"><img src=\"docs/readme/try-in-browser.svg\" height=\"56\" alt=\"Try it free in your browser\"></a>&nbsp;&nbsp;\n  <a href=\"https://hyperframes.studio/studio/download?src=github-readme-download-top&utm_source=github&utm_medium=readme&utm_content=download-top\"><img src=\"docs/readme/download-app.svg\" height=\"56\" alt=\"Download for Mac, Windows and Linux\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.heygen.com/quickstart?utm_source=github&utm_medium=readme\">Quickstart</a> ·\n  <a href=\"https://hyperframes.heygen.com/examples?utm_source=github&utm_medium=readme\">Showcase</a> ·\n  <a href=\"https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme\">Catalog</a> ·\n  <a href=\"https://hyperframes.heygen.com/introduction?utm_source=github&utm_medium=readme\">Docs</a> ·\n  <a href=\"https://discord.gg/fzbdWyjphr\">Discord</a> ·\n  <a href=\"https://x.com/HyperFrames_\">X</a> ·\n  <a href=\"https://www.youtube.com/@HyperFrames_Official\">YouTube</a>\n</p>\n\n<p align=\"center\"><a href=\"https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4\"><picture><source type=\"image/avif\" srcset=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp\" width=\"800\" alt=\"HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that\"></picture></a></p>\n\nHyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.\n\nUnderneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.\n\n## Four ways to use it\n\n|                                        | Best for                                                                                                                                                                  | Start                                                                                                                                                                                                      |\n| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **HyperFrames Studio in your browser** | Anyone, no code, nothing to install. Describe a video or drop in your footage, and the built-in HyperFrames agent makes and edits it. Sign in with a free HeyGen account. | [Try it free in your browser](https://hyperframes.studio/agent?src=github-readme-ways-web&utm_source=github&utm_medium=readme&utm_content=ways-web)                                                        |\n| **HyperFrames Studio app**             | The same editor as an app on your computer. Edit by typing or pointing, with the built-in agent or your own Claude Code or Codex.                                         | [Download for Mac, Windows or Linux](https://hyperframes.studio/studio/download?src=github-readme-ways-desktop&utm_source=github&utm_medium=readme&utm_content=ways-desktop) (free plan)                   |\n| **Your coding agent or the CLI**       | Claude Code, Codex, Cursor, Gemini CLI and other agents, or the `hyperframes` CLI by hand.                                                                                | `npx skills add heygen-com/hyperframes`                                                                                                                                                                    |\n| **Claude, ChatGPT or Grok** (beta)     | Making a video in a chat, nothing to install. ChatGPT: Business, Enterprise and Edu workspaces.                                                                           | Connect [HyperFrames by HeyGen](https://hyperframes.heygen.com/guides/mcp?utm_source=github&utm_medium=readme), listed in [Claude's connector directory](https://claude.com/connectors/hyperframes-heygen) |\n\n[HyperFrames Studio](https://hyperframes.studio/download?src=github-readme-plans-studio&utm_source=github&utm_medium=readme&utm_content=plans-studio) has a free plan, in the browser and in the app, with the HyperFrames agent included; a new web account gets up to 20,000 credits once. [Pro](https://hyperframes.studio/pricing?utm_source=github&utm_medium=readme&utm_content=plans-pricing) ($25 a month) adds top video, image, voice and music models (HeyGen Video 1, Seedance 2.5, Lyria 3 Pro and more) and 25,000 credits a month.\n\n## Made with HyperFrames\n\n<table>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2113670541274144802\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/script-based-editing-v1.webp\" width=\"195\" alt=\"Editing a talking-head video by editing its script in HyperFrames Studio\"></a><br><b>Script-based editing</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/liu8in/status/2123562606535565629\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/edit-your-own-footage-v1.webp\" width=\"195\" alt=\"A creator's own phone footage edited into a finished social video with HyperFrames\"></a><br><b>Edit your own footage</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2112960682526490691\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/captions-v1.webp\" width=\"195\" alt=\"Animated captions added to a talking-head video with HyperFrames\"></a><br><b>Captions on your video</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/HyperFrames_/status/2110784695634178256\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remake-any-video-v1.webp\" width=\"195\" alt=\"A video rebuilt as an editable HyperFrames project, then changed\"></a><br><b>Remake any video</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/website-to-launch-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/launch-from-website-v1.webp\" width=\"195\" alt=\"Product launch video built from a company's website with HyperFrames\"></a><br><b>Launch video from your website</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://x.com/WaterrrMiao/status/2114585876160455057\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/faceless-explainer-v1.webp\" width=\"195\" alt=\"Faceless YouTube explainer made with HyperFrames\"></a><br><b>Faceless explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/flat-cartoon-explainer-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/flat-cartoon-explainer-v1.webp\" width=\"195\" alt=\"Flat cartoon explainer video about the Sun made with HyperFrames\"></a><br><b>Flat cartoon explainer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/real-ui-newspaper-1969-v2.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/real-ui-newspaper-v1.webp\" width=\"195\" alt=\"Motion graphics built from a real 1969 newspaper front page with HyperFrames\"></a><br><b>Real-UI motion graphics</b></td></tr>\n<tr><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/cartoon-frameys-launch-one-take-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-one-take-trailer-v1.webp\" width=\"195\" alt=\"3D one-take launch trailer made with HyperFrames\"></a><br><b>3D one-take trailer</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/films/3d-type-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/3d-type-v1.webp\" width=\"195\" alt=\"Kinetic 3D typography made with HyperFrames\"></a><br><b>3D type</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/remotion-to-hyperframes-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/remotion-ported-voxels-v1.webp\" width=\"195\" alt=\"A Remotion project with 3D voxels, ported to HyperFrames\"></a><br><b>Remotion project, ported</b></td><td align=\"center\" valign=\"bottom\"><a href=\"https://static.heygen.ai/hyperframes-oss/homepage/showcase/hq/generative-replica-v1.mp4\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/generative-motion-v1.webp\" width=\"195\" alt=\"Generative motion design made with HyperFrames\"></a><br><b>Generative motion</b></td></tr>\n</table>\n\nClick any clip to watch it with sound.\n\n## What you can make\n\n| Video                                                                                                                     | How                                                                                                                                                   |\n| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Branded UGC videos for TikTok and Instagram from your own phone clips: captions, music, text hooks, fast client revisions | The Studio app: drop in your footage, then edit by typing or pointing                                                                                 |\n| Video podcast episodes: line ",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"hyperframes-monorepo\",\n  \"private\": true,\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/heygen-com/hyperframes\"\n  },\n  \"workspaces\": [\n    \"packages/*\"\n  ],\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"bun run studio\",\n    \"build\": \"bun run build:core && bun run --filter '@hyperframes/{engine,producer,player,studio,shader-transitions,aws-lambda,gcp-cloud-run,sdk,inspector}' build && bun run --filter @hyperframes/cli build && bun run --filter @hyperframes/sdk-playground build\",\n    \"build:core\": \"bun run --filter '@hyperframes/{parsers,lint,studio-server,share}' build && bun run --filter @hyperframes/core build\",\n    \"build:lambda-handler\": \"bun run build:core && bun run --cwd packages/producer build:hf-early-stub && bun run build:hyperframes-runtime:modular\",\n    \"build:typecheck\": \"bun run --cwd packages/core build:fonts && bun run --cwd packages/core build:hyperframes-runtime && bun run --cwd packages/core build:audio-fx-runtime && bun run --filter '@hyperframes/{share,player,aws-lambda,gcp-cloud-run,inspector}' build:types\",\n    \"build:producer\": \"bun run --filter @hyperframes/producer build\",\n    \"studio\": \"bun run --filter @hyperframes/studio dev\",\n    \"build:hyperframes-runtime\": \"bun run --filter @hyperframes/core build:hyperframes-runtime\",\n    \"build:hyperframes-runtime:modular\": \"bun run --filter @hyperframes/core build:hyperframes-runtime:modular\",\n    \"verify:packed-manifests\": \"node scripts/verify-packed-manifests.mjs\",\n    \"validate:release-channel\": \"node scripts/validate-release-channel.mjs\",\n    \"set-version\": \"tsx scripts/set-version.ts\",\n    \"release:prepare\": \"tsx scripts/release-prepare.ts\",\n    \"changelog:draft\": \"tsx scripts/draft-changelog.ts\",\n    \"changelog:weekly\": \"tsx scripts/changelog-weekly.ts\",\n    \"sync-schemas\": \"tsx scripts/sync-schemas.ts\",\n    \"sync-schemas:check\": \"tsx scripts/sync-schemas.ts --check\",\n    \"sync:package-subpaths\": \"node scripts/package-subpaths.mjs --write\",\n    \"check:package-subpaths\": \"node scripts/package-subpaths.mjs\",\n    \"lint\": \"bun run check:docs-snippet-motion && bun run check:studio-copy-dashes && bun run check:cache-dir-paths && bun run check:raw-file-ids && bun run check:printed-commands && bun run check:no-bare-mkdtemp && bun run check:tracked-artifacts && bun run check:workspace-contracts && bun run check:gcp-cloud-run-dockerfile && bun run check:package-cycles && bun run check:package-subpaths && bun run check:cli-process-ownership && oxlint . && tsx scripts/lint-skills.ts && node scripts/check-core-skills.mjs && node scripts/check-skill-mirror.mjs && node scripts/check-skill-list.mjs\",\n    \"check:gcp-cloud-run-dockerfile\": \"bun run --cwd packages/gcp-cloud-run test:dockerfile-workspaces\",\n    \"lint:skills\": \"tsx scripts/lint-skills.ts && node scripts/check-core-skills.mjs\",\n    \"check:skill-mirror\": \"node scripts/check-skill-mirror.mjs\",\n    \"check:skill-list\": \"node scripts/check-skill-list.mjs\",\n    \"check:skill-install-size\": \"node scripts/check-skill-install-size.mjs\",\n    \"lint:fix\": \"oxlint --fix .\",\n    \"check:tracked-artifacts\": \"node scripts/check-tracked-artifacts.mjs\",\n    \"check:committed-keys\": \"node scripts/check-committed-keys.mjs\",\n    \"check:symlinks\": \"node scripts/check-symlinks.mjs\",\n    \"check:plugin-root-deps\": \"node scripts/check-plugin-root-deps.mjs\",\n    \"check:docs-snippet-motion\": \"node scripts/check-docs-snippet-motion.mjs\",\n    \"check:docs-catalog\": \"node scripts/check-docs-catalog.mjs\",\n    \"generate:catalog\": \"bun scripts/generate-catalog.ts\",\n    \"check:catalog-drift\": \"tsx scripts/catalog-drift.ts\",\n    \"verify:catalog-payloads\": \"tsx scripts/verify-catalog-payloads.ts\",\n    \"check:workspace-contracts\": \"node scripts/check-workspace-contracts.mjs\",\n    \"check:package-cycles\": \"node scripts/check-package-cycles.mjs\",\n    \"check:cli-process-ownership\": \"node scripts/check-cli-process-ownership.mjs\",\n    \"check:studio-server-sync-fs\": \"node scripts/check-studio-server-sync-fs.mjs\",\n    \"check:cli-lazy-deps\": \"node scripts/check-cli-lazy-deps.mjs\",\n    \"check:studio-copy-dashes\": \"node scripts/check-studio-copy-dashes.mjs\",\n    \"check:cache-dir-paths\": \"node scripts/check-cache-dir-paths.mjs\",\n    \"check:raw-file-ids\": \"node scripts/check-raw-file-ids.mjs\",\n    \"check:printed-commands\": \"node scripts/check-printed-commands.mjs\",\n    \"check:no-bare-mkdtemp\": \"node scripts/check-no-bare-mkdtemp.mjs\",\n    \"check:registry-innerhtml\": \"node scripts/check-registry-innerhtml.mjs\",\n    \"format\": \"oxfmt .\",\n    \"test\": \"bun run test:unit\",\n    \"test:unit\": \"bun run --filter '*' test\",\n    \"producer:test:classification\": \"bun run --cwd packages/producer test:classification\",\n    \"producer:test:unit\": \"bun run --cwd packages/producer test:unit\",\n    \"producer:test:unit:bun\": \"bun run --cwd packages/producer test:unit:bun\",\n    \"producer:test:unit:vitest\": \"bun run --cwd packages/producer test:unit:vitest\",\n    \"producer:test:integration\": \"bun run --cwd packages/producer test:integr",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "mcp",
+      "runtime",
+      "skill",
+      "workspace",
+      "workflow"
+    ],
+    "relationship_label": "Runtime 参考",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 19,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 96
+    },
+    "strategic_score": 96,
+    "capability_tags": [
+      "HTML 渲染视频",
+      "Agent 视频工作流",
+      "模板化动画"
+    ],
+    "brief_zh": {
+      "summary": "一个让 Agent 直接用 HTML 驱动视频生成的开源引擎，把时间轴、动画和渲染流程压缩成更轻量的可编排接口。",
+      "audience": "想把脚本、模板和 Agent 工作流直接连接到视频渲染环节的内容自动化团队与开发者",
+      "capabilities": "HTML 渲染视频、Agent 视频工作流、模板化动画、自动化出片、轻量视频运行时",
+      "risk": "项目仍偏新，复杂动画能力、工程稳定性和大规模渲染体验还需要通过真实生产场景检验"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "pbakaus",
+    "name": "impeccable",
+    "full_name": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "language": "Rust",
+    "total_stars": 135080,
+    "forks": 8287,
+    "stars_this_period": 444,
+    "source_slice": "rust",
+    "source_slices": [
+      "rust"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-skills",
+        "ai",
+        "anti-slop",
+        "design",
+        "slop"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 95,
+      "created_at": "2025-11-16T01:52:04Z",
+      "pushed_at": "2027-01-01T14:12:06Z",
+      "homepage": "https://impeccable.style",
+      "default_branch": "main",
+      "forks": 8287,
+      "watchers": 224,
+      "archived": false,
+      "size_kb": 1019239
+    },
+    "readme_content": "# Impeccable\n\nThe bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with `critique` and `audit`.\n\nFrom your project root:\n\n```bash\nnpx impeccable install\n```\n\nIt installs the skills for your coding tools. No account needed.\n\nReload your coding tool, then run `/impeccable init` in your agent (`$impeccable init` on Codex).\n\nWorks with Claude Code, Grok Build, Codex CLI, GitHub Copilot, Devin, Replit Agent, Gemini CLI, OpenCode, Google Antigravity, Kiro, Trae, Rovo Dev, Qoder, Mistral Vibe, Pi, Hermes Agent, DeepSeek Harness, Veto, and Muse. Full docs live at [impeccable.style/docs](https://impeccable.style/docs).\n\n| Without Impeccable | With Impeccable |\n|---|---|\n| ![Villa Castagneto built without Impeccable: cream background, a thin serif headline with an italic accent, two pill buttons, and flat vector illustrations in rounded cards](https://github.com/pbakaus/impeccable/raw/main/docs/images/readme-without.webp) | ![Villa Castagneto built with Impeccable: a full-bleed engraved night scene of the villa on its cliff above the sea, a condensed cream and vermilion headline, and a month strip along the bottom](https://github.com/pbakaus/impeccable/raw/main/docs/images/readme-with.webp) |\n\nSame model (Fable 5.1), same brief: a fourteen-room family guesthouse on the Ligurian coast. Without Impeccable, it builds the tasteful default: cream page, thin serif, italic accent, pill buttons. With it, the page is built around one picture: the house at night, seen from the water.\n\nFor a full project, see the [Neo Mirai case study](https://impeccable.style/cases/neo-mirai): a conference site taken from mockup to shipped page.\n\n## Why\n\nInter for everything. Purple-to-blue gradients. Cards nested in cards, gray text on colored backgrounds, a rounded-square icon tile above every heading. Ask an agent for a page with no other guidance and these show up again and again, across models and projects.\n\n- **Words for what you want.** \"Make it pop\" leaves your agent to guess. `/impeccable bolder the pricing cards` loads a playbook written for that one move and points it at one target.\n- **A reviewer.** `critique` scores the design against usability heuristics and ranks what to fix first. `audit` checks accessibility, performance, theming, and responsive behavior, with findings ranked P0 (blocking) to P3 (polish).\n- **A slop detector.** 63 deterministic rules flag the tells above, plus quality problems like cramped padding and skipped headings. No LLM, no API key.\n\nImpeccable is strongest on interfaces that already exist: point it at a page or a component and iterate. It builds new pages too; see [Build something new](https://impeccable.style/docs/new-work) for how to get the most out of that harder mode. To start, pick one component:\n\n```\n/impeccable critique the pricing cards\n```\n\n## How it works\n\nRun `/impeccable init` once per project. It reads your code, asks only what it can't infer (who the product is for, what it needs to do, the constraints), and writes `PRODUCT.md`. Every later command reads it. Run `/impeccable document` to capture your existing visual system in `DESIGN.md`, so changes stay on-brand. [More on context files](https://impeccable.style/docs/context).\n\nThen name a command and a target:\n\n```\n/impeccable critique the onboarding flow\n/impeccable quieter the landing page\n/impeccable polish settings\n/impeccable harden checkout\n```\n\nOr just describe what you want: `/impeccable redo this hero section`. Narrow targets get better results; a single section reviewed closely beats a whole page at a glance. Pin a command you use often with `/impeccable pin audit` to get `/audit` as its own shortcut.\n\n### 24 commands\n\n| | Commands |\n|---|---|\n| **Steer** | `bolder` amplifies safe designs · `quieter` tones down loud ones · `distill` removes what the page doesn't need · `colorize` brings color to a gray interface · `typeset` fixes fonts, hierarchy, and sizing · `layout` fixes spacing and rhythm · `animate` adds transitions and interaction feedback · `delight` adds personality · `overdrive` goes for shaders, spring physics, and scroll-driven effects |\n| **Review** | `critique` is a scored UX review · `audit` is a technical quality report |\n| **Finish** | `polish` is the final pass before shipping · `harden` covers errors, i18n, overflow, and edge cases · `clarify` rewrites unclear copy · `adapt` handles screen sizes and devices · `optimize` fixes loading and rendering performance · `onboard` designs first-run flows and empty states |\n| **Iterate live** | `live` lets you pick an element in the browser and cycle through variants · `generate` produces variants of a named element without manual picking |\n| **Plan and set up** | `shape` plans UX before code · `init` writes `PRODUCT.md` · `document` writes `DESIGN.md` · `extract` pulls repeated patterns into your design system |\n\nThe 24th, `craft`, is a deprecated alias for a plain build request. Type `/impeccable` alone to see the list in your agent. Each command has its own page: [impeccable.style/docs](https://impeccable.style/docs).\n\nOn Codex, open `/skills` or type `$impeccable` instead of the slash command.\n\n### Live mode\n\n`/impeccable live` opens your running dev server with an overlay. Select an element, pick a direction, and Impeccable hot-swaps variants in place. Accept one and it is written back to your source. It works with Vite, Next, SvelteKit, Astro, Nuxt, and plain HTML. [Iterate in the browser](https://impeccable.style/tutorials/iterate-live).\n\nLive mode edits a local checkout only; don't inject it into a deployed site or weaken a production CSP to make it work. Applying copy edits runs your `package.json`'s optional `impeccable:manual-edit-validate` script with your permissions, so review it before using live mode in an unfamiliar repo.\n\nApply sends staged copy edits only to the chat agent running live mode; it never starts an agent CLI on its own. If no live session is polling, Apply stops and asks you to start live mode in your chat. `IMPECCABLE_LIVE_COPY_AGENT=off` turns Apply off.\n\n## Three ways to run the detector\n\n**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the detector only runs when someone remembers to run it. It's available on Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, Pi, and DeepSeek Harness. The installer wires the manifest-based harnesses; on Hermes Agent and DeepSeek Harness the hook is a plugin you enable once. Say yes. [Automatic design checks](https://impeccable.style/docs/hooks).\n\n**In CI or your terminal.** The CLI needs no agent:\n\n```bash\nnpx impeccable detect src/                   # scan a directory\nnpx impeccable detect https://example.com    # scan a rendered page (uses your installed Chrome or Edge)\nnpx impeccable detect --json .               # machine-readable output\nnpx impeccable detect --github src/          # GitHub Actions annotations\nnpx impeccable detect --sarif src/           # SARIF 2.1.0 for code scanning\nnpx impeccable detect --gitlab src/          # GitLab Code Quality report\nnpx impeccable detect --list-rules           # every rule with its id and description\nnpx impeccable detect --report-unused-ignores src/  # inline ignores that waive nothing\n```\n\nGitHub code scanning keeps these alerts on the pull request, lets reviewers dismiss them, and fails only on findings that are new in that PR. `--github` annotates a single Actions run; `--sarif` is the log you upload:\n\n```yaml\npermissions:\n  contents: read\n  security-events: write\nsteps:\n  - uses: actions/checkout@v4\n  - run: npx impeccable detect --sarif src/ > impeccable.sarif || test $? -eq 2\n  - uses: github/codeql-action/upload-sarif@v3\n    with:\n      sarif_file: impeccable.sarif\n      category: impeccable\n```\n\nExit code `2` (findings) still uploads the log; exit code `1` (a target couldn't be scanned) fails the step, and the log it wrote says `executionSuccessful: false` so it is never read as a clean scan. `category` keeps this upload beside CodeQL instead of replacing it. Run it from the repository root: paths are written relative to `GITHUB_WORKSPACE`, and a file outside it becomes a `file://` URI. A clean scan still prints a log with an empty `results` array, which is what closes alerts that were fixed. HTML findings without a line are anchored to the file. The upload action fills `partialFingerprints.primaryLocationLineHash`; detect leaves it unset.\n\nGitLab's free tier shows findings on the merge request from a Code Quality artifact, not from SARIF. `--gitlab` writes that report. GitLab compares it with the target branch by `fingerprint`, so a finding that only moved lines stays the same finding:\n\n```yaml\nimpeccable:\n  script: npx impeccable detect --gitlab src/ > gl-code-quality.json || test $? -eq 2\n  artifacts:\n    reports:\n      codequality: gl-code-quality.json\n```\n\nExit code `2` (findings) still publishes the report. Exit code `1` (a target couldn't be scanned) fails the job and leaves stdout empty, even when other targets had findings: GitLab still collects the report from a failed job, and a partial one would show the unscanned files' findings as fixed. A clean scan writes `[]`, which is what resolves findings that were fixed. Paths are relative to `CI_PROJECT_DIR` when that is set.\n\nSource files like JSX and TSX get the pattern rules only. Rules that need a rendered page, such as low contrast and tiny text, run when you scan a URL, so point the CLI at your dev server too: `npx impeccable detect http://localhost:5173`. An HTML file scan reads the pixels of a local background image that is the ground behind text, so white copy on a near-white photo fails a CI gate without a browser. An image that only decorates its box is left alone, and a remote image is never fetched.\n\nExit code `2` means findings, `1` means a target couldn't be scanned. To allow your brand font everywhere, run `npx impeccable ignores add-value overused-font Inter --reason \"Brand font\"`. To turn a rule off for one file, add a comment: `<!-- impeccable-disable overused-font: exported brand doc -->`. When that comment no longer matches a finding it will swallow the next one; `npx impeccable detect --report-unused-ignores src/` names each stale waiver so CI fails on it instead. [Run a detector scan](https://impeccable.style/docs/detector) · [Configuration and ignores](https://impeccable.style/docs/config).\n\n**In your browser.** The [Chrome extension](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf) overlays the same findings on any live page, yours or anyone else's. [Review with a visual overlay](https://impeccable.style/tutorials/critique-with-overlay).\n\n## Installation\n\n```bash\nnpx impeccable install\n```\n\nThe installer detects your coding tools, asks whether to install for this project or globally, and offers the design hook where your tool supports one. Accept the hook. Reload your tool afterward. `npx impeccable update` refreshes an existing install. For scripts, pass `--providers=claude,codex,cursor` and `--scope=project|global`.\n\nThree tools need one more step before the hook runs. In Codex, open `/hooks` and approve the project hook (again after an update that changes it). In Hermes Agent, the hook is a plugin: run `hermes plugins enable impeccable-design-hook` once. In DeepSeek Harness the hook is a bundle shipped inside the skill: add `~/.dsh/skills/impeccable/dsh-plugin` (or the project's `.dsh` copy) once from Plugins → Add plugin. [Allow the hook in your harness](https://impeccable.style/docs/hooks#allow-the-hook-in-your-harness).\n\nNode is only needed for `npx`. The skill itself runs a self-contained engine binary that ships next to it or downloads once into `~/.impeccable/bin/`.\n\n<details>\n<summary><b>Claude Code and Copilot plugins</b",
+    "manifest_file": "Cargo.toml",
+    "manifest_content": "# The impeccable runtime: one Cargo workspace next to the skill it powers.\n# `cargo build --release -p impeccable` produces the engine binary the launcher\n# (skill/scripts/impeccable) runs. See docs/ENGINE.md.\n[workspace]\nresolver = \"2\"\nmembers = [\"crates/*\"]\n\n[workspace.package]\nversion = \"0.1.59\"\nedition = \"2021\"\nlicense = \"Apache-2.0\"\npublish = false\n\n[workspace.dependencies]\nimpeccable-foundation = { path = \"crates/foundation\" }\nimpeccable-common = { path = \"crates/common\" }\nimpeccable-core = { path = \"crates/core\" }\nimpeccable-detect = { path = \"crates/detect\" }\n# No default features here: Cargo ignores `default-features = false` on a\n# member's inherited dependency unless the workspace entry sets it, and the\n# wasm `detect` build must leave the html crate's `image-sampling` off (#560).\n# The binary (`crates/cli`) depends on the crate by path and takes the\n# default.\nimpeccable-html = { path = \"crates/html\", default-features = false }\nimpeccable-browser = { path = \"crates/browser\" }\nimpeccable-live = { path = \"crates/live\" }\nimpeccable-context = { path = \"crates/context\" }\nimpeccable-hook = { path = \"crates/hook\" }\nimpeccable-comp = { path = \"crates/comp\" }\nimpeccable-comp-verbs = { path = \"crates/comp-verbs\" }\nimpeccable-shot = { path = \"crates/shot\" }\nimpeccable-agents = { path = \"crates/agents\" }\nimpeccable-bundle = { path = \"crates/bundle\" }\nimpeccable-account = { path = \"crates/account\" }\nimpeccable-mcp = { path = \"crates/mcp\" }\nimpeccable-foundations-scan = { path = \"crates/foundations-scan\" }\nimpeccable-distill = { path = \"crates/distill\" }\nserde = { version = \"1\", features = [\"derive\"] }\nserde_json = { version = \"1\", features = [\"preserve_order\"] }\nthiserror = \"2\"\nregex = \"1\"\nonce_cell = \"1\"\n\n# Dev and test builds keep file:line backtraces and drop the rest of the\n# debuginfo, which is most of a target dir's size. Dependencies carry none.\n[profile.dev]\ndebug = \"line-tables-only\"\n\n[profile.dev.package.\"*\"]\ndebug = false\n\n[profile.release]\nopt-level = 3\nlto = \"fat\"\ncodegen-units = 1\nstrip = true\npanic = \"abort\"\n\n# Fast source builds for CI; shipped binaries retain the release profile.\n[profile.ci]\ninherits = \"release\"\nopt-level = 2\nlto = false\ncodegen-units = 16\nstrip = false\n",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "runtime",
+      "skill",
+      "workspace",
+      "llm",
+      "vector"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "Cargo.toml"
+    ],
+    "score_breakdown": {
+      "heat": 18,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 95
+    },
+    "strategic_score": 95,
+    "capability_tags": [
+      "设计语言",
+      "界面规范",
+      "AI 生成 UI 约束"
+    ],
+    "brief_zh": {
+      "summary": "一套专门为 AI harness 准备的设计语言，目标是让 Agent 生成的界面更统一、更耐看，也更容易落地到产品。",
+      "audience": "正在用 AI 生成前端界面，并希望提升设计一致性和可交付性的团队",
+      "capabilities": "设计语言、界面规范、AI 生成 UI 约束、视觉一致性、前端落地参考",
+      "risk": "更像设计方法和规范层资产，真正效果取决于是否能被不同模型和团队稳定执行"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "DavidHDev",
+    "name": "react-bits",
+    "full_name": "DavidHDev/react-bits",
+    "url": "https://github.com/DavidHDev/react-bits",
+    "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+    "language": "JavaScript",
+    "total_stars": 56601,
+    "forks": 2955,
+    "stars_this_period": 374,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "javascript"
+    ],
+    "metadata": {
+      "topics": [
+        "3d",
+        "animations",
+        "component-library",
+        "components",
+        "components-library",
+        "components-react",
+        "css-animations",
+        "javascript",
+        "react",
+        "react-components",
+        "reactjs",
+        "tailwind",
+        "tailwindcss",
+        "ui-components",
+        "ui-library",
+        "web"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 10,
+      "created_at": "2024-08-06T06:54:54Z",
+      "pushed_at": "2027-01-01T07:48:31Z",
+      "homepage": "https://reactbits.dev",
+      "default_branch": "main",
+      "forks": 2955,
+      "watchers": 159,
+      "archived": false,
+      "size_kb": 604100
+    },
+    "readme_content": "<div align=\"center\">\n  <br />\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"src/assets/logos/reactbits-gh-white.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"src/assets/logos/reactbits-gh-black.svg\">\n    <img src=\"src/assets/logos/reactbits-gh-black.svg\" alt=\"React Bits\" width=\"420\">\n  </picture>\n  <br />\n  <br />\n  <h3>Animated React components for websites people remember.</h3>\n  <p>220+ free animated components and backgrounds for React.<br />Tune them yourself, or hand them to your agent.</p>\n  <p>\n    <a href=\"https://github.com/davidhdev/react-bits/stargazers\"><img alt=\"GitHub stars\" src=\"https://img.shields.io/github/stars/davidhdev/react-bits?style=flat&logo=github&label=Stars&color=27272a&labelColor=18181b\"></a>\n    <a href=\"https://github.com/davidhdev/react-bits/blob/main/LICENSE.md\"><img alt=\"License: MIT + Commons Clause\" src=\"https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-27272a?style=flat&labelColor=18181b\"></a>\n  </p>\n  <p>\n    <a href=\"https://reactbits.dev/get-started/introduction\"><strong>Documentation</strong></a> ·\n    <a href=\"https://reactbits.dev/get-started/installation\"><strong>Installation</strong></a> ·\n    <a href=\"https://reactbits.dev/get-started/mcp\"><strong>MCP</strong></a> ·\n    <a href=\"https://reactbits.dev/tools\"><strong>Tools</strong></a> ·\n    <a href=\"https://pro.reactbits.dev/?utm_source=github&utm_medium=readme&utm_campaign=pro-conversion&utm_content=readme-nav\"><strong>Pro</strong></a>\n  </p>\n  <br />\n</div>\n\n<a href=\"https://reactbits.dev\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/hero-dark.webp\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/hero-light.webp\">\n    <img src=\"public/assets/readme/hero-light.webp\" alt=\"A grid of React Bits components: Topography, Fluid Glass, Liquid Chrome, Circular Gallery, Strands, Gradient ASCII, Split Text, Ballpit, Metallic Paint, Light Tunnel, Profile Card and Laser Flow\" width=\"100%\">\n  </picture>\n</a>\n\n## What's inside\n\nEvery component has a live demo with controls, and comes in four flavors: JavaScript or TypeScript, styled with CSS or Tailwind.\n\n| Category                                                   | Count | What you'll find                                                  |\n| ---------------------------------------------------------- | ----: | ----------------------------------------------------------------- |\n| [Text Animations](https://reactbits.dev/c/text-animations) |    33 | Split text, typewriters, rotating words and scroll reveals        |\n| [Animations](https://reactbits.dev/c/animations)           |    39 | Cursor effects, hover interactions, borders and image effects     |\n| [Components](https://reactbits.dev/c/components)           |    48 | Cards, navigation, carousels and galleries                        |\n| [Micro](https://reactbits.dev/c/micro)                     |    34 | Buttons, toggles, indicators and other small interface details    |\n| [Backgrounds](https://reactbits.dev/c/backgrounds)         |    67 | Gradients, particles, grids and shader effects for whole sections |\n\n## React Bits Pro\n\n**The UI Library for Humans and AI Agents.** React Bits stays free. Pro adds animated React components, marketing blocks, app UI and full templates for Next.js and Astro. Its MCP server lets your coding agent find, preview and install components. The Agent Kit includes design skills, page prompts and recipes.\n\n<a href=\"https://pro.reactbits.dev/?utm_source=github&utm_medium=readme&utm_campaign=pro-conversion&utm_content=readme-pro\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/pro-dark.webp\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/pro-light.webp\">\n    <img src=\"public/assets/readme/pro-light.webp\" alt=\"React Bits Pro previews of animated components, marketing blocks, app UI, website templates and the Agent Kit\" width=\"100%\">\n  </picture>\n</a>\n\n> \"Everything about this is next level.\" — [@shadcn](https://x.com/shadcn/status/1962854085587275932)\n>\n> \"Paid once, and he keeps shipping updates. Easiest value I've gotten from any tool.\" — [@juandadotdev](https://x.com/juandadotdev/status/2082117331103162412)\n\nChoose annual access or pay once for lifetime updates. You can edit the source and keep using the code in your projects either way. [Try the free Portfolio template and Terminal Dark skill](https://reactbits.dev/pro).\n\n<p>\n  <a href=\"https://pro.reactbits.dev/?utm_source=github&utm_medium=readme&utm_campaign=pro-conversion&utm_content=readme-pro-cta#pricing\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/pro-get-dark.webp\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/pro-get-light.webp\">\n      <img src=\"public/assets/readme/pro-get-light.webp\" alt=\"Get React Bits Pro\" height=\"46\">\n    </picture>\n  </a>\n  &nbsp;\n  <a href=\"https://pro.reactbits.dev/docs/components?utm_source=github&utm_medium=readme&utm_campaign=pro-conversion&utm_content=readme-pro-catalogue\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/pro-browse-dark.webp\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/pro-browse-light.webp\">\n      <img src=\"public/assets/readme/pro-browse-light.webp\" alt=\"Browse the catalogue\" height=\"46\">\n    </picture>\n  </a>\n</p>\n\n## Installation\n\nAdd any component with the [shadcn](https://ui.shadcn.com/) CLI. The suffix picks the flavor: `JS` or `TS`, then `CSS` or `TW`.\n\n```bash\nnpx shadcn@latest add @react-bits/SplitText-TS-TW\n```\n\nOr with [jsrepo](https://jsrepo.dev):\n\n```bash\nnpx jsrepo@latest add https://reactbits.dev/r/SplitText-TS-TW\n```\n\nPrefer to copy by hand? Open a component's Code tab, pick your flavor and paste the files into your project. The [installation guide](https://reactbits.dev/get-started/installation) covers both.\n\n### Use it with your agent\n\nReact Bits works with the shadcn MCP server, so Claude Code, Cursor, Codex, VS Code and Antigravity can find and add components for you. Add the registry to your `components.json`:\n\n```json\n{\n  \"registries\": {\n    \"@react-bits\": \"https://reactbits.dev/r/{name}.json\"\n  }\n}\n```\n\nThen connect your client, for example `npx shadcn@latest mcp init --client claude`, and ask for what you need. See the [MCP guide](https://reactbits.dev/get-started/mcp) for every client.\n\n## Creative tools\n\nFive free tools for making assets and sounds with React Bits, right in the browser.\n\n<a href=\"https://reactbits.dev/tools\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/readme/tools-dark.webp\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/readme/tools-light.webp\">\n    <img src=\"public/assets/readme/tools-light.webp\" alt=\"Background Studio, Center Stage, Shape Magic, Texture Lab and Sound Lab\" width=\"100%\">\n  </picture>\n</a>\n\n- **[Background Studio](https://reactbits.dev/tools/background-studio)**: browse every animated background, start from a preset and tune it live. Export the code, a high-resolution image or a looping MP4 or WebM video.\n- **[Center Stage](https://reactbits.dev/tools/center-stage)**: turn a screenshot or screen recording into a polished product shot on lifelike phones, laptops and browsers, with 3D tilt, depth of field, shadows and type. Perfect for launch videos or demos. Export 4K images, 4K video, GIFs or a link.\n- **[Shape Magic](https://reactbits.dev/tools/shape-magic)**: design a logo mark from shapes, patterns, text or your own SVG, then give it a 3D material like chrome, glass or neon. Export SVG, PNG, favicons, video or React.\n- **[Texture Lab](https://reactbits.dev/tools/texture-lab)**: run photos, videos or your camera through 160 one-click styles and 75+ stackable effects, from ASCII and halftone to glass and glitch. Export images, videos or GIFs.\n- **[Sound Lab](https://reactbits.dev/tools/sound-lab)**: audition 200 interface and video sounds, tune them and add effects like reverb, echo and filter, then install one with a single command or download WAV, MP3 or OGG.\n\n## Sponsors\n\nReact Bits is supported by these sponsors. [Become a sponsor](https://reactbits.dev/sponsors) to reach 500K+ developers every month.\n\n**Diamond**\n\n<p>\n  <a href=\"https://www.shadcnblocks.com/?utm_source=reactbits&utm_medium=sponsor&utm_campaign=diamond&ref=reactbits\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/sponsors/shadcnblocks.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/sponsors/shadcnblocks-lightmode.svg\">\n      <img src=\"public/assets/sponsors/shadcnblocks-lightmode.svg\" alt=\"shadcnblocks.com\" height=\"44\">\n    </picture>\n  </a>\n  &nbsp;&nbsp;&nbsp;&nbsp;\n  <a href=\"https://shaders.com/?utm_source=reactbits&utm_medium=sponsor&utm_campaign=diamond&ref=reactbits\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/sponsors/shaders.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/sponsors/shaders-lightmode.svg\">\n      <img src=\"public/assets/sponsors/shaders-lightmode.svg\" alt=\"shaders.com\" height=\"44\">\n    </picture>\n  </a>\n</p>\n\n**Silver**\n\n<p>\n  <a href=\"https://shadcnuikit.com/?utm_source=reactbits&utm_medium=sponsor&utm_campaign=silver&ref=reactbits\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/sponsors/shadcnuikit.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/sponsors/shadcnuikit-lightmode.svg\">\n      <img src=\"public/assets/sponsors/shadcnuikit-lightmode.svg\" alt=\"shadcnuikit.com\" height=\"30\">\n    </picture>\n  </a>\n  &nbsp;&nbsp;&nbsp;\n  <a href=\"https://beste.co/?utm_source=reactbits&utm_medium=sponsor&utm_campaign=silver&ref=reactbits\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"public/assets/sponsors/beste.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"public/assets/sponsors/beste-lightmode.svg\">\n      <img src=\"public/assets/sponsors/beste-lightmode.svg\" alt=\"Beste\" height=\"30\">\n    </picture>\n  </a>\n</p>\n\n## Community\n\n**Contributing.** Ideas and fixes are welcome. Browse the [open issues](https://github.com/DavidHDev/react-bits/issues), suggest something with the [feature request template](https://github.com/DavidHDev/react-bits/issues/new?template=2-feature-request.yml), and read the [contribution guide](https://github.com/DavidHDev/react-bits/blob/main/CONTRIBUTING.md) before opening a pull request.\n\n**Official ports.** React Bits is also available for [Vue](https://vue-bits.dev/), [Svelte](https://sveltebits.xyz/) and [Solid](https://solid-bits.dev/).\n\n**Contributors.** Thanks to everyone who has helped build React Bits.\n\n<a href=\"https://github.com/davidhdev/react-bits/graphs/contributors\">\n  <img src=\"https://contrib-circles.vercel.app/davidhdev/react-bits?padding=16&borders=none&transparent=true\" alt=\"React Bits contributors\">\n</a>\n\n<br />\n<br />\n\n![Repobeats analytics](https://repobeats.axiom.co/api/embed/b1bf4dc0226458617adbdbf5586f2df953eb0922.svg 'Repobeats analytics image')\n\n## Credit\n\nReact Bits occasionally draws inspiration from publicly available code examples. These are rewritten as full-fledged, customizable components for JS, TS, CSS and Tailwind. If you recognize your work, [open an issue](https://github.com/DavidHDev/react-bits/issues) to request credit.\n\nSome Texture Lab effects and Shape Magic materials are adapted from [Paper Shaders](https://shaders.paper.design) (Apache 2.0) and [Shaders.com](https://shaders.com) by Shader Effects Inc. (MIT). The third-party notices for [Texture Lab](src/tools/texture-lab/THIRD_PARTY_NOTICES.md) and [Shape Magic](src/tools/shape-magic/THIRD_PARTY_NOTICES.md) list the adapted files and include the licenses.\n\n## License\n\n[MIT + Commons Clause](ht",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"react-bits\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"concurrently -n \\\"registry,docs\\\" -c \\\"blue,green\\\" \\\"npm run registry:dev\\\" \\\"vite\\\"\",\n    \"build\": \"npm run check:prop-docs && npm run sounds:build && npm run registry:build && npm run llms:text && npm run sitemap && npm run rss && vite build && npm run og:routes && npm run verify:seo\",\n    \"new:component\": \"node scripts/generateComponent.js\",\n    \"llms:text\": \"node ./scripts/generateLlmsText.js\",\n    \"sitemap\": \"node ./scripts/generateSitemap.js\",\n    \"rss\": \"node ./scripts/generateRss.js\",\n    \"og:images\": \"node ./scripts/generateOgImages.js\",\n    \"og:routes\": \"node ./scripts/generateRouteMeta.js\",\n    \"studio:thumbs\": \"node ./scripts/generateStudioThumbs.js\",\n    \"previews:record\": \"node ./scripts/recordPreviews.js\",\n    \"shape-magic:swatches\": \"node ./scripts/generateShapeMagicSwatches.js\",\n    \"shape-magic:thumbs\": \"node ./scripts/generateShapeMagicThumbs.js\",\n    \"test:seo\": \"node --test scripts/seo.test.js\",\n    \"test:advent\": \"node --test worker/advent.test.js\",\n    \"test:boot\": \"node --test scripts/boot.test.js\",\n    \"test:shape-magic\": \"node --test src/tools/shape-magic/engine/shaderVariant.test.js\",\n    \"verify:seo\": \"node scripts/verifySeo.js\",\n    \"verify:seo:http\": \"node scripts/verifySeoHttp.js\",\n    \"registry:build\": \"jsrepo build\",\n    \"sounds:build\": \"node scripts/generateSounds.js\",\n    \"sounds:check\": \"node scripts/generateSounds.js --check\",\n    \"registry:dev\": \"node ./scripts/watchRegistry.js\",\n    \"lint\": \"eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0\",\n    \"format\": \"prettier --write .\",\n    \"check:prop-docs\": \"node scripts/checkPropDocs.js\",\n    \"test:prop-docs\": \"node --test scripts/checkPropDocs.test.js\",\n    \"pro:summary\": \"node scripts/generateProSummary.js\",\n    \"predev\": \"npm run pro:summary\",\n    \"prebuild\": \"npm run pro:summary\",\n    \"pro:sync\": \"node scripts/syncProCatalog.js\",\n    \"pro:sync:check\": \"node scripts/syncProCatalog.js --check\"\n  },\n  \"dependencies\": {\n    \"@chakra-ui/react\": \"^3.20.0\",\n    \"@emotion/react\": \"^11.14.0\",\n    \"@gsap/react\": \"^2.1.2\",\n    \"@hugeicons/core-free-icons\": \"^4.3.3\",\n    \"@hugeicons/react\": \"^1.1.10\",\n    \"@mediabunny/mp3-encoder\": \"^1.61.4\",\n    \"@react-three/drei\": \"^10.7.4\",\n    \"@react-three/fiber\": \"^9.3.0\",\n    \"@tailwindcss/vite\": \"^4.0.3\",\n    \"@use-gesture/react\": \"^10.2.27\",\n    \"face-api.js\": \"^0.22.2\",\n    \"geist\": \"^1.7.0\",\n    \"gifenc\": \"^1.0.3\",\n    \"gsap\": \"^3.13.0\",\n    \"lucide-react\": \"^0.542.0\",\n    \"matter-js\": \"^0.20.0\",\n    \"mediabunny\": \"^1.61.4\",\n    \"meshline\": \"^3.3.1\",\n    \"motion\": \"^12.23.12\",\n    \"next-themes\": \"^0.4.6\",\n    \"nuqs\": \"^2.8.6\",\n    \"ogl\": \"^1.0.11\",\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-icons\": \"^5.5.0\",\n    \"react-router-dom\": \"^6.30.1\",\n    \"react-virtualized\": \"^9.22.6\",\n    \"shiki\": \"^4.4.3\",\n    \"sonner\": \"^1.7.1\",\n    \"tailwindcss\": \"^4.0.3\",\n    \"three\": \"^0.180.0\",\n    \"vgpu\": \"^0.3.1\"\n  },\n  \"devDependencies\": {\n    \"@jsrepo/shadcn\": \"^2.0.0\",\n    \"@types/matter-js\": \"^0.19.8\",\n    \"@types/react\": \"^19.0.0\",\n    \"@types/react-dom\": \"^19.0.0\",\n    \"@types/three\": \"^0.180.0\",\n    \"@vitejs/plugin-react\": \"^4.3.4\",\n    \"concurrently\": \"^9.1.2\",\n    \"eslint\": \"^8.57.0\",\n    \"eslint-plugin-react\": \"^7.34.3\",\n    \"eslint-plugin-react-hooks\": \"^4.6.2\",\n    \"eslint-plugin-react-refresh\": \"^0.4.7\",\n    \"jsrepo\": \"^3.2.0\",\n    \"postcss-safe-parser\": \"^7.0.1\",\n    \"prettier\": \"^3.6.2\",\n    \"sharp\": \"^0.34.5\",\n    \"typescript\": \"^5.7.3\",\n    \"vite\": \"^5.3.4\"\n  }\n}\n",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "mcp",
+      "skill",
+      "llm"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 6,
+      "total": 95
+    },
+    "strategic_score": 95,
+    "capability_tags": [
+      "动画组件",
+      "交互组件",
+      "背景效果"
+    ],
+    "brief_zh": {
+      "summary": "提供可定制的 React 动画与交互组件和背景，支持 JavaScript、TypeScript、CSS 与 Tailwind。",
+      "audience": "React 前端开发者",
+      "capabilities": "动画组件、交互组件、背景效果",
+      "risk": "使用前需核查仓库许可证及各组件依赖。",
+      "verified_at": "2027-01-02",
+      "evidence_sources": [
+        "https://github.com/DavidHDev/react-bits"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "tt-a1i",
+    "name": "archify",
+    "full_name": "tt-a1i/archify",
+    "url": "https://github.com/tt-a1i/archify",
+    "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill & MCP server for Claude Code, Codex, Cursor and more.",
+    "language": "JavaScript",
+    "total_stars": 116756,
+    "forks": 8011,
+    "stars_this_period": 372,
+    "source_slice": "javascript",
+    "source_slices": [
+      "javascript"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "architecture-diagram",
+        "claude-code",
+        "claude-skills",
+        "code-analysis",
+        "codex",
+        "coding-agents",
+        "cursor",
+        "deepseek-harness",
+        "developer-tools",
+        "diagrams",
+        "diagrams-as-code",
+        "excalidraw",
+        "flowchart",
+        "mcp-server",
+        "mermaid",
+        "opencode",
+        "software-architecture",
+        "system-design"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 361,
+      "created_at": "2026-04-15T05:27:37Z",
+      "pushed_at": "2027-01-01T20:50:53Z",
+      "homepage": "https://archify.si",
+      "default_branch": "main",
+      "forks": 8011,
+      "watchers": 253,
+      "archived": false,
+      "size_kb": 1705538
+    },
+    "readme_content": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/archify-lockup-dark.svg\" />\n    <img src=\"docs/assets/archify-lockup-light.svg\" alt=\"Archify\" width=\"440\" height=\"121\" />\n  </picture>\n</p>\n<h3 align=\"center\">Interactive &amp; editable diagramming for AI agents — turn ideas, docs, or codebases into validated HTML visuals with offline <code>Shift+E</code> Direct Edit.</h3>\n\n<p align=\"center\"><img src=\"docs/assets/archify-readme-hero.png\" alt=\"Archify — interactive and editable diagrams\" width=\"960\" /></p>\n\n<p align=\"center\"><strong>Official channels：</strong> <a href=\"https://archify.si\">archify.si</a> · <a href=\"https://github.com/tt-a1i/archify\">GitHub</a><br/>Archify is free and open source. Third-party online services and paid plans are operated by their respective providers and do not represent Archify. <a href=\"#official-services\">Service details →</a></p>\n\n<p align=\"center\">Describe an idea, doc, or repository to Claude Code, Codex, Cursor, or Devin, and Archify generates a validated, standalone interactive &amp; editable HTML diagram you can refine offline with <code>Shift+E</code> Direct Edit (7 movable types; <code>sequence</code>, <code>timeline</code> &amp; <code>waterfall</code> stay in <code>labels</code> mode; save edited standalone HTML via <code>Ctrl</code>/<code>⌘</code>+<code>S</code>) — plus one-page explainers for deep dives, travel itineraries, and learning maps.</p>\n\n<p align=\"center\"><strong>10 diagram types · Offline Shift+E Direct Edit · 8 presets (4 hand-drawn) · .excalidraw &amp; CLI-only .pptx export · 8-language Diagnosis (incl. Kotlin) · archify-action CI drift guard · 10 Viewer locales · One-page answers</strong></p>\n\n<p align=\"center\"><strong>Try in browser (zero install):</strong> <a href=\"https://archify.si/mermaid-editor\"><strong>Open the Free Online Mermaid Converter →</strong></a> — paste a Mermaid diagram (<code>flowchart</code>, <code>sequenceDiagram</code>, <code>stateDiagram-v2</code>, <code>erDiagram</code>, <code>classDiagram</code>, <code>timeline</code>) and convert it to clean, editable HTML, deterministic SVG + <code>.excalidraw</code> right in your browser (no sign-up, zero upload).</p>\n\n<p align=\"center\"><strong>Local stdio MCP Server:</strong> Run <code>node &lt;skill-dir&gt;/bin/archify.mjs mcp</code> (8 deterministic tools: <code>archify_get_template</code>, <code>archify_validate</code>, <code>archify_render</code>, <code>archify_finalize</code>, <code>archify_export_excalidraw</code>, <code>archify_code_analysis</code>, <code>archify_story_pptx</code>, <code>archify_compare</code>) — <a href=\"docs/mcp.md\">docs/mcp.md</a> · <a href=\"https://archify.si/mcp\">archify.si/mcp</a> (<code>@tt-a1i/archify-mcp</code> is planned, not yet published on npm).</p>\n\n<p align=\"center\">See what the community is creating—and imagine what you could make next.</p>\n\n<p align=\"center\">\n  <a href=\"https://archify.si/gallery\"><strong>Live demos</strong></a> &nbsp;·&nbsp;\n  <a href=\"#start\"><strong>Get started</strong></a> &nbsp;·&nbsp;\n  <a href=\"https://archify.si/guide\"><strong>Scenario guide</strong></a> &nbsp;·&nbsp;\n  <a href=\"#community\"><strong>Community</strong></a> &nbsp;·&nbsp;\n  <a href=\"./README_ZH.md\"><strong>简体中文</strong></a> &nbsp;·&nbsp;\n  <a href=\"./README_JA.md\"><strong>日本語</strong></a> &nbsp;·&nbsp;\n  <a href=\"./README_KO.md\"><strong>한국어</strong></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/31352?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-31352\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/31352\" alt=\"tt-a1i/archify | Trendshift\" width=\"250\" height=\"55\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/tt-a1i/archify/stargazers\"><img src=\"https://img.shields.io/github/stars/tt-a1i/archify?style=flat-square&amp;color=E5B650&amp;logo=github&amp;label=Stars\" alt=\"GitHub stars\" /></a>\n  <a href=\"https://skills.sh/tt-a1i/archify/archify\"><img src=\"https://img.shields.io/badge/installs-200K%2B-0EA5E9?style=flat-square\" alt=\"200K+ installs on skills.sh\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache--2.0-22c55e?style=flat-square\" alt=\"Apache License 2.0\" /></a>\n  <a href=\"#installation-options\"><img src=\"https://img.shields.io/badge/works_with-Claude_Code_%7C_Codex_%7C_Cursor_%7C_OpenCode_%7C_Copilot-7C3AED?style=flat-square\" alt=\"Works with Claude Code, Codex, Cursor, OpenCode, and GitHub Copilot\" /></a>\n  <a href=\"CHANGELOG.md#350--2026-12-27\"><img src=\"https://img.shields.io/badge/version-3.5.0-0891b2?style=flat-square\" alt=\"Stable version 3.5.0\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://archify.si/\"><img src=\"https://img.shields.io/badge/Website-0891B2?style=for-the-badge\" alt=\"Archify website\" /></a>\n  <a href=\"https://discord.gg/6xWMjgCeUq\"><img src=\"https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white\" alt=\"Join Archify on Discord\" /></a>\n  <a href=\"#community\"><img src=\"https://img.shields.io/badge/WeChat-07C160?style=for-the-badge&amp;logo=wechat&amp;logoColor=white\" alt=\"Archify WeChat group\" /></a>\n  <a href=\"#community\"><img src=\"https://img.shields.io/badge/QQ-1688D8?style=for-the-badge&amp;logo=qq&amp;logoColor=white\" alt=\"Archify QQ group\" /></a>\n  <a href=\"https://x.com/t20000622yy\"><img src=\"https://img.shields.io/badge/Creator_on_X-181717?style=for-the-badge&amp;logo=x&amp;logoColor=white\" alt=\"Follow the creator on X\" /></a>\n  <a href=\"#support-archify\"><img src=\"https://img.shields.io/badge/Support-E2500E?style=for-the-badge\" alt=\"Support Archify\" /></a>\n</p>\n\n<p align=\"center\"><a href=\"#sponsors\"><strong>❤️ Partners & sponsors: Devin · Modelflare · OpenLux · Yuzuapi</strong></a></p>\n\n## See Archify in action\n\n<!-- archify-launch-video -->\n\nhttps://github.com/user-attachments/assets/6a0d6637-e3af-43af-a733-4b4b53da0542\n\n**One sentence. Your repo, mapped.** Watch the 60-second tour: map a whole repository, put the findings on your architecture diagram, walk through a real PR, and export it as video. [Try the interactive examples ↗](https://archify.si/gallery) · [Inspect a demo PR walkthrough ↗](https://github.com/tt-a1i/pr-lens-demo/pull/5)\n\n<a id=\"sponsors\"></a>\n\n## ❤️ Sponsors\n\n<table>\n<tr>\n<td align=\"center\" valign=\"top\">\n  <a href=\"https://devin.ai\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/sponsors/Devin_Primary_Logo_Light.svg\" />\n    <img src=\"docs/assets/sponsors/Devin_Primary_Logo.svg\" alt=\"Devin\" width=\"320\" />\n  </picture></a><br/>\n  Much of Archify's development and automated PR review runs on Devin, so we feature it here on our own initiative to help more developers discover it.<br/><br/>\n  <strong><a href=\"https://devin.ai\">Visit Devin →</a></strong>\n</td>\n</tr>\n</table>\n\n<table>\n<tr>\n<td colspan=\"2\" align=\"center\" valign=\"middle\"><a href=\"https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=archify\"><img src=\"docs/assets/sponsors/modelflare-banner-en.png\" alt=\"Modelflare\" width=\"660\" /></a><br/><strong><a href=\"https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=archify\">Modelflare: Leading AI models at lower cost, without compromising performance</a></strong><br/><br/>Modelflare is a reliable AI gateway operated by Havenbyte LLC, a U.S.-registered company. Access 80+ models through one platform, including GPT, Claude, Gemini, Grok, and image and video generation models. We welcome business partnerships and enterprise inquiries worldwide.<br/><br/><strong>Cache hit-rate guarantee:</strong> Select OpenAI Price Priority, Stable, and Premium groups offer daily cache hit-rate guarantees of 65%, 75%, or 85%, depending on the group. If eligible requests fall short of the target, Modelflare credits the difference. Once settled, the credit appears in your usage dashboard.<br/><br/><strong>Special rates:</strong> A single US$20 top-up unlocks the GPT special-rate group with a 0.015× price multiplier. A single US$50 top-up unlocks the Claude special-rate group with a 0.1× price multiplier. Sign up through this exclusive link to receive US$0.25 in credits.<br/><br/><a href=\"https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=archify\">Get started with Modelflare →</a></td>\n</tr>\n<tr>\n<td align=\"center\" width=\"240\"><a href=\"https://www.openlux.ai/register?channel=c_qdvanbpc\"><img src=\"docs/assets/sponsors/openlux-logo.png\" alt=\"OpenLux\" width=\"200\" /></a><br/><strong><a href=\"https://www.openlux.ai/register?channel=c_qdvanbpc\">OpenLux</a></strong></td>\n<td>Thank you to OpenLux for sponsoring this project! OpenLux is an all-in-one AI platform for businesses, bringing together leading AI models from major providers worldwide. With fast, reliable service and responsive technical support, OpenLux offers base pricing for Claude, OpenAI, and Gemini models as low as 8.82%, 4%, and 8% of official rates, respectively.<br/><br/>Exclusive offer for Archify users: Sign up through our referral link and enjoy up to 7.5% off credit top-ups!<br/><br/><a href=\"https://www.openlux.ai/register?channel=c_qdvanbpc\">Get started with OpenLux →</a></td>\n</tr>\n<tr>\n<td align=\"center\" width=\"240\"><a href=\"https://yuzuapi.com/auth.html?ref=TB69UI5JJ0CF\"><picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/sponsors/yuzuapi-logo-dark.svg\" />\n  <img src=\"docs/assets/sponsors/yuzuapi-logo-light.svg\" alt=\"Yuzuapi 柚子API\" width=\"200\" />\n</picture></a><br/><strong><a href=\"https://yuzuapi.com/auth.html?ref=TB69UI5JJ0CF\">Yuzuapi</a></strong></td>\n<td>Yuzu API: an API relay built for developers, with enterprise-grade reliability and support you can trace back to every request. Claude models start at 0.2x the official price, and Codex models at 0.1x. We show 24-hour connectivity for every model, and our troubleshooting guide helps you get set up smoothly. Pay-as-you-go billing with dependable after-sales support. Sign up through Archify to get an exclusive $0.5 trial credit.<br/><br/><a href=\"https://yuzuapi.com/auth.html?ref=TB69UI5JJ0CF\">Get started with Yuzuapi →</a></td>\n</tr>\n</table>\n\n> Want to sponsor Archify? [Contact us by email.](mailto:2801884530@qq.com)\n\n<a id=\"start\"></a>\n\n### Install, then describe your idea\n\nWorks with Cursor, Claude Code, Codex CLI, and OpenCode. See installation options below for additional integrations.\n\n**With an AI agent.** Paste this:\n\n```text\nInstall Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt\n```\n\nSend this to your agent:\n\n```text\nUse Archify to diagram a web request: Browser calls the API,\nthe API checks Redis, and a cache miss queries PostgreSQL and fills the cache.\n```\n\nThen continue: “Add authentication”, “Highlight the cache-miss path”, or “Switch to the light theme”.\n\n**No repository is required:** start with a description, or ask your agent to read a repository for a source-backed architecture diagram.\n\n[Choose your agent](https://archify.si/start?agent=cursor&type=architecture) · [Installation details and update checks](#quick-start) · [Create and check diagrams with your agent](https://archify.si/agent-diagrams) · [Compare Mermaid, draw.io, D2 and Archify](https://archify.si/compare) · [Cache-miss sequence example](https://archify.si/cases/cache-miss-flow)\n\n## Ask a question, get a one-page answer\n\nNot every answer is one diagram. Ask your agent to answer as a page and Archify builds an **explainer**: the conclusion first, then one panel per question, with tables, steps, charts, code and validated diagrams.\n\n[![An explainer page: the answer first, then steps beside the sequence diagram they walk through](docs/assets/explainer-tls-en.png)](https://archify.si/cases/explainer/tls-first-visit.html)\n\n- **Conclusion first.** The answer and its reasons lead; every panel takes one question.\n- **Diagrams that explain.** Steps sit beside the diagram they walk through and light its parts as you r",
+    "manifest_file": "package.json",
+    "manifest_content": "{\n  \"name\": \"archify-repository\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"scripts\": {\n    \"test\": \"pnpm run test:core\",\n    \"test:changed\": \"node scripts/run-affected-tests.mjs --local\",\n    \"test:focus\": \"node scripts/run-tests.mjs --require-files\",\n    \"test:compat\": \"pnpm run test:core\",\n    \"test:browser\": \"node scripts/run-browser-tests.mjs\",\n    \"test:webm\": \"node test/webm-artifact.smoke.mjs\",\n    \"test:core\": \"node scripts/run-tests.mjs test/core-smoke.test.mjs\",\n    \"test:generated\": \"pnpm --dir archify run check:viewer && pnpm --dir archify run check:brand-marks && pnpm --dir archify run check:validators && pnpm --dir archify run check:release-identity && node test/golden.mjs\",\n    \"test:fast\": \"node scripts/run-tests.mjs --cache\",\n    \"test:full\": \"pnpm run test:generated && pnpm --dir archify/modules/code-analysis test && node scripts/run-tests.mjs\",\n    \"test:affected\": \"node scripts/run-affected-tests.mjs\"\n  },\n  \"devDependencies\": {\n    \"ajv\": \"^8.17.1\",\n    \"parse5\": \"7.3.0\",\n    \"saxes\": \"6.0.0\",\n    \"skills\": \"1.7.0\",\n    \"yaml\": \"2.9.1\"\n  },\n  \"packageManager\": \"pnpm@12.21.0\"\n}\n",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "mcp",
+      "skill"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "package.json"
+    ],
+    "score_breakdown": {
+      "heat": 18,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 95
+    },
+    "strategic_score": 95,
+    "capability_tags": [
+      "架构制图",
+      "时序图",
+      "数据流图"
+    ],
+    "brief_zh": {
+      "summary": "一个把架构图、时序图、数据流和生命周期图封装为 Agent Skill 的可验证制图工具，输出自包含 HTML。",
+      "audience": "需要让 Agent 自动生成结构化系统图，并保留可核对输出结果的开发者与架构师",
+      "capabilities": "架构制图、时序图、数据流图、生命周期图、HTML 导出",
+      "risk": "图形表达是否可靠取决于输入约束和验证机制，复杂系统下仍需人工复核"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "Tencent",
+    "name": "WeKnora",
+    "full_name": "Tencent/WeKnora",
+    "url": "https://github.com/Tencent/WeKnora",
+    "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+    "language": "Go",
+    "total_stars": 40704,
+    "forks": 5882,
+    "stars_this_period": 272,
+    "source_slice": "go",
+    "source_slices": [
+      "go"
+    ],
+    "metadata": {
+      "topics": [
+        "agent",
+        "agentic",
+        "ai",
+        "chatbot",
+        "dsh-plugin",
+        "embeddings",
+        "evaluation",
+        "generative-ai",
+        "golang",
+        "knowledge-base",
+        "llm",
+        "multi-tenant",
+        "ollama",
+        "openai",
+        "question-answering",
+        "rag",
+        "reranking",
+        "semantic-search",
+        "vector-search",
+        "wiki"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 1670,
+      "created_at": "2025-07-22T08:01:23Z",
+      "pushed_at": "2027-01-01T15:28:51Z",
+      "homepage": "https://weknora.weixin.qq.com",
+      "default_branch": "main",
+      "forks": 5882,
+      "watchers": 162,
+      "archived": false,
+      "size_kb": 270603
+    },
+    "readme_content": "<p align=\"center\">\n  <a href=\"https://weknora.weixin.qq.com\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/images/readme/hero-en-dark.svg\">\n      <img src=\"./docs/images/readme/hero-en-light.svg\" alt=\"WeKnora: find the answers, and put knowledge to work. Tencent's open-source knowledge management framework for Q&A, tasks and wikis.\" width=\"100%\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://weknora.weixin.qq.com\"><img alt=\"Website\" src=\"https://img.shields.io/badge/website-weknora.weixin.qq.com-b8863b?style=flat-square&labelColor=101f38\"></a>\n  <a href=\"https://weknora.weixin.qq.com/docs/\"><img alt=\"Docs\" src=\"https://img.shields.io/badge/docs-read-b8863b?style=flat-square&labelColor=101f38\"></a>\n  <a href=\"./CHANGELOG.md\"><img alt=\"Release\" src=\"https://img.shields.io/badge/release-v0.9.3-b8863b?style=flat-square&labelColor=101f38\"></a>\n  <a href=\"./LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/badge/license-MIT-b8863b?style=flat-square&labelColor=101f38\"></a>\n  <a href=\"https://github.com/Tencent/WeKnora/stargazers\"><img alt=\"Stars\" src=\"https://img.shields.io/github/stars/Tencent/WeKnora?style=flat-square&labelColor=101f38&color=b8863b\"></a>\n  <br/>\n  <a href=\"https://chatbot.weixin.qq.com\"><img alt=\"WeChat Dialog Open Platform\" src=\"https://img.shields.io/badge/WeChat_Dialog-Open_Platform-07c160?style=flat-square&labelColor=101f38&logo=wechat&logoColor=white\"></a>\n  <a href=\"https://chromewebstore.google.com/detail/jpemjbopikggjlmikmclgbmkhhopjdgd\"><img alt=\"Chrome Extension\" src=\"https://img.shields.io/badge/Chrome-extension-4285f4?style=flat-square&labelColor=101f38&logo=googlechrome&logoColor=white\"></a>\n  <a href=\"https://clawhub.ai/lyingbug/weknora\"><img alt=\"ClawHub Skill\" src=\"https://img.shields.io/badge/ClawHub-skill-ff6b35?style=flat-square&labelColor=101f38\"></a>\n  <a href=\"https://www.npmjs.com/package/@wxg-prc-cpg/dsh-weknora\"><img alt=\"npm @wxg-prc-cpg/dsh-weknora\" src=\"https://img.shields.io/npm/v/@wxg-prc-cpg/dsh-weknora?style=flat-square&label=dsh-weknora&labelColor=101f38&color=cb3837&logo=npm&logoColor=white\"></a>\n</p>\n\n<p align=\"center\">\n  <b>English</b> · <a href=\"./README_CN.md\">简体中文</a> · <a href=\"./README_JA.md\">日本語</a> · <a href=\"./README_KO.md\">한국어</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#overview\">Overview</a> ·\n  <a href=\"#quick-start\">Quick Start</a> ·\n  <a href=\"#whats-new\">What's New</a> ·\n  <a href=\"#features\">Features</a> ·\n  <a href=\"#clients-and-integrations\">Clients</a> ·\n  <a href=\"#documentation\">Docs</a> ·\n  <a href=\"#development\">Development</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/15289\"><img src=\"https://trendshift.io/api/badge/repositories/15289\" alt=\"Tencent/WeKnora | Trendshift\" width=\"220\" height=\"48\"/></a>\n</p>\n\n## Overview\n\n[WeKnora](https://weknora.weixin.qq.com) is an open-source, LLM-powered knowledge framework for enterprise document understanding, semantic retrieval and reasoning. It brings a team's documents together so they can be searched, reasoned over and kept up to date.\n\nhttps://github.com/user-attachments/assets/de0e490a-e738-405e-bb3a-64b63edd7278\n\n<p align=\"center\"><sub>v0.9.0 · 2:45 · 1080p60 · English narration and subtitles</sub></p>\n\nUse RAG to look things up, the agent for multi-step tasks, and the wiki to organize knowledge. All three work on the same knowledge bases.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/images/readme/capabilities-en-dark.svg\">\n  <img src=\"./docs/images/readme/capabilities-en-light.svg\" alt=\"01 RAG: answers you can check, with hybrid search, multimodal parsing and citations. 02 Agent: tasks done with knowledge and tools, with multi-step reasoning, skills and sandbox, the local browser, MCP tools and memory. 03 Wiki: documents organized into a wiki, with a knowledge graph and rollback.\" width=\"100%\">\n</picture>\n\n**The agent's toolbox.** Skills installed from ClawHub / SkillHub / Git / ZIP run in session-persistent Docker / E2B / Cube sandboxes, with an interactive terminal and graphical desktop beside the chat. Through the BrowserSkill extension the agent operates the user's own Chrome or Edge, and external MCP services (OAuth included) can be connected and enabled tool by tool.\n\nBeyond the three modes:\n\n- **Memory and curation**: cross-session long-term memory keeps the profile, preferences and facts a user has confirmed. Folder uploads keep their directory tree, and retrieval chunks can be edited, diffed and rolled back.\n- **Data sources and formats**: auto-sync from Feishu wiki / Feishu Drive / Confluence / GitLab / Tencent IMA / Notion / Yuque / DingTalk Docs / Seafile / RSS, with more on the way. 10+ document formats including PDF, Word, images, Excel and XMind; Office files are parsed in-process by anydoc.\n- **Channels and integrations**: Q&A in WeCom, Feishu, Slack, Telegram and other IM apps; an embed widget for external websites; a built-in MCP Server for Cursor, Claude and other AI tools; scoped API keys with a principal model for programmatic access.\n- **Models**: 31 built-in vendors with a generated model catalog, including OpenAI, DeepSeek, Qwen (Alibaba Cloud), Zhipu, Hunyuan, Gemini, MiniMax, NVIDIA, LiteLLM and Ollama.\n- **Permissions and operations**: multi-workspace RBAC (four roles, per-resource ownership, per-workspace audit log), several storage instances per workspace, a runtime task-queue dashboard with worker-pool governance, and Langfuse tracing for agent steps, token usage and pipelines.\n- **Deployment**: LLMs, vector databases and storage backends are all swappable. Deploy locally or on a private cloud and keep the data in your own environment.\n\n## Quick Start\n\n<table>\n  <tr>\n    <td width=\"33%\" valign=\"top\">\n      <img src=\"./website-docs/homepage/public/docs/_home/brands/wechat-dialog.png\" width=\"28\" height=\"28\" alt=\"\"><br/>\n      <sub>ONLINE</sub><br/>\n      <b>WeChat Dialog Open Platform</b><br/>\n      Manage knowledge bases online and connect Q&A to Official Accounts, Mini Programs and other WeChat scenarios.<br/><br/>\n      <a href=\"https://chatbot.weixin.qq.com/login\">Open the platform →</a>\n    </td>\n    <td width=\"33%\" valign=\"top\">\n      <img src=\"./website-docs/homepage/public/docs/_home/brands/tencent-cloud.ico\" width=\"28\" height=\"28\" alt=\"\"><br/>\n      <sub>CLOUD</sub><br/>\n      <b>Tencent Cloud Lighthouse</b><br/>\n      Deploy WeKnora from an application template and run it on your own cloud server.<br/><br/>\n      <a href=\"https://mc.tencent.com/s69nKCVz\">Deploy on Tencent Cloud →</a>\n    </td>\n    <td width=\"33%\" valign=\"top\">\n      <img src=\"./docs/images/readme/icons/server.svg\" width=\"28\" height=\"28\" alt=\"\"><br/>\n      <sub>SELF-HOSTED</sub><br/>\n      <b>Your own environment</b><br/>\n      Deploy with Docker or Kubernetes and configure models, storage and networking yourself.<br/><br/>\n      <a href=\"#run-with-docker-compose\">Run with Docker Compose ↓</a>\n    </td>\n  </tr>\n</table>\n\n### Run with Docker Compose\n\nRequires [Docker](https://www.docker.com/), [Docker Compose](https://docs.docker.com/compose/) and [Git](https://git-scm.com/).\n\n```bash\ngit clone https://github.com/Tencent/WeKnora.git\ncd WeKnora\ncp .env.example .env    # Edit .env as needed, see comments in the file\ndocker compose pull     # Pull the latest images\ndocker compose up -d    # Start core services\n```\n\nThen open **http://localhost** and follow the onboarding guide. A walkthrough with sample data is in the [Quickstart](https://weknora.weixin.qq.com/docs/01-getting-started/03-quickstart).\n\n> [!TIP]\n> To use a local Ollama model, run `ollama serve > /dev/null 2>&1 &` first. For the Ollama embedding model name, `OLLAMA_BASE_URL`, and RAM notes, see [Configuration](https://weknora.weixin.qq.com/docs/01-getting-started/04-configuration).\n\n| Service | URL |\n|---------|-----|\n| Web UI | `http://localhost` |\n| Backend API | `http://localhost:8080` |\n| Langfuse Tracing | `http://localhost:3000` |\n\n### Optional services\n\nAdd `--profile` flags to enable additional components; multiple profiles can be combined.\n\n| Profile | Adds |\n|---------|------|\n| _(default)_ | Core services |\n| `full` | All features |\n| `neo4j` | Knowledge Graph (Neo4j) |\n| `minio` | Object Storage (MinIO) |\n| `langfuse` | Tracing (Langfuse) |\n\n```bash\ndocker compose --profile neo4j --profile minio pull\ndocker compose --profile neo4j --profile minio up -d\ndocker compose down     # Stop services\n```\n\n### Upgrading\n\nIf you already have WeKnora running and downloaded a newer release:\n\n```bash\n# Set WEKNORA_VERSION in .env to the target release (e.g. v0.9.3), or keep latest\ndocker compose pull     # Pull images matching WEKNORA_VERSION\ndocker compose up -d    # Recreate containers with new images\n```\n\n> [!NOTE]\n> `docker compose up -d` alone reuses locally cached images and may leave the UI version out of sync with the release you downloaded. Read the [upgrade notes](./docs/release-v0.9.3-announcement.md#upgrade-notes) before upgrading. Deployments older than v0.8.2 should also read the [v0.8.2 notes](https://weknora.weixin.qq.com/docs/07-releases/v0.8.2#upgrade-notes).\n\n### Other ways to deploy\n\n| Option | When to use it |\n|--------|----------------|\n| **Docker Compose** | The standard deployment above: all features, multiple services |\n| **Kubernetes (Helm)** | Production clusters; the chart is in [`helm/`](./helm) |\n| **Lite single binary** | Local or low-resource use with no external dependencies (SQLite + in-memory queue); see [Lite vs. standard](./docs/LITE.md) |\n| **Desktop app** | The Lite runtime with a GUI, login-free start and a macOS host sandbox; no installer is published yet, so build it from source |\n\nAll options, hardware requirements and deployment topologies: [Installation guide](https://weknora.weixin.qq.com/docs/01-getting-started/02-installation).\n\n> [!WARNING]\n> WeKnora ships with login authentication, but for production deployments we strongly recommend that you:\n> - deploy it in an internal / private network rather than on the public internet;\n> - avoid exposing the service directly to public networks, to prevent information leakage;\n> - configure proper firewall rules and access controls for the deployment environment;\n> - regularly update to the latest version for security patches and improvements.\n\n## What's New\n\n### v0.9.3 <sub>· 2026-12-25 · [release notes](./docs/release-v0.9.3-announcement.md)</sub>\n\n- **[Model usage and budgets](./docs/release-v0.9.3-announcement.md#model-usage-and-budgets)** Trace usage to agents, knowledge bases and scheduled tasks. Set alerts and spending limits or choose fallback chat models.\n- **[Agent tool loops](./docs/release-v0.9.3-announcement.md#when-an-agent-gets-stuck)** When calls keep failing or return the same evidence, the agent can stop calling tools and answer from the results it already has.\n- **[Wiki recovery](./docs/release-v0.9.3-announcement.md#wiki-recovery)** Retry unfinished work from a saved build plan. Large topics can show notes and citations from each source separately.\n- **[Document processing](./docs/release-v0.9.3-announcement.md#reprocessing-documents)** Review overrides and keep the old content searchable during an in-place reparse. The API can rebuild the index from saved chunks. WPS files are now supported.\n- **[WeCom Drive and MCP](./docs/release-v0.9.3-announcement.md#wecom-drive-and-mcp)** Sync selected files and online documents from WeCom Drive. Pass session secrets or caller information to trusted MCP services.\n- **[Before upgrading](./docs/release-v0.9.3-announcement.md#upgrade-notes)** Check DocReader authentication and database migrations. Use structured `query_table` calls for spreadsheets. The `database_query` tool has been removed.\n\n### v0.9.1 <sub>· 2026-11-24 · [release notes](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1)</sub>\n\n- **[Voice input](https://weknora.weixin.qq.com/docs/07-releases/v0.9.1#voice)** Enable audio uploads and choose a speech recognition model fo",
+    "manifest_file": "go.mod",
+    "manifest_content": "module github.com/Tencent/WeKnora\n\ngo 1.26.0\n\nrequire (\n\tcodeberg.org/readeck/go-readability/v2 v2.1.2\n\tconnectrpc.com/connect v1.19.1\n\tgithub.com/DATA-DOG/go-sqlmock v1.5.2\n\tgithub.com/JohannesKaufmann/html-to-markdown/v2 v2.5.1\n\tgithub.com/PuerkitoBio/goquery v1.12.0\n\tgithub.com/alicebob/miniredis/v2 v2.38.0\n\tgithub.com/aliyun/alibabacloud-oss-go-sdk-v2 v1.5.1\n\tgithub.com/asg017/sqlite-vec-go-bindings v0.1.6\n\tgithub.com/aws/aws-sdk-go-v2 v1.41.7\n\tgithub.com/aws/aws-sdk-go-v2/config v1.32.17\n\tgithub.com/aws/aws-sdk-go-v2/credentials v1.19.16\n\tgithub.com/aws/aws-sdk-go-v2/service/s3 v1.101.0\n\tgithub.com/chromedp/chromedp v0.15.1\n\tgithub.com/duckdb/duckdb-go/v2 v2.10502.0\n\tgithub.com/elastic/go-elasticsearch/v7 v7.17.10\n\tgithub.com/elastic/go-elasticsearch/v8 v8.19.6\n\tgithub.com/gin-contrib/cors v1.7.7\n\tgithub.com/gin-gonic/gin v1.12.0\n\tgithub.com/go-openapi/strfmt v0.26.2\n\tgithub.com/go-sql-driver/mysql v1.10.0\n\tgithub.com/go-viper/mapstructure/v2 v2.5.0\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1\n\tgithub.com/golang-migrate/migrate/v4 v4.19.1\n\tgithub.com/google/jsonschema-go v0.4.3\n\tgithub.com/google/uuid v1.6.0\n\tgithub.com/gorilla/websocket v1.5.3\n\tgithub.com/hibiken/asynq v0.26.0\n\tgithub.com/jackc/pgx/v5 v5.9.2\n\tgithub.com/joho/godotenv v1.5.1\n\tgithub.com/ks3sdklib/aws-sdk-go v1.11.0\n\tgithub.com/larksuite/oapi-sdk-go/v3 v3.9.7\n\tgithub.com/mark3labs/mcp-go v1.1.1\n\tgithub.com/matiasinsaurralde/go-e2b v0.1.1-0.20260808041540-fdc08ceaa1c1\n\tgithub.com/milvus-io/milvus/client/v2 v2.6.4\n\tgithub.com/minio/minio-go/v7 v7.1.0\n\tgithub.com/mmcdole/gofeed v1.3.0\n\tgithub.com/neo4j/neo4j-go-driver/v6 v6.0.0\n\tgithub.com/ollama/ollama v0.23.2\n\tgithub.com/open-dingtalk/dingtalk-stream-sdk-go v0.9.2-beta.1\n\tgithub.com/opensearch-project/opensearch-go/v4 v4.6.0\n\tgithub.com/panjf2000/ants/v2 v2.12.0\n\tgithub.com/parquet-go/parquet-go v0.29.0\n\tgithub.com/pganalyze/pg_query_go/v6 v6.2.2\n\tgithub.com/pgvector/pgvector-go v0.3.0\n\tgithub.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2\n\tgithub.com/qdrant/go-client v1.18.1\n\tgithub.com/redis/go-redis/v9 v9.14.1\n\tgithub.com/robfig/cron/v3 v3.0.1\n\tgithub.com/santhosh-tekuri/jsonschema/v6 v6.0.2\n\tgithub.com/shakinm/xlsReader v0.9.12\n\tgithub.com/sirupsen/logrus v1.9.4\n\tgithub.com/slack-go/slack v0.23.1\n\tgithub.com/spf13/viper v1.21.0\n\tgithub.com/stretchr/testify v1.11.1\n\tgithub.com/swaggo/files v1.0.1\n\tgithub.com/swaggo/gin-swagger v1.6.1\n\tgithub.com/swaggo/swag v1.16.6\n\tgithub.com/tencent/vectordatabase-sdk-go v1.8.4\n\tgithub.com/tencentcloud/CubeSandbox/sdk/go v0.0.0-20260807115140-5cefcca27a7f\n\tgithub.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.103\n\tgithub.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/lkeap v1.3.103\n\tgithub.com/tencentyun/cos-go-sdk-v5 v0.7.73\n\tgithub.com/tiktoken-go/tokenizer v0.7.0\n\tgithub.com/volcengine/ve-tos-golang-sdk/v2 v2.9.4\n\tgithub.com/volcengine/vikingdb-go-sdk v0.0.11\n\tgithub.com/wailsapp/wails/v2 v2.12.0\n\tgithub.com/yuin/goldmark v1.8.2\n\tgithub.com/weaviate/weaviate v1.37.3\n\tgithub.com/weaviate/weaviate-go-client/v5 v5.7.3\n\tgithub.com/xuri/excelize/v2 v2.11.0\n\tgithub.com/yanyiwu/gojieba v1.4.7\n\tgo.opentelemetry.io/otel v1.43.0\n\tgo.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.43.0\n\tgo.opentelemetry.io/otel/sdk v1.43.0\n\tgo.opentelemetry.io/otel/trace v1.43.0\n\tgo.uber.org/dig v1.19.0\n\tgolang.org/x/crypto v0.53.0\n\tgolang.org/x/image v0.38.0\n\tgolang.org/x/mod v0.36.0\n\tgolang.org/x/net v0.56.0\n\tgolang.org/x/sync v0.21.0\n\tgolang.org/x/time v0.15.0\n\tgoogle.golang.org/api v0.278.0\n\tgoogle.golang.org/grpc v1.81.0\n\tgoogle.golang.org/protobuf v1.36.11\n\tgopkg.in/natefinch/lumberjack.v2 v2.2.1\n\tgopkg.in/yaml.v3 v3.0.1\n\tgorm.io/driver/postgres v1.6.0\n\tgorm.io/driver/sqlite v1.6.0\n\tgorm.io/gorm v1.31.1\n)\n\nrequire github.com/metakeule/fmtdate v1.1.2 // indirect\n\nrequire (\n\tcloud.google.com/go/auth v0.20.0 // indirect\n\tcloud.google.com/go/auth/oauth2adapt v0.2.8 // indirect\n\tcloud.google.com/go/compute/metadata v0.9.0 // indirect\n\tfilippo.io/edwards25519 v1.2.0 // indirect\n\tgit.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect\n\tgithub.com/JohannesKaufmann/dom v0.2.0 // indirect\n\tgithub.com/KyleBanks/depth v1.2.1 // indirect\n\tgithub.com/Microsoft/go-winio v0.6.2 // indirect\n\tgithub.com/andybalholm/brotli v1.2.8 // indirect\n\tgithub.com/andybalholm/cascadia v1.3.3 // indirect\n\tgithub.com/apache/arrow-go/v18 v18.5.1 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.10 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.23 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/internal/configsources v1.4.23 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.23 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/internal/v4a v1.4.24 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.9 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/service/internal/checksum v1.9.15 // indirect\n\tgithub.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.23 // indirect\n\tgithub.com/aws/aws-sdk-g",
+    "strategic_keywords": [
+      "agent",
+      "memory",
+      "mcp",
+      "rag",
+      "skill",
+      "llm",
+      "eval",
+      "vector",
+      "embedding"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "go.mod"
+    ],
+    "score_breakdown": {
+      "heat": 17,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 94
+    },
+    "strategic_score": 94,
+    "capability_tags": [
+      "知识库检索",
+      "推理问答",
+      "知识维护"
+    ],
+    "brief_zh": {
+      "summary": "把文档转换成可检索知识库，通过 RAG 问答、推理 Agent 与自动维护的 Wiki 组织和使用知识。",
+      "capabilities": "知识库检索、推理问答、知识维护",
+      "verified_at": "2026-09-12",
+      "evidence_sources": [
+        "https://github.com/Tencent/WeKnora"
+      ],
+      "evidence_note": "依据本日抓取的 README 与 description；未做功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "jub0t",
+    "name": "Concat",
+    "full_name": "jub0t/Concat",
+    "url": "https://github.com/jub0t/Concat",
+    "description": "The open-source CapCut alternative (with MCP).",
+    "language": "Rust",
+    "total_stars": 31383,
+    "forks": 3816,
+    "stars_this_period": 264,
+    "source_slice": "rust",
+    "source_slices": [
+      "rust"
+    ],
+    "metadata": {
+      "topics": [
+        "ffmpeg",
+        "free-video-editor",
+        "model-context-protocol",
+        "non-linear-editor",
+        "offline-first",
+        "open-source-video-editor",
+        "self-hosted",
+        "video-editing",
+        "video-editing-automation",
+        "video-editing-software",
+        "video-editing-tools",
+        "video-editor",
+        "voice-cloning",
+        "youtube-automation",
+        "youtube-shorts"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 476,
+      "created_at": "2026-08-25T18:34:47Z",
+      "pushed_at": "2026-12-31T21:59:48Z",
+      "homepage": "https://concatapp.com",
+      "default_branch": "main",
+      "forks": 3816,
+      "watchers": 138,
+      "archived": false,
+      "size_kb": 107478
+    },
+    "readme_content": "<p align=\"center\">\n  <img src=\"https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/concat-mark-dark.png\" alt=\"Concat\" width=\"100\" />\n</p>\n\n<h1 align=\"center\">Concat</h1>\n<h3 align=\"center\">The free, open-source video editor for Windows, Mac, Linux and Android.</h3>\n\n<div align=\"center\">\n\n<img src=\"https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/editor.png\" alt=\"Concat, a free open-source video editor, with a video, captions and sound on the timeline\" width=\"100%\" />\n\n<p align=\"center\">\n  <a href=\"https://github.com/jub0t/Concat/releases\"><img src=\"https://img.shields.io/github/downloads/jub0t/concat/total?style=flat&logo=github&logoColor=F8F8F8&label=Downloads&labelColor=212123&color=0568FD\" alt=\"Total Downloads\" /></a>\n  <a href=\"https://github.com/jub0t/Concat/actions/workflows/ci.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/jub0t/Concat/ci.yml?style=flat&logo=githubactions&logoColor=F8F8F8&label=Build&labelColor=000000\" alt=\"Build Status\" /></a>\n  <a href=\"https://github.com/jub0t/Concat/releases\"><img src=\"https://img.shields.io/badge/Version-0.2.15-0568FD?style=flat&logo=semver&logoColor=F8F8F8&labelColor=212123\" alt=\"Concat Version 0.2.15\" /></a>\n  <a href=\"https://discord.gg/DVuPfpXfqP\"><img src=\"https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=flat&logo=discord&logoColor=F8F8F8&labelColor=000000\" alt=\"Join Concat Discord\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-AGPL%20v3-0568FD?style=flat&logo=gnu&logoColor=F8F8F8&labelColor=212123\" alt=\"License: AGPL-3.0-or-later\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.star-history.com/jub0t/concat\"><img src=\"https://api.star-history.com/badge?repo=jub0t/concat&type=rank\" alt=\"Star History Rank\" height=\"62\" /></a>\n  <a href=\"https://concatapp.com/\"><img src=\"assets/download_button.svg\" alt=\"Download Concat\" width=\"251\" /></a>\n  <a href=\"https://trendshift.io/repositories/191379?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-191379\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/191379\" alt=\"jub0t%2FConcat | Trendshift\" width=\"250\" height=\"55\"/></a>\n</p>\n\n**🇬🇧 English** · [🇩🇪 Deutsch](docs/README.de.md) · [🇪🇸 Español](docs/README.es.md) · [🇫🇷 Français](docs/README.fr.md) · [🇮🇹 Italiano](docs/README.it.md) · [🇳🇱 Nederlands](docs/README.nl.md) · [🇵🇱 Polski](docs/README.pl.md) · [🇧🇷 Português (Brasil)](docs/README.pt-BR.md) · [🇷🇺 Русский](docs/README.ru.md) · [🇺🇦 Українська](docs/README.uk.md) · [🇹🇷 Türkçe](docs/README.tr.md) · [🇦🇿 Azərbaycanca](docs/README.az.md) · [🇭🇷 Hrvatski](docs/README.hr.md) · [🇭🇺 Magyar](docs/README.hu.md) · [🇮🇩 Bahasa Indonesia](docs/README.id.md) · [🇻🇳 Tiếng Việt](docs/README.vi.md) · [🇹🇭 ไทย](docs/README.th.md) · [🇯🇵 日本語](docs/README.ja.md) · [🇰🇷 한국어](docs/README.ko.md) · [🇨🇳 简体中文](docs/README.zh-Hans.md) · [🇹🇼 繁體中文](docs/README.zh-TW.md) · [🇸🇦 العربية](docs/README.ar.md) · [🇮🇱 עברית](docs/README.he.md) · [🇮🇷 فارسی](docs/README.fa.md) · [🇮🇳 हिन्दी](docs/README.hi.md) · [🇵🇰 اردو](docs/README.ur.md) · [🇧🇩 বাংলা](docs/README.bn.md)\n\n## Paid Sponsors\n\n<table width=\"100%\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"https://proxyon.io/?ref=RyT0teOs\"><img src=\"https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/proxyon_sponsor_logo.png\" alt=\"Proxyon\" width=\"80\" /></a><br />\n      <a href=\"https://proxyon.io/?ref=RyT0teOs\"><b>Proxyon</b></a><br />\n      <sub>Pay-as-you-go proxies for developers<br />Use code <code>JUB0T</code> for 20% off</sub>\n    </td>\n      <td align=\"center\">\n      <a href=\"mailto:jub0trd@gmail.com\"><b>Contact to advertise</b></a><br />\n      <sub>Put your product in front of the people who edit with Concat.<br /><a href=\"mailto:jub0trd@gmail.com\">jub0trd@gmail.com</a></sub>\n    </td>\n  </tr>\n</table>\n\n</div>\n\n> [!IMPORTANT]\n> **Get Concat from [concatapp.com](https://concatapp.com/) or [GitHub Releases](https://github.com/jub0t/Concat/releases), its two official homes.** It is always free there, with no ads.\n\n## About\n\nConcat is a free, open-source video editor for Windows, macOS, Linux and Android. Cut your video by editing its transcript, turn a long recording into shorts, add captions that follow every word, remove backgrounds, and export in 4K. No watermark, no account, no subscription.\n\nEverything runs on your own computer or phone, the AI included. Install it, drop in your footage and start editing. Captions, voices and background removal download once, then work offline. Your footage stays with you.\n\n**Made for:** TikTok videos, Instagram Reels, YouTube Shorts and full-length YouTube videos, tutorials, screen recordings, podcast clips and memes.\n\n**Ready for AI agents:** a built-in MCP server lets Claude and other agents edit video with Concat (`concat --mcp`, [set up](docs/MCP.md)), and a JSON-RPC API does the same for your scripts.\n\n## Highlights\n\n**Free and yours**\n\n- 🚫 **No watermark. No account. No paywall.** Ever.\n- 🔒 **Private by design.** Your footage stays on your device, and editing works offline.\n- 🖥️ **Windows, macOS, Linux and Android.** In 27 languages, with the same project files everywhere.\n\n**Edit faster with AI**\n\n- 📜 **Edit video like a document.** Concat writes out everything that is said. Delete words and the video is cut with them. Clear out pauses and filler words like \"um\" in one step.\n- 📱 **Turn long videos into shorts.** Concat finds the moments that stand on their own and makes each one a vertical video with captions, keeping people in the frame.\n- 💬 **Auto-captions, word by word.** Animated styles such as Karaoke, Highlight and Pop follow the voice. Edit the lines in place, and import or export SRT subtitles.\n- 🥁 **Cut to the beat.** Pick a song and Concat lays out your clips so every change lands on a beat.\n- 🗣️ **Text to speech and voice cloning.** Natural voices in several languages, or any voice from a short recording.\n- 🎤 **Voice isolation.** Lift a voice out of music or noise, and set the level of each part.\n- 🧍 **Background removal, green screen and masks.** Cut out people and objects in a click, key a green screen, and stack masks that move with keyframes.\n- 🪄 **Enhance and stabilize.** Bring soft or old footage back to life, up to 2K, and steady shaky shots.\n\n**Make it look great**\n\n- 🔠 **350+ text styles and 120+ fonts.** Titles for every mood, from neon to handwritten, in many scripts, including Arabic, Chinese, Hindi, Japanese, Korean and Thai. Mix outlines, shadows, glows and plates into a look of your own.\n- ✨ **150+ effects, filters and transitions.** Cinematic looks, shakes, glitches, retro film and wipes, all live in the preview. New ones arrive in the library.\n- 🌀 **In, out and loop animations.** For clips, pictures, titles and shapes. See each one play before you pick it.\n- 🎞️ **Keyframes and speed ramps.** Animate position, size, rotation, opacity, volume and effects with a built-in curve editor. Freeze frames and reverse included.\n- 🎙️ **Voiceover and voice cleanup.** Record over your cut, then remove noise, enhance the voice and even out the loudness. Add 25 audio effects, from robot to telephone.\n\n**A real timeline**\n\n- ✂️ **Cut fast, cut exact.** Split, trim, ripple and merge, with an optional magnetic timeline. Every cut lands on the frame.\n- 🎚️ **As many tracks and timelines as you need.** Video, pictures, titles and shapes, with blend modes and cropping right on the picture.\n- 📥 **Bring your work with you.** Import CapCut projects, add whole folders at once, and save your own templates.\n- ⚡ **Fast from the first second.** Videos are ready to edit the moment you import them, and Concat makes the most of your graphics card.\n- 📤 **Export up to 4K at 60 fps.** H.264, HEVC and AV1, 10-bit colour, and transparent video.\n\n## Download\n\n**[Download Concat from concatapp.com](https://concatapp.com/#download)**. The page picks the right version for your computer, and the [install guide](https://concatapp.com/guides/install) takes you through it step by step. Every version is also on [GitHub Releases](https://github.com/jub0t/Concat/releases).\n\n- **Windows** · 64-bit Intel and AMD, as a setup or an `.msi`\n- **macOS** · Apple silicon and Intel\n- **Linux** · x86_64 and ARM, as `.deb`, `.rpm`, `.AppImage`, an Arch package, or a community Flatpak on [Flatpark](https://flatpark.org/apps/app.concat.editor/)\n- **Android** · phones and tablets\n\nNew to Concat? Start with [your first edit](https://concatapp.com/guides/first-edit), see [what your computer needs](https://concatapp.com/guides/system-requirements), or [ask on the forum](https://concatapp.com/forum/help).\n\n## Questions\n\n**Is Concat really free?** Yes. The whole editor is free, with no watermark, ads or subscription.\n\n**Does it work offline?** Yes. Editing and exporting work without the internet, and so do captions, voices and background removal once downloaded.\n\n**Do I need an account?** No. Signing in is optional.\n\n**Is my footage private?** Yes. It stays on your device. The [privacy policy](https://concatapp.com/privacy) says what Concat goes online for.\n\n**Can I use it for YouTube, TikTok and client work?** Yes. The videos you make are yours.\n\n**Is it open source?** Yes, under the AGPL. You are welcome to read it, build it and improve it.\n\n## Build from source\n\nYou need Rust 1.93 or newer (see `rust-version` in `src/Cargo.toml`), the FFmpeg 7+ development libraries, cmake and a C++ compiler.\n\n- **macOS:** `brew install ffmpeg`\n- **Windows:** from [FFmpeg's Windows downloads](https://ffmpeg.org/download.html#build-windows), take BtbN's `win64-gpl-shared` build (the one CI uses), unpack it and point `FFMPEG_DIR` at it\n- **Linux:** use your distro's FFmpeg if it is version 7 or newer, otherwise use a BtbN `shared` build with `FFMPEG_DIR` like on Windows\n\nThen:\n\n```sh\ncd src\ncargo run -p concat          # the editor window\n```\n\nOther useful commands:\n\n```sh\ncargo build --profile app -p concat   # the shipping binary (fat LTO, stripped)\ncargo test                            # run the test suite\ncargo fmt --check && cargo clippy --all-targets -- -D warnings   # what CI checks\n```\n\nIf you change text the interface shows, run `python3 scripts/locales.py` from the repo root so the string inventory stays in sync. Full details live in [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## How to Contribute\n\n> [!IMPORTANT]\n> The best way to contribute is to [use Concat](https://github.com/jub0t/Concat/releases) and [tell us](https://github.com/jub0t/Concat/issues) what would make it even better.\n>\n> Ready to write code? [CONTRIBUTING.md](./CONTRIBUTING.md) covers setup, the layout of the tree, the checks to run, and how contributions are licensed. Driving Concat from a script, a service or an agent? [The developer docs](https://concatapp.com/docs) cover the Concat API over JSON-RPC; [docs/MCP.md](docs/MCP.md) connects an AI agent over MCP. [This Discussion](https://github.com/jub0t/Concat/discussions/3) is where the project was announced.\n> \n> Contributors can claim a `@Contributor` role in the Discord server: just ask.\n\n## Star History\n\n<a href=\"https://www.star-history.com/?repos=jub0t%2Fconcat&type=date&releases=&legend=bottom-right\">\n <img alt=\"Star History Chart\" src=\"https://api.star-history.com/chart?repos=jub0t/concat&type=date&legend=bottom-right\" />\n</a>\n\n## Contributors\n\n<a href=\"https://github.com/jub0t/Concat/graphs/contributors\">\n  <img alt=\"Contributors\" src=\"https://contrib.rocks/image?repo=jub0t/concat\">\n</a>\n\n## Licence\n\n- Concat is free software under [AGPL-3.0-or-later](LICENSE).\n- The code, without the Concat name and logo, is also free for closed-source products while you earn under US$100,000 a year, under the [Free Licence](LICENSE-FREE.md).\n- Above that there is a yearly [commercial licence](LICENSE-COMMERCIAL.md); [LICENSING.md](LICENSING.md) says which one fits you.\n\n## DMCA\n\nIf you believe something in this repository, its releases, or a package or model it distributes infringes your copyright, ema",
+    "strategic_keywords": [
+      "mcp",
+      "workflow",
+      "automation",
+      "protocol"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme"
+    ],
+    "score_breakdown": {
+      "heat": 17,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 8,
+      "relation": 10,
+      "risk_signal": 10,
+      "total": 94
+    },
+    "strategic_score": 94,
+    "capability_tags": [
+      "本地优先",
+      "跨平台视频剪辑",
+      "开源 CapCut 替代"
+    ],
+    "brief_zh": {
+      "summary": "一个免费、开源、local-first 的跨平台视频剪辑应用，定位为 CapCut 的替代方案。",
+      "audience": "希望在本机完成跨平台视频剪辑、避免依赖闭源云端编辑器的创作者和开发者",
+      "capabilities": "本地优先、跨平台视频剪辑、开源 CapCut 替代",
+      "risk": "功能完整度、编解码兼容性、性能和导出稳定性需按实际素材与设备单独验证。",
+      "verified_at": "2026-10-30",
+      "evidence_sources": [
+        "https://github.com/jub0t/Concat"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未导入真实项目或进行剪辑测试。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "firecrawl",
+    "name": "firecrawl",
+    "full_name": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "language": "TypeScript",
+    "total_stars": 228246,
+    "forks": 11919,
+    "stars_this_period": 912,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "typescript"
+    ],
+    "metadata": {
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 1325,
+      "created_at": "2024-04-15T21:02:29Z",
+      "pushed_at": "2027-01-01T16:36:40Z",
+      "homepage": "https://firecrawl.dev",
+      "default_branch": "main",
+      "forks": 11919,
+      "watchers": 548,
+      "archived": false,
+      "size_kb": 200380
+    },
+    "readme_content": "<h3 align=\"center\">\n  <a name=\"readme-top\"></a>\n  <img\n    src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\"\n    height=\"200\"\n  >\n</h3>\n\n<div align=\"center\">\n  <a href=\"https://github.com/firecrawl/firecrawl/blob/main/LICENSE\">\n    <img src=\"https://img.shields.io/github/license/firecrawl/firecrawl\" alt=\"License\">\n  </a>\n  <a href=\"https://pepy.tech/project/firecrawl-py\">\n    <img src=\"https://static.pepy.tech/badge/firecrawl-py\" alt=\"Downloads\">\n  </a>\n  <a href=\"https://GitHub.com/firecrawl/firecrawl/graphs/contributors\">\n    <img src=\"https://img.shields.io/github/contributors/firecrawl/firecrawl.svg\" alt=\"GitHub Contributors\">\n  </a>\n  <a href=\"https://firecrawl.dev\">\n    <img src=\"https://img.shields.io/badge/Visit-firecrawl.dev-orange\" alt=\"Visit firecrawl.dev\">\n  </a>\n</div>\n\n<div>\n  <p align=\"center\">\n    <a href=\"https://twitter.com/firecrawl\">\n      <img src=\"https://img.shields.io/badge/Follow%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white\" alt=\"Follow on X\" />\n    </a>\n    <a href=\"https://www.linkedin.com/company/104100957\">\n      <img src=\"https://img.shields.io/badge/Follow%20on%20LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white\" alt=\"Follow on LinkedIn\" />\n    </a>\n    <a href=\"https://discord.gg/firecrawl\">\n      <img src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Join our Discord\" />\n    </a>\n  </p>\n</div>\n\n---\n\n# **🔥 Firecrawl**\n\n**Knowledge infrastructure to make your agents smarter.**\n\nFirecrawl connects your agents to the web, and to [Alexandria](#alexandria), our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use.\n\nYou can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.\n\n- **[Firecrawl Local](#firecrawl-local).** One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost.\n- **[Firecrawl Cloud](#firecrawl-cloud).** Everything Local does, at scale, with nothing to run. Cloud adds search and [Alexandria](https://alexandria.firecrawl.dev).\n- **[Self-hosting](#self-hosting).** Deploy the full Firecrawl server from `apps/api` on your own infrastructure.\n\nTry it now, with no signup or API key:\n\n```bash\nnpx -y firecrawl-cli@latest scrape https://firecrawl.dev\n```\n\n_Pst. Hey, you, join our stargazers :)_\n\n<a href=\"https://github.com/firecrawl/firecrawl\">\n  <img src=\"https://img.shields.io/github/stars/firecrawl/firecrawl.svg?style=social&label=Star&maxAge=2592000\" alt=\"GitHub stars\">\n</a>\n\n---\n\n## Firecrawl Cloud\n\nFirecrawl Cloud runs everything Firecrawl Local does at scale, with no browser or machine of your own to look after. It also adds search, [Alexandria](#alexandria), Interact and Agent, all through a single API.\n\n- **Works on the real web.** Handles JavaScript-heavy pages and dynamic apps.\n- **Fast.** Built for real-time AI agents.\n- **From the source.** With [Alexandria](#alexandria), your agent calls data providers for company filings, court records, research papers and more.\n- **Clean Markdown or structured data.** Plus screenshots and more, so your AI agents spend fewer tokens.\n\n[Firecrawl Keyless](https://www.firecrawl.dev/blog/firecrawl-keyless-launch) works with no API key or signup across MCP, the CLI and the API, capped per IP address per day. A free account adds 1,000 credits a month. For an API key, sign up at [firecrawl.dev](https://firecrawl.dev) and try it in the [playground](https://firecrawl.dev/playground).\n\n### Search\n\nSearch the web and get full content from results.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nsearch_result = app.search(\"firecrawl\", limit=5)\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({apiKey: \"fc-YOUR_API_KEY\"});\n\napp.search(\"firecrawl\", { limit: 5 })\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/search' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"query\": \"firecrawl\",\n  \"limit\": 5\n}'\n```\n\n**CLI**\n```bash\nfirecrawl search \"firecrawl\" --limit 5\n```\n</details>\n\n```json\n[\n  {\n    \"url\": \"https://firecrawl.dev\",\n    \"title\": \"Firecrawl\",\n    \"markdown\": \"Turn websites into...\"\n  },\n  {\n    \"url\": \"https://docs.firecrawl.dev\",\n    \"title\": \"Firecrawl Docs\",\n    \"markdown\": \"# Getting Started...\"\n  }\n]\n```\n\n### Scrape\n\nGet clean Markdown, structured JSON, screenshots and more from any page.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.scrape('firecrawl.dev')\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({ apiKey: \"fc-YOUR_API_KEY\" });\n\napp.scrape('firecrawl.dev')\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"url\": \"firecrawl.dev\"\n}'\n```\n\n**CLI**\n```bash\nfirecrawl scrape https://firecrawl.dev\nfirecrawl https://firecrawl.dev --only-main-content\n```\n</details>\n\n```\n# Firecrawl\n\nFirecrawl helps AI agents search, scrape, and interact with the web.\n\n## Features\n- Search: Find information across the web\n- Scrape: Clean data from any page\n- Interact: Click, navigate, and operate pages\n- Agent: Autonomous data gathering\n```\n\n### Interact\n\nScrape a page, then interact with it using AI prompts or code.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.scrape(\"https://amazon.com\")\nscrape_id = result.metadata.scrape_id\n\napp.interact(scrape_id, prompt=\"Search for 'mechanical keyboard'\")\napp.interact(scrape_id, prompt=\"Click the first result\")\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({apiKey: \"fc-YOUR_API_KEY\"});\n\nconst result = await app.scrape(\"https://amazon.com\");\n\nawait app.interact(result.metadata.scrapeId, {\n  prompt: \"Search for 'mechanical keyboard'\"\n});\nawait app.interact(result.metadata.scrapeId, {\n  prompt: \"Click the first result\"\n});\n```\n\n**cURL**\n```bash\n# 1. Scrape the page\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\"url\": \"https://amazon.com\"}'\n\n# 2. Interact with the page (use scrapeId from step 1)\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape/SCRAPE_ID/interact' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\"prompt\": \"Search for mechanical keyboard\"}'\n```\n\n**CLI**\n```bash\nfirecrawl scrape https://amazon.com\nfirecrawl interact exec --prompt \"Search for 'mechanical keyboard'\"\nfirecrawl interact exec --prompt \"Click the first result\"\n```\n</details>\n\n```json\n{\n  \"success\": true,\n  \"output\": \"Keyboard available at $100\",\n  \"liveViewUrl\": \"https://liveview.firecrawl.dev/...\"\n}\n```\n\n### Agent\n\nDescribe what you need, and our AI agent searches, navigates and retrieves it with no URLs required.\n\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/agent' \\\n  -H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"Find the pricing plans for Notion\"\n  }'\n```\n\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"result\": \"Notion offers the following pricing plans:\\n\\n1. Free - $0/month...\\n2. Plus - $10/seat/month...\\n3. Business - $18/seat/month...\",\n    \"sources\": [\"https://www.notion.so/pricing\"]\n  }\n}\n```\n\nPass a schema to get structured data back.\n\n```python\nfrom firecrawl import Firecrawl\nfrom pydantic import BaseModel, Field\nfrom typing import List, Optional\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nclass Founder(BaseModel):\n    name: str = Field(description=\"Full name of the founder\")\n    role: Optional[str] = Field(None, description=\"Role or position\")\n\nclass FoundersSchema(BaseModel):\n    founders: List[Founder] = Field(description=\"List of founders\")\n\nresult = app.agent(\n    prompt=\"Find the founders of Firecrawl\",\n    schema=FoundersSchema\n)\n\nprint(result.data)\n```\n\nThe [Agent documentation](https://docs.firecrawl.dev/features/agent) covers starting URLs, effort levels and the `spark-2` model.\n\n### Crawl\n\nCrawl an entire website and get content from all pages.\n\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/crawl' \\\n  -H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"url\": \"https://docs.firecrawl.dev\",\n    \"limit\": 100,\n    \"scrapeOptions\": {\n      \"formats\": [\"markdown\"]\n    }\n  }'\n```\n\nIt returns a job ID, and the [SDKs](#sdks) poll it for you until the crawl finishes.\n\n```json\n{\n  \"success\": true,\n  \"id\": \"123-456-789\",\n  \"url\": \"https://api.firecrawl.dev/v2/crawl/123-456-789\"\n}\n```\n\n### Map\n\nDiscover all URLs on a website instantly.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.map(\"https://firecrawl.dev\", search=\"pricing\")\n# Returns URLs ordered by relevance to \"pricing\"\n```\n\n### Batch Scrape\n\nScrape many URLs at once.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\njob = app.batch_scrape([\n    \"https://firecrawl.dev\",\n    \"https://docs.firecrawl.dev\",\n    \"https://firecrawl.dev/pricing\"\n], formats=[\"markdown\"])\n\nfor doc in job.data:\n    print(doc.metadata.source_url)\n```\n\n### Alexandria\n\n[Firecrawl Alexandria](https://alexandria.firecrawl.dev) is a library of data providers your agents can call. Available on Firecrawl Cloud. The best answer usually lives at the source, like a company's filings, a court's opinion, a research paper or a flight's live status. So your agent goes to the source instead of a page about it, and every answer shows where it came from. Data providers get paid when agents use their data. It all runs on the Firecrawl account, key and credits you already have. Already using the Firecrawl plugin or MCP? You already have Alexandria.\n\nYour agent discovers a data tool, checks its inputs and price, then runs it. Discovery is free, and running a tool uses the credits listed on it. Install it in your AI agent from [alexandria.firecrawl.dev](https://alexandria.firecrawl.dev), or see the [Alexandria documentation](https://docs.firecrawl.dev/features/alexandria) for CLI, MCP, SDK and API usage. Firecrawl Local can use it once you sign in with `firecrawl-local login`.\n\n### Connect your AI agent\n\nThe Firecrawl CLI gives your AI agent every Cloud tool with one command. It works with [Claude Code](https://claude.ai/code), [Antigravity](https://antigravity.google), [OpenCode](https://opencode.ai) and more, so restart your agent after installing.\n\n```bash\nnpx -y firecrawl-cli@latest init --all --browser\n```\n\nAny MCP client can connect with this config.\n\n```json\n{\n  \"mcpServers\": {\n    \"firecrawl-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firecrawl-mcp\"],\n      \"env\": {\n        \"FIRECRAWL_API_KEY\": \"fc-YOUR_API_KEY\"\n      }\n    }\n  }\n}\n```\n\nAn AI agent can sign up its user and get an API key by fetching the onboarding skill.\n\n```bash\ncurl -s https://firecrawl.dev/agent-onboarding/SKILL.md\n```\n\nSee the [Skill and CLI documentation](https://docs.firecrawl.dev/sdks/cli) for every command, and [firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) for MCP.\n\n### SDKs\n\nThe SDKs cover every Firecrawl feature and poll async jobs for you. They work with Firecrawl Cloud, and with Firecrawl Local once you set the API URL to `http://localhost:3002`.\n\n#### Python\n\n```bash\npip i",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "mcp",
+      "llm"
+    ],
+    "relationship_label": "Workspace 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme"
+    ],
+    "score_breakdown": {
+      "heat": 20,
+      "relevance": 20,
+      "novelty": 11,
+      "productize": 14,
+      "adoption": 8,
+      "relation": 10,
+      "risk_signal": 10,
+      "total": 93
+    },
+    "strategic_score": 93,
+    "capability_tags": [
+      "网页搜索",
+      "批量抓取",
+      "交互式采集"
+    ],
+    "brief_zh": {
+      "summary": "一个把搜索、网页抓取和页面交互封装成统一 API 的数据基础设施，方便 Agent 在大规模 Web 上取数。",
+      "audience": "需要为 RAG、研究 Agent 或自动化流程稳定抓取网页数据的团队",
+      "capabilities": "网页搜索、批量抓取、交互式采集、HTML 转 Markdown、Agent 数据入口",
+      "risk": "AGPL 许可和网页抓取的合规边界需要提前评估，真实成本也取决于目标站点复杂度"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "kajisho5",
+    "name": "ffmpeg-skill",
+    "full_name": "kajisho5/ffmpeg-skill",
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
+    "language": "Rust",
+    "total_stars": 20080,
+    "forks": 1624,
+    "stars_this_period": 429,
+    "source_slice": "rust",
+    "source_slices": [
+      "rust"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 19,
+      "created_at": "2026-09-03T14:33:38Z",
+      "pushed_at": "2027-01-01T21:23:34Z",
+      "homepage": "https://kajisho5.github.io/ffmpeg-skill/",
+      "default_branch": "main",
+      "forks": 1624,
+      "watchers": 34,
+      "archived": false,
+      "size_kb": 153153
+    },
+    "readme_content": "<p align=\"center\">\n  <a href=\"https://kajisho5.github.io/ffmpeg-skill/\"><img src=\"brand/hero.webp\" width=\"960\" alt=\"ffmpeg-skill 5. Say what should change. Video editing for AI agents. A harbour at night, and on the wet stone a 5 made of 120 sheets of clear glass, one behind the other, the way a video is a stack of frames. A green laser runs through all of them.\"></a>\n</p>\n\n<h1 align=\"center\">Video editing for your AI agent</h1>\n\n<p align=\"center\">\n  You say what should change. One command makes it, in one encode, and checks the file it wrote.<br>\n  <sub>Built-in editing runs locally with FFmpeg · no account or API key required</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\"><img src=\"https://img.shields.io/npm/v/ffmpeg-skill?color=07111C&labelColor=07111C&label=npm\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/ffmpeg-skill\"><img src=\"https://img.shields.io/npm/dm/ffmpeg-skill?color=07111C&labelColor=07111C\" alt=\"npm downloads per month\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-07111C?labelColor=07111C\" alt=\"MIT license\"></a>\n  <a href=\"https://github.com/sponsors/kajisho5\"><img src=\"https://img.shields.io/badge/sponsor-%E2%99%A5-07111C?labelColor=07111C&logo=githubsponsors&logoColor=2CE683\" alt=\"Sponsor\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/211415\"><img src=\"https://trendshift.io/api/badge/repositories/211415\" alt=\"kajisho5/ffmpeg-skill on Trendshift: GitHub Trending, repository of the day\" width=\"200\" height=\"44\"></a>\n  &nbsp;\n  <a href=\"https://www.star-history.com/kajisho5/ffmpeg-skill\"><img src=\"https://api.star-history.com/badge?repo=kajisho5/ffmpeg-skill&type=rank\" alt=\"Star History: global rank among GitHub repositories\" height=\"44\"></a>\n</p>\n\n<p align=\"center\"><b>English</b> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.zh-CN.md\">简体中文</a> · <a href=\"README.ko.md\">한국어</a> · <a href=\"README.pt-BR.md\">Português</a></p>\n\nUse Node.js 18 or later for `npx`. The standalone program needs no Node.js for basic edits.\n**Before opening untrusted media**, even with `ffprobe`, [isolate the job](SECURITY.md#untrusted-uploads).\nYour own recordings need no isolation. The skill does not start a sandbox. Review the [privacy notes](PRIVACY.md) before using\nexternal workers, renderer projects or a hosted agent.\n\n```bash\nnpx ffmpeg-skill setup\n```\n\nIt puts the skill where the agents on your machine look for it (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot,\nOpenCode, Muse Code), and gets FFmpeg when it is missing. Then ask your agent for what you want. Another agent that\nreads skills: `npx ffmpeg-skill setup --dir ITS_FOLDER_OF_SKILLS`.\n\nTo caption what is said, and to take the ums out, it needs something to listen with. Once, choose one:\n\n- **Whisper small**, which runs on your machine, without Python: `npx ffmpeg-skill setup speech` (250 MB)\n- **any listener you like**, whisper.cpp, faster-whisper or Parakeet for one: [one setting](docs/listeners.md)\n\nEverything else works without it.\n\n**A new version:** `ffmpeg-skill update`, or ask your agent to do it. The program and its instructions change together or not at\nall, `update --rollback` goes back, and `update --auto on` lets it do so by itself, about once a day, when ffmpeg-skill is used. That is off until you turn\nit on, and it never happens in CI or where `FFMPEG_SKILL_ROOTS` limits the folders.\n\n<details>\n<summary>For an app without a shell: the same as an MCP server</summary>\n\n```json\n{\"mcpServers\": {\"ffmpeg-skill\": {\n  \"command\": \"npx\", \"args\": [\"-y\", \"ffmpeg-skill\", \"mcp\"],\n  \"env\": {\"FFMPEG_SKILL_ROOTS\": \"/Users/me/Movies\"}}}}\n```\n\nFour tools (`edit`, `make_short`, `look`, `tool`), under 1,000 tokens for the whole list. `FFMPEG_SKILL_ROOTS` names the\nfolders it may read and write; leave it out to allow all.\n\n</details>\n\n## New in 5.6\n\n[Cut between two speakers](docs/interview.md) using approved screen positions and a turn list\nor a saved diarization result. Preview the switches before rendering. Use `--caption-clock source`\nfor a subtitle file timed to several original clips. The [command lookup](docs/legacy-commands.md)\nshows which older workflows still need their original tools.\n\nChoose the opening from one take and the answer from another. Compare repeated lines in the transcript,\ntime a title to a word and check every join in the finished video. The [local takes workflow](docs/takes.md)\nbrings the editing steps of video-use into the Rust program.\n\n**My 19 separate skills are in this one now.** I used to publish subtitles, colour, sound, transcription, thumbnails, delivery checks\nand the rest as a repository each. [Many of their operations are built in here](docs/changes-5.6.md#the-19-skills), so one installation covers\ncamera matching, audio reference matching, subtitle layout, OTIO exchange and more. [Which command became which, and what still needs its own skill](docs/legacy-commands.md).\nRun `ffmpeg-skill contract --json` to see what is available. External models and renderers are optional.\n\n## You say it, it is done\n\nLeft of the green line is what you have. Right of it is what you get.\n\n<table>\n<tr><td width=\"50%\"><img src=\"brand/example-1.jpg\" alt=\"\"><br><b>“Cut the pauses, make it vertical, add captions.”</b></td><td width=\"50%\"><img src=\"brand/example-2.jpg\" alt=\"\"><br><b>“Put her in front of the harbour.”</b></td></tr>\n<tr><td width=\"50%\"><img src=\"brand/example-3.jpg\" alt=\"\"><br><b>“It looks grey. Give it some colour.”</b></td><td width=\"50%\"><img src=\"brand/example-4.jpg\" alt=\"\"><br><b>“Make one film of these, and call it The boat.”</b></td></tr>\n</table>\n\nFor the first one your agent makes one call:\n\n```bash\nffmpeg-skill make short talk.mp4 --title \"Say what should change\"\n```\n\nand reads the answer:\n\n```\ntalk_short.mp4\n1080x1920, 5.6 s, all 7 checks passed\ntook out 7.4 of 13.0 s: 5 ums and the pauses\nface in the frame in 28 of 28 looks\n2 captions from whisper small\ntitle over the first seconds\nloudness -14.1 LUFS\nbefore and after: talk_short.png\n```\n\n<p><img src=\"brand/short.png\" alt=\"The picture written beside the clip. Before: a wide shot, 1280×720, 13.0 s, with the part that was kept outlined in yellow. After: two upright moments, 1080×1920, 5.6 s, with the word being said in yellow. Under them a bar of what was kept and what was taken out.\"></p>\n\nIt listened for where nobody talks, kept the speaker in an upright frame, wrote each word as it is said, set the\nloudness the apps play at, and then measured the file. That picture is written beside every clip, so you see at a\nglance what was done.\n\n## Three commands\n\n### `edit`: say what should be different\n\nAny number of wishes in one call, in any order. The picture is encoded once, however many there are.\n\n```bash\nffmpeg-skill edit talk.mp4 -o out.mp4 --from 0:15 --to 0:25 \\\n  --frame 9:16 --captions auto --logo logo.png --lufs -14\n```\n\n| You want | You add |\n|---|---|\n| a part of it, or without a part | `--from 0:10 --to 0:40` · `--last 5` · `--only 0:05-0:09,1:00-1:04` · `--cut 12-15` |\n| several clips in one | `edit a.mp4 b.mp4@5-12 -o out.mp4`, each melting into the next with `--crossfade 1` |\n| another shape, following a face (of several, the one that fills most of the picture) | `--frame 9:16` · `1:1` · `4:5`, or all of it with `--bars` or `--fit blur`; not a face but this: `--focus left` · `350,360`; from 4 s on something else: `--bars --focus right@4` · `all@4-6` |\n| it ready for a place | `--for tiktok` · `reels` · `shorts` · `x` · `linkedin` · `youtube` |\n| words on it | `--captions subs.srt` · `--captions auto` · `--title \"...\"` · `--text \"ANNA@1-4\"` · `--text-vertical` · `--logo logo.png --logo-size 10%` |\n| somebody out of a green screen | `--behind harbour.mp4`, or a photo |\n| other sound | `--lufs -14` · `--clean` (hum and noise out) · `--music song.mp3` · `--audio new.wav` · `--gain 6` · `--sound-delay 0.2` · `--mute` |\n| no pauses, no ums, another speed, fades | `--no-pauses` · `--no-ums` · `--trim` (silence at the ends) · `--speed 2` · `--fade 1` |\n| other light | `--brightness +10%` · `--contrast +10%` · `--saturation -20%` · `--grayscale` |\n| chapters and tags | `--chapters \"0:00 Intro, 0:20 Talk\"` · `--tag artist=Anna` · `--no-tags` |\n| a small file | `--max-mb 10` · `--smaller` · `--size 720p` |\n| something that is not a video | `-o clip.gif` · `-o sound.mp3` · `-o frame.jpg --at 4` · `-o talk.srt` (what is said) |\n\n`ffmpeg-skill edit --help` has all of them.\n\nTo find something in a long video, `ffmpeg-skill look talk.mp4 --strip` puts all of it into one picture and names the moments at\nwhich something changes. `look talk.mp4 --lines talk.srt` shows what is seen while each line is said, with the words under it.\n\nTo finish the captions in another editor, `ffmpeg-skill caption talk.mp4 --srt talk.srt --captions-only` writes them alone, on\nnothing (`.mov`, `.webm`) or on a green screen (`--captions-only green`). If you have the script that was read out, `caption\ntalk.mp4 --script talk.txt` spells them as it does and times them by the voice. Where one of the two\nsays \"not\" and the other does not, the captions follow the voice and the place is named. `--spoken-only` leaves out every word of the script that nobody said. `--write-words words.json` keeps the whole comparison, word by word.\n\nFor a song, `ffmpeg-skill caption song.mp4 --lyrics words.txt --karaoke` lights up its words **letter by letter as they are sung**\n(English word by word). The voice is taken out of the music for it, on your machine; `--animate beat` lets the letters swell with the music, and lines that\nmay be at a wrong time are named. `ffmpeg-skill setup lyrics` fetches the models once (445 MB). [How exact it is](docs/lyrics.md).\n\nBefore a video goes out, `ffmpeg-skill redact talk.mp4 --faces` covers every face and follows it, and writes a picture of what\nwas hidden to look over. `--list-faces` shows them with numbers, `--except 2` leaves that one. `--words \"Ann Example, 090\"`\nputs a beep over these words, and `--captions talk.srt` writes the subtitles again without them. A face from behind, in\nprofile or half covered, and a word the speech model hears as another one, can be missed: look and listen before you publish.\n\n### `make short`: a talk becomes a clip\n\nToo long for the place? It writes nothing, lists the sentences by number, and your agent picks the ones worth keeping:\n\n```\n$ ffmpeg-skill make short talk.mp4 --max-seconds 8\n1 (1.7 s) Hey, hello there.\n2 (1.6 s) Well, good morning.\n3 (1.5 s) Hope you're having a good day.\n4 (3.2 s) Artificial intelligence is changing how we work with video.\n5 (2.7 s) Today, we'll look at three practical examples.\n6 (5.4 s) The first thing that matters is looking closely at your footage.\nwithout its pauses this is 20.7 s and may be 8 s: name the sentences to keep\nffmpeg-skill make short talk.mp4 --keep NUMBERS\n```\n\nCaptions come from what is said, in the language it is said in. That needs a speech model on your machine, once:\n`ffmpeg-skill setup speech` (250 MB). Without one you still get the clip, and are told what is missing.\nWould you rather have whisper.cpp, faster-whisper or Parakeet listen? [One setting](docs/listeners.md) plugs any of them in.\n\n### `review`: do it by hand, or have the last word\n\n```bash\nffmpeg-skill review talk.mp4\n```\n\n<p><img src=\"brand/review.jpg\" alt=\"The editor in the browser: the words on the left with one struck out, the upright picture with its caption in the middle, captions, title, pauses, framing and loudness on the right, and the timeline below with the kept stretches outlined in yellow.\"></p>\n\nIt opens in your browser. Strike a word and the picture is cut there; type a title, drag the frame, pick a colour, and\nsee it at once. **Make it** writes the file with no agent and no tokens. For a review copy, add `--page --json` to `make short`.\nCheck `page_media.embedded` before sharing. When true, the HTML includes a preview of the **entire\nsource**, including remov",
+    "manifest_file": "Cargo.toml",
+    "manifest_content": "[package]\nname = \"ffmpeg-skill-rs\"\nversion = \"5.13.0\"\nedition = \"2024\"\ndescription = \"Local video editing, transcript-led cuts and production workflows in Rust with FFmpeg\"\nlicense = \"MIT\"\npublish = false\n\n[lib]\nname = \"ffskill\"\npath = \"src/lib.rs\"\n\n[[bin]]\nname = \"ffmpeg-skill\"\npath = \"src/main.rs\"\n\n[dependencies]\nediting = { path = \"crates/editing\" }\nsenses = { path = \"crates/senses\" }\nminiz_oxide = \"0.9\"\ntiny-skia = \"0.12\"\nserde = { version = \"1\", features = [\"derive\"] }\nserde_json = { version = \"1\", features = [\"preserve_order\"] }\nsha2 = \"0.10.9\"\nunicode-normalization = \"0.1\"\nunicode-segmentation = \"1.14\"\ncaseless = \"0.2.2\"\nunicode-general-category = \"1.1.0\"\npinyin = { version = \"0.11.0\", default-features = false, features = [\"plain\"] }\n\n# musl's own memory asks the system for every large block anew, a fifth of the time listening takes\n[target.'cfg(target_env = \"musl\")'.dependencies]\nmimalloc = { version = \"0.1.52\", default-features = false }\n\n[workspace]\nmembers = [\"crates/editing\", \"crates/in-page\", \"crates/senses\"]\ndefault-members = [\".\", \"crates/editing\", \"crates/senses\"]\n\n# the models and the letters are slow without it, and seldom compiled\n[profile.dev.package.\"*\"]\nopt-level = 3\n\n[profile.dev.package.senses]\nopt-level = 3\n\n[profile.dev]\nopt-level = 1\ndebug = \"line-tables-only\"\n\n[profile.release]\nstrip = true\n\n# what is released: longer to build, smaller and quicker\n[profile.dist]\ninherits = \"release\"\nlto = \"fat\"\ncodegen-units = 1\n\n# what a browser loads with the review page: small first\n[profile.in-page]\ninherits = \"release\"\nopt-level = \"s\"\nlto = true\ncodegen-units = 1\npanic = \"abort\"\n",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "memory",
+      "mcp",
+      "skill",
+      "workspace",
+      "workflow",
+      "protocol"
+    ],
+    "relationship_label": "Memory 组件",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "Cargo.toml"
+    ],
+    "score_breakdown": {
+      "heat": 18,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 6,
+      "total": 93
+    },
+    "strategic_score": 93,
+    "capability_tags": [
+      "本地视频剪辑",
+      "字幕",
+      "输出检查"
+    ],
+    "brief_zh": {
+      "summary": "为 AI 编程助手提供本地 FFmpeg 视频编辑技能，可根据指令执行剪辑并检查输出文件。",
+      "audience": "使用 AI 助手编辑视频的创作者",
+      "capabilities": "本地视频剪辑、字幕、输出检查",
+      "risk": "处理不可信媒体前需隔离任务，项目本身不会启动沙箱。",
+      "verified_at": "2027-01-02",
+      "evidence_sources": [
+        "https://github.com/kajisho5/ffmpeg-skill"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "huggingface",
+    "name": "speech-to-speech",
+    "full_name": "huggingface/speech-to-speech",
+    "url": "https://github.com/huggingface/speech-to-speech",
+    "description": "Build voice agents with open-source models",
+    "language": "Python",
+    "total_stars": 14700,
+    "forks": 1805,
+    "stars_this_period": 225,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "python"
+    ],
+    "metadata": {
+      "topics": [
+        "ai",
+        "assistant",
+        "language-model",
+        "machine-learning",
+        "python",
+        "speech",
+        "speech-synthesis",
+        "speech-to-text",
+        "speech-translation"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 132,
+      "created_at": "2024-08-07T15:32:09Z",
+      "pushed_at": "2026-12-26T22:36:05Z",
+      "homepage": "",
+      "default_branch": "main",
+      "forks": 1805,
+      "watchers": 70,
+      "archived": false,
+      "size_kb": 9749
+    },
+    "readme_content": "<div align=\"center\">\n  <div>&nbsp;</div>\n  <img src=\"https://raw.githubusercontent.com/huggingface/speech-to-speech/main/logo.png\" width=\"600\"/>\n\n# Speech To Speech: Build voice agents with open-source models\n\n<p>\n  <a href=\"https://trendshift.io/repositories/20645\"><img src=\"https://img.shields.io/badge/GitHub%20Trending-%231%20Repository%20of%20the%20Day-7B2CBF?logo=github&amp;logoColor=white&amp;style=for-the-badge\" alt=\"GitHub Trending: #1 Repository of the Day\"></a>\n</p>\n\n[![PyPI](https://img.shields.io/pypi/v/speech-to-speech)](https://pypi.org/project/speech-to-speech/)\n[![Python](https://img.shields.io/pypi/pyversions/speech-to-speech)](https://pypi.org/project/speech-to-speech/)\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](./LICENSE)\n\n</div>\n\nA low-latency voice agent built from open models that **runs entirely on your computer**. One command starts a conversation: no API key, no cloud service.\n\nThe default pipeline is **Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3-TTS**, and every stage is swappable. The server speaks the **OpenAI Realtime protocol** over WebSocket and WebRTC, so apps built for OpenAI's Realtime API can point at your own machine instead.\n\nThis pipeline runs in production as the conversation backend for thousands of [Reachy Mini](https://huggingface.co/blog/reachy-mini) robots.\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/assets/endpoint-swap-dark.gif\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"./docs/assets/endpoint-swap-light.gif\">\n    <img src=\"./docs/assets/endpoint-swap-light.gif\" alt=\"Switching an OpenAI Realtime client endpoint from hosted OpenAI to a self-hosted speech-to-speech server\" width=\"640\">\n  </picture>\n</p>\n\n## Quickstart\n\nUse CPython 3.11–3.14 (3.11 recommended):\n\n```bash\npython3 -m venv .venv\nsource .venv/bin/activate\npip install speech-to-speech\nspeech-to-speech local\n```\n\nThen talk: speak, pause, and the assistant answers through your speakers. Stop with `Ctrl+C`. The first run downloads the models, so give it a few minutes. On speakers, add `--echo-cancellation` so the assistant does not hear itself and you can still interrupt it by voice; headphones don't need it. See [echo cancellation](docs/echo-cancellation.md) for requirements and limits.\n\nBy default, `local` and `talk` show final user transcripts and streaming assistant\nreplies once, hiding backend transcript copies, routine logs, tool details, and protocol\nevents. User messages are yellow and assistant replies are green in a color-capable\nterminal. Startup shows `Loading models…`, followed by `Ready — start speaking.` once\nthe audio devices are running and the session is configured. Routine model-loading\noutput is hidden; startup failures show their diagnostics. Runtime warnings and errors\nremain visible.\n\nFor diagnostic output, add `--verbose`:\n\n```bash\nspeech-to-speech local --verbose\n```\n\nUse `--verbose --log_level debug` for more detailed local logs. Raw event output\n(`local --local_audio_print_json` or `talk --print-json`) also enables diagnostic output.\n\nOn Ubuntu, first install the audio libraries with `sudo apt-get install libportaudio2 libsndfile1`. The default Linux Qwen3-TTS wheel targets CUDA 12.8 and Ubuntu 24.04; see the [CUDA note](#cuda-note-for-qwen3-tts) for other systems. On Windows, activate the environment with `.venv\\Scripts\\Activate.ps1`.\n\nThe default installation has the following CI coverage:\n\n| Platform | Supported CPython versions | Checks |\n|---|---|---|\n| Linux | 3.11, 3.12, 3.13, 3.14 | Full test suite and installed package smoke test |\n| Apple Silicon macOS | 3.11, 3.12, 3.13, 3.14 | Installed package smoke test |\n\nOptional model backends can have narrower Python requirements. Windows is not\ncovered by this compatibility matrix. Python 3.10 is no longer supported following\nits end of life on October 1, 2026.\n\nKokoro is optional on every platform. On macOS, its Misaki dependency requires\nPython <3.13, so use Python 3.11 or 3.12 with `speech-to-speech[kokoro]`.\nThe default Qwen3-TTS backend does not require Misaki. Python 3.15 is not yet\nsupported on any platform: ONNX Runtime lacks CPython 3.15 wheels, and the pinned macOS PyTorch\nrelease also lacks them. Newer Python versions will be added after the default\ndependencies and CI checks pass; the package's `requires-python` lower bound does\nnot promise compatibility with future Python releases.\n\nThe command picks local models for your platform:\n\n| Platform | LLM | Plan for |\n|---|---|---|\n| Apple Silicon Mac | [Qwen3.5-4B 4-bit](https://huggingface.co/mlx-community/Qwen3.5-4B-4bit) via MLX LM | 16 GB of unified memory |\n| Linux / Windows with NVIDIA | [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) via Transformers | 24 GB of VRAM |\n| Other machines | Qwen3.5-4B via Transformers on CPU | Slow replies |\n\nSpeech recognition and synthesis run locally too. After the first run, everything works [offline](#offline-operation). To use another model, a llama.cpp server, or a hosted provider, see [LLM backends](#llm-backends).\n\n### Connect your own app\n\n`local` runs a server and a microphone client in one process. To run only the server:\n\n```bash\nspeech-to-speech serve\n```\n\nIt listens at `ws://127.0.0.1:8765/v1/realtime`. Connect with:\n\n- the packaged audio client: `speech-to-speech talk --url ws://127.0.0.1:8765/v1/realtime`\n- the [browser demo](./demo/README.md#quick-start-local)\n- the optional [Open WebUI local example](./demo/openwebui/README.md), for saved text/voice chat with typed context updates during a call\n- any client using the core OpenAI Realtime events; the OpenAI Agents SDK is tested over both transports (see [Realtime API](#realtime-api))\n- [LiveKit Agents](./demo/livekit/README.md), as the agent's realtime model\n\n## Index\n\n* [How it works](#how-it-works)\n* [Quickstart](#quickstart)\n* [Installation](#installation)\n* [YAML configuration API](./docs/configuration.md)\n* [Offline operation](#offline-operation)\n* [Supported components](#supported-components)\n* [Commands](#commands)\n* [Realtime API](#realtime-api)\n* [LLM backends](#llm-backends)\n* [Multi-language support](#multi-language-support)\n* [OmniVoice](#omnivoice)\n* [Irodori-TTS](#irodori-tts)\n* [Pocket TTS](#pocket-tts)\n* [Phonon TTS](#phonon-tts)\n* [CLI reference](#cli-reference)\n* [Contributing](#contributing)\n* [Star history](#star-history)\n* [Citations](#citations)\n\n## How it works\n\nThe pipeline is a cascade of four components, each running in its own thread and connected by queues:\n\n1. **Voice Activity Detection (VAD)**: [Silero VAD](https://github.com/snakers4/silero-vad) detects speech boundaries and turn-taking.\n2. **Speech to Text (STT)**: transcribes the user's turn, with optional live partial transcripts.\n3. **Language Model (LLM)**: generates the response, streaming text and tool calls.\n4. **Text to Speech (TTS)**: synthesizes audio and streams it back to the client.\n\nEvery stage has multiple interchangeable backends, selected via CLI flags. The code is designed for easy modification, with a focus on models available through Transformers and the Hugging Face Hub.\n\nOptional speech-to-viseme extraction adds timed mouth shapes for avatar and robot\nclients after TTS. Enable it with `--enable_visemes`; see the\n[viseme guide](src/speech_to_speech/STV/README.md) for client events and timing.\n\n## Installation\n\n`pip install speech-to-speech` (see the [Quickstart](#quickstart)) includes everything the default pipeline needs:\n\n- Silero VAD and Parakeet TDT for listening\n- Qwen3.5-4B for replies: MLX LM on macOS, Transformers elsewhere\n- Qwen3-TTS for speech: `mlx-audio` on Apple Silicon, GGML elsewhere\n- the local audio client and the Realtime server\n\nPlatform-specific dependencies are resolved automatically.\n\nSee the [configuration guide](./docs/configuration.md) for reusable blocks,\nnamed pipelines, environment references, and explicit Python startup.\nThe [Mac example](./example_configs/mac.yaml) runs fully locally on Apple Silicon.\nFrom a repository checkout, run its audio client and server together, or start\nonly the server:\n\n```bash\nspeech-to-speech local -f example_configs/mac.yaml\nspeech-to-speech serve -f example_configs/mac.yaml --name mac\n```\n\n`local` runs one selected pipeline with the packaged loopback audio client.\n`talk -f example_configs/mac.yaml` uses only the file's client settings.\nConfigured server startup currently supports one named definition per invocation; its\n`num_pipelines` controls the number of isolated instances.\nExisting Python interfaces, CLI commands, and flat JSON configuration remain available.\n\n### CUDA Note for Qwen3-TTS\n\nOn Linux, the Qwen3-TTS GGML backend comes from `faster-qwen3-tts[ggml]`. Its default `qwentts-cpp-python` wheel on PyPI targets CUDA 12.8 and `manylinux_2_39` (for example, Ubuntu 24.04). If your CUDA runtime or glibc is older, install the matching wheel from the Hugging Face wheelhouse before installing `speech-to-speech`:\n\n```bash\n# CUDA 13.x\npip install \"qwentts-cpp-python==0.3.1+cu130\" \\\n  -f https://huggingface.co/datasets/andito/qwentts-cpp-python-wheels/tree/main/whl/cu130\n\n# CUDA 12.4\npip install \"qwentts-cpp-python==0.3.1+cu124\" \\\n  -f https://huggingface.co/datasets/andito/qwentts-cpp-python-wheels/tree/main/whl/cu124\n\n# CPU-only fallback\npip install \"qwentts-cpp-python==0.3.1+cpu\" \\\n  -f https://huggingface.co/datasets/andito/qwentts-cpp-python-wheels/tree/main/whl/cpu\n\npip install speech-to-speech\n```\n\nOn **DGX Spark (Linux ARM64, CUDA 13)**, the default CUDA 12 wheel can fail with `libcudart.so.12` missing. From the repository root, sync dependencies, then install the CUDA 13 ARM64 wheel and launch with `--no-sync` as shown below. Plain `uv run` or `uv sync` can replace this wheel; reinstall it after syncing.\n\n```bash\nuv sync\nuv pip install --python .venv/bin/python --no-deps \\\n  \"https://huggingface.co/datasets/andito/qwentts-cpp-python-wheels/resolve/main/whl/cu130/qwentts_cpp_python-0.5.0%2Bcu130-py3-none-manylinux_2_39_aarch64.whl\"\nuv run --no-sync speech-to-speech serve\n```\n\nTo use the previous CUDA-graphs implementation instead of GGML, pass `--qwen3_tts_backend torch`.\n\n### Optional Components\n\nOptional components are installed with pip extras:\n\n```bash\npip install \"speech-to-speech[kokoro]\"          # Kokoro-82M TTS (macOS: Python 3.11–3.12)\npip install \"speech-to-speech[kitten]\"          # KittenTTS\npip install \"speech-to-speech[pocket]\"          # Pocket TTS\npip install \"speech-to-speech[phonon]\"          # Phonon TTS (checkpoint supplied separately)\npip install \"speech-to-speech[chattts]\"         # ChatTTS\npip install \"speech-to-speech[omnivoice]\"       # OmniVoice TTS (CUDA, Intel XPU, or Apple Silicon)\npip install \"speech-to-speech[faster-whisper]\"  # Faster Whisper STT\npip install \"speech-to-speech[whisper-mlx]\"     # Lightning Whisper MLX STT on macOS\npip install \"speech-to-speech[paraformer]\"      # Paraformer STT through FunASR\npip install \"speech-to-speech[fireredvad]\"      # FireRed streaming VAD\npip install \"speech-to-speech[nemo]\"            # Parakeet Unified, Nemotron, and Orukeet STT through NeMo\npip install \"speech-to-speech[mlx-lm]\"          # mlx-vlm support for vision models on macOS\n```\n\nDeprecated implementations, including MeloTTS, live in [`archive/`](./archive) and are no longer wired into the CLI.\n\n**Note on DeepFilterNet:** DeepFilterNet, used for optional audio enhancement in VAD, requires `numpy<2` and conflicts with Pocket TTS, which requires `numpy>=2`. Install it manually only in environments where you are not using Pocket TTS.\n\n### From Source\n\nTo work on the code, install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:\n\n```bash\ngit clone https://github.com/huggingface/speech-to-speech.git\ncd speech-to-speech\nuv sync --python 3.11\nsource .venv/bin/activate\n```\n\nThis installs the package in editable mode. With the environment activated, use the same `speech-to",
+    "manifest_file": "pyproject.toml",
+    "manifest_content": "[build-system]\nrequires = [\"setuptools>=77.0.3\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"speech-to-speech\"\nversion = \"1.1.0\"\ndescription = \"Low-latency speech-to-speech pipeline\"\nreadme = \"README.md\"\nrequires-python = \">=3.11\"\nlicense = \"Apache-2.0\"\nlicense-files = [\"LICENSE\"]\nauthors = [\n    { name = \"Hugging Face\" },\n]\nkeywords = [\"speech-to-speech\", \"voice-agents\", \"speech-recognition\", \"text-to-speech\", \"openai\"]\nclassifiers = [\n    \"Development Status :: 5 - Production/Stable\",\n    \"Intended Audience :: Developers\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n    \"Topic :: Multimedia :: Sound/Audio :: Speech\",\n    \"Topic :: Scientific/Engineering :: Artificial Intelligence\",\n]\ndependencies = [\n    \"anyio>=4.0,<5\",\n    \"certifi>=2026.10.19\",\n    \"fastapi>=0.115.0\",\n    \"huggingface-hub>=0.34.0\",\n    \"httpx2>=2.12.0\",\n    \"jsonschema>=4.0\",\n    \"nltk==3.10.4\",\n    \"numpy>=1.26.0,<2.4.4; platform_system == 'Darwin'\",\n    \"numpy>=1.26.0; platform_system != 'Darwin'\",\n    \"openai==3.48.0\",\n    \"onnxruntime>=1.17.0\",\n    \"pillow>=10.0.0\",\n    \"pydantic>=2.0\",\n    \"PyYAML>=6,<7\",\n    \"rich>=13.0\",\n    \"scipy>=1.10.0\",\n    \"sounddevice==0.5.3; platform_system == 'Darwin'\",\n    \"sounddevice>=0.5.0; platform_system != 'Darwin'\",\n    \"pywebrtc-audio>=0.2.0,<0.3\",\n    \"soundfile>=0.13.0; platform_system == 'Darwin'\",\n    \"soxr>=0.3.2\",\n    \"torch==2.11.0; platform_system == 'Darwin'\",\n    \"torch>=2.4.0; platform_system != 'Darwin'\",\n    \"torchaudio==2.11.0; platform_system == 'Darwin'\",\n    \"torchaudio>=2.4.0; platform_system != 'Darwin'\",\n    \"transformers==5.18.0; platform_system == 'Darwin'\",\n    \"transformers>=5.18.0,<6; platform_system != 'Darwin'\",\n    \"tzdata>=2024.1; sys_platform == 'win32'\",\n    \"uvicorn>=0.30.0\",\n    \"websockets>=12.0\",\n    \"nano-parakeet>=0.2.0; platform_system != 'Darwin'\",\n    \"faster-qwen3-tts[ggml]>=0.5.4; platform_system != 'Darwin' and platform_system != 'Windows'\",\n    \"faster-qwen3-tts>=0.5.4; platform_system == 'Windows'\",\n    \"librosa==0.11.0\",\n    \"lingua-language-detector>=2.0.2\",\n    \"miniaudio==1.61; platform_system == 'Darwin'\",\n    \"mlx==0.32.3; platform_system == 'Darwin'\",\n    \"mlx-audio==0.4.7; platform_system == 'Darwin'\",\n    \"mlx-lm==0.31.3; platform_system == 'Darwin'\",\n    \"mlx-metal==0.32.3; platform_system == 'Darwin'\",\n]\n\n[project.optional-dependencies]\nzerogpu = [\n    \"spaces==0.51.3\",\n    \"gradio>=5,<7\",\n    \"nano-parakeet==0.2.1; platform_system == 'Linux'\",\n    \"faster-qwen3-tts==0.5.4; platform_system == 'Linux'\",\n    \"qwen-tts-hf==0.1.1.post1; platform_system == 'Linux'\",\n]\nchattts = [\n    \"ChatTTS>=0.2.2\",\n]\nfaster-whisper = [\n    \"faster-whisper>=1.0.3\",\n]\nfireredvad = [\n    \"fireredvad\",\n]\nkokoro = [\n    \"kokoro>=0.9.2; platform_system != 'Darwin'\",\n    \"misaki[en]>=0.9.4; platform_system == 'Darwin'\",\n    \"espeakng-loader>=0.2.4; platform_system == 'Darwin'\",\n    \"spacy>=3.8.4; platform_system == 'Darwin'\",\n    \"phonemizer-fork>=3.3.2; platform_system == 'Darwin'\",\n]\nkitten = [\n    \"kittenml>=0.9.4,<0.10\",\n]\nmlx-lm = [\n    \"mlx-lm==0.31.3; platform_system == 'Darwin'\",\n    \"mlx-vlm==0.4.1; platform_system == 'Darwin'\",\n]\nnemo = [\n    \"nemo_toolkit[asr]\",\n]\nomnivoice = [\n    \"omnivoice>=0.2.1\",\n]\nparaformer = [\n    \"funasr>=1.2.7\",\n    \"modelscope>=1.17.1\",\n]\nsensevoice = [\n    \"funasr>=1.1.6\",\n]\npocket = [\n    \"pocket-tts>=2.0.0\",\n]\nphonon = [\n    \"ptts==0.4.0\",\n]\nsupertonic = [\n    \"supertonic>=1.3.1\",\n]\nwebrtc = [\n    # 1.17.1 completes DTLS handshakes with cryptography 51 / OpenSSL 4.1 (aiortc#1525).\n    \"aiortc>=1.17.1,<1.18\",\n]\nwhisper-mlx = [\n    \"lightning-whisper-mlx>=0.0.10; platform_system == 'Darwin'\",\n]\n\n[project.urls]\nHomepage = \"https://github.com/huggingface/speech-to-speech\"\nRepository = \"https://github.com/huggingface/speech-to-speech\"\nIssues = \"https://github.com/huggingface/speech-to-speech/issues\"\n\n[project.scripts]\nspeech-to-speech = \"speech_to_speech.cli:main\"\n\n[dependency-groups]\ndev = [\n    \"ruff\",\n    \"mypy\",\n    \"types-PyYAML\",\n    \"pytest\",\n    \"pytest-asyncio\",\n    \"aiortc>=1.17.1,<1.18\",\n]\n\n[tool.pytest.ini_options]\nasyncio_mode = \"auto\"\n\n[tool.uv]\nrequired-version = \">=0.13.4\"\npackage = true\nprerelease = \"allow\"\n# nemo-toolkit 3.0.0 lets uv's universal resolver backtrack wandb to 0.13.0rc1,\n# whose pathtools dependency cannot build on Python >= 3.12 (no `imp` module).\nconstraint-dependencies = [\"wandb>=0.17\"]\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\ninclude = [\"speech_to_speech*\"]\nexclude = [\"tests*\"]\n\n[tool.setuptools.package-data]\nspeech_to_speech = [\"TTS/*.wav\", \"STV/*.json\"]\n\n[tool.ruff]\nsrc = [\"src\"]\nline-length = 120\n\n[tool.ruff.lint]\nselect = [\"E\", \"F\", \"I\", \"W\"]\nignore = [\"E501\"]\n\n[tool.mypy]\npython_version = \"3.11\"\nignore_missing_imports = true\nwarn_unused_configs = true\ncheck_untyped_defs = false",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "rag",
+      "runtime",
+      "protocol"
+    ],
+    "relationship_label": "Runtime 参考",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "pyproject.toml"
+    ],
+    "score_breakdown": {
+      "heat": 19,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 11,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 8,
+      "total": 93
+    },
+    "strategic_score": 93,
+    "capability_tags": [
+      "语音识别",
+      "语音合成",
+      "实时对话"
+    ],
+    "brief_zh": {
+      "summary": "一个低延迟语音 Agent 管线，把 VAD、语音识别、LLM 和语音合成串成可替换的实时语音后端。",
+      "audience": "要构建本地或可自托管语音助手、语音机器人和实时对话应用的开发者",
+      "capabilities": "语音识别、语音合成、实时对话、OpenAI Realtime 兼容、自托管语音 Agent",
+      "risk": "落地效果取决于各环节模型与硬件配置，端到端延迟和语音质量仍需按场景实测"
+    },
+    "summary_source": "project_brief"
+  },
+  {
+    "owner": "NVIDIA",
+    "name": "SkillEvaluator",
+    "full_name": "NVIDIA/SkillEvaluator",
+    "url": "https://github.com/NVIDIA/SkillEvaluator",
+    "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+    "language": "Python",
+    "total_stars": 5791,
+    "forks": 512,
+    "stars_this_period": 153,
+    "source_slice": "all",
+    "source_slices": [
+      "all",
+      "python"
+    ],
+    "metadata": {
+      "topics": [
+        "agent-evaluation",
+        "agent-plugins",
+        "agent-security",
+        "agent-skills",
+        "agentic-ai",
+        "ai-agents",
+        "benchmark",
+        "ci-templates",
+        "claude-code",
+        "codex",
+        "evaluation",
+        "github-actions",
+        "harbor-framework",
+        "harness",
+        "plugin",
+        "plugin-evaluation",
+        "security-scanner",
+        "skill-evaluation",
+        "skill-evaluator",
+        "skills"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 46,
+      "created_at": "2026-06-24T02:32:26Z",
+      "pushed_at": "2027-01-01T21:49:22Z",
+      "homepage": "https://docs.nvidia.com/skills/skillevaluator/",
+      "default_branch": "main",
+      "forks": 512,
+      "watchers": 14,
+      "archived": false,
+      "size_kb": 39908
+    },
+    "readme_content": "<div align=\"center\">\n\n# ![SkillEvaluator](https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ad2815fe78c045db91d230681d32863698da08cf/docs/assets/skillevaluator-wordmark.svg)\n\n<h4>Evaluate and improve AI agent skills and plugins: quality, security, overlap, compatibility, and real impact across agents</h4>\n\n[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)\n[![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/)\n[![PyPI](https://img.shields.io/pypi/v/skillevaluator.svg?label=PyPI)](https://pypi.org/project/skillevaluator/)\n[![Reusable CI templates](https://img.shields.io/badge/Reusable%20CI-templates-blue.svg)](https://docs.nvidia.com/skills/skillevaluator/repository-integration#copy-a-template)\n[![Documentation](https://img.shields.io/badge/Documentation-docs.nvidia.com-blue.svg)](https://docs.nvidia.com/skills/skillevaluator/)\n[![Paper](https://img.shields.io/badge/arXiv-2608.20614-b31b1b.svg)](https://arxiv.org/abs/2608.20614)\n[![Blog](https://img.shields.io/badge/Blog-NVIDIA%20Developer-76B900.svg)](https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/)\n[![Stars](https://img.shields.io/github/stars/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/stargazers)\n[![Forks](https://img.shields.io/github/forks/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/forks)\n\n</div>\n\n> 📺 **Livestream:** [Ask the Experts: Evaluating Agent Skills](https://www.youtube.com/watch?v=4rI0zATFxYI)\n\nSkillEvaluator checks AI agent skills and plugins, and measures a skill's effect\non task results: start with quality checks, then compare runs with and without a skill.\n\nThe [CI template](https://docs.nvidia.com/skills/skillevaluator/repository-integration)\nautomates skill quality and security checks before merge without maintaining evaluation code.\n\nAgent skills are folders of instructions and supporting files defined by the\n[Agent Skills specification](https://agentskills.io/). SkillEvaluator is part of\nthe [NVIDIA Verified Skills pipeline](https://github.com/NVIDIA/skills).\n\n## Skill Validator Demo\n\n[Watch on GitHub](https://github.com/NVIDIA/SkillEvaluator#skill-validator-demo).\n\nhttps://github.com/user-attachments/assets/9836b961-b3a1-4ed4-a435-0b94fd8b1153\n\n## Get started\n\nInstall the CLI in a Python 3.12–3.14 environment:\n\n```bash\npip install skillevaluator\n```\n\n<details><summary>Or use uv</summary>\n\n```bash\nuv tool install --python 3.13 skillevaluator\n```\n\n</details>\n\nFor uv setup or direct GitHub source installation, see\n[Installation](https://docs.nvidia.com/skills/skillevaluator/installation).\n\nThen check skills from your terminal, CI, or agent:\n\n<table><tbody><tr valign=\"top\">\n<td width=\"33%\">\n\n<p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-cli.svg\" width=\"250\" alt=\"Run the CLI directly\"></p>\n\nRun checks backed by **500+ static rules and detection patterns**, without an\nLLM key. Complete [scanner setup](https://docs.nvidia.com/skills/skillevaluator/installation-options#system-tools)\nfor full coverage:\n\n```bash\nskillevaluator validate \\\n  ./my-skill --tiers 1\n```\n\n<details><summary>Run all three tiers</summary>\n\nAfter [all-tier setup with NVIDIA Build](#run-all-three-tiers-with-a-free-nvidia-build-key),\nremove `--tiers 1` to add deduplication and live agent evaluation to measure\nskill lift:\n\n```bash\nskillevaluator validate \\\n  ./my-skill\n```\n\n</details>\n\n</td>\n<td width=\"33%\">\n\n<p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-ci.svg\" width=\"250\" alt=\"Add it to your repo via CI\"></p>\n\nCheck every skill change. Run in your GitHub repo to open a setup PR:\n\n```bash\nskillevaluator ci init\n```\n\n**Start here:** [Guided setup for GitHub and GitLab](#bring-skill-evaluation-to-your-repository).\n\n</td>\n<td width=\"33%\">\n\n<p><img src=\"https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/928cc9d483fe9fef2d5011c3ca8f132cda46730a/docs/assets/get-started-agent.svg\" width=\"250\" alt=\"Wire it to your agent\"></p>\n\nAdd the skill to Claude Code, Codex or another agent:\n\n```bash\nnpx skills add \\\n  NVIDIA/SkillEvaluator\n```\n\nThen ask: *\"Is my skill any good?\"*\nSee the [agent guide](https://docs.nvidia.com/skills/skillevaluator/agent-skill).\n\n</td>\n</tr></tbody></table>\n\n### ⚡ [Harness check](https://docs.nvidia.com/skills/skillevaluator/harness-check): will your agent load your skill?\n\n🔑 **No API key** · 🤖 **No agent run**\n\n```bash\nskillevaluator harness-check ./my-skill\n```\n\nIllustrative summary of versioned profiles. Full output can include notes and schema diagnostics.\n\n```text\n╭─ Harness compatibility · my-skill ──────────────────────────────────────────────────────╮\n│  ⚠️ codex        degraded    Description cut to 1,021 chars + '...' in the skill list   │\n│  ❌ claude-code  not loaded  .agents/skills is not scanned                              │\n│  ✅ opencode     loads                                                                  │\n│  ✅ hermes       loads                                                                  │\n│  ✅ openclaw     loads                                                                  │\n│  ❌ copilot-cli  not loaded  description is 1,028 UTF-16 units, 4 over the 1,024 limit  │\n╰────────────────────────────────────────────────────────────────── ❌ 2 of 6 not loaded ─╯\n```\n\n`skillevaluator validate` includes Harness Check in Tier 1 alongside **quality,\nschema, version, PII, license, Unicode and script linting**. Security and code\nintegrity checks use **SkillSpector, Gitleaks, Bandit and optional Semgrep**.\n[See all Tier 1 checks](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#the-checks);\nuse `--tiers 1` to run only this tier.\n\n🧪 **Ready to go deeper?** Try a\n[live agent evaluation](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation) (Tier 3).\n\n## Quickstart\n\n### Check your skill without a key\n\n```bash\nskillevaluator quality-check ./my-skill\n```\n\nNo API key, scanner, GPU or Docker is needed. It prints a score out of 100 with a\ngrade and the findings behind it; the passing threshold defaults to 70. This is\nstatic quality only; publication evidence stays `INCOMPLETE`. Security and agent impact need additional checks. See the\n[keyless walkthrough](docs/quickstart.mdx#run-without-an-llm).\n\nNo skill yet? Clone the repository and use the bundled\n`src/skillevaluator/tier3/reference_skills/text-analyzer`. Scores can differ by release.\n\n### Run all three tiers with a free NVIDIA Build key\n\nEligible NVIDIA Developer Program members can use NVIDIA-hosted endpoints for\n**free prototyping**, subject to [access terms and rate limits](https://docs.api.nvidia.com/nim/docs/product).\n\n1. Sign in at [build.nvidia.com](https://build.nvidia.com/) and complete enrollment.\n2. Open a model page, select **Get API Key**, and generate your key.\n3. Complete [scanner setup](docs/installation-options.mdx#system-tools), start Docker, and [prepare a reviewed dataset](docs/prepare-dataset.mdx). Install every tier, set the provider and key, then validate:\n\n```bash\npython -m pip install \"skillevaluator[all]>=1.4.0\"\nexport SKILL_EVAL_LLM_PROVIDER=nv_build\nexport NVIDIA_API_KEY='nvapi-...'\nskillevaluator validate ./my-skill\n```\n\n`validate` runs all three tiers. Add `--llm` for Tier 1 model checks.\nFor uv or GitHub, use the matching\n[all-tier install](https://docs.nvidia.com/skills/skillevaluator/installation#all-tiers).\nTier 3 uses Docker by default. Use `--tiers 1,2` to skip it. See\n[Run the combined pipeline](#run-the-combined-pipeline), the\n[Build walkthrough](docs/quickstart.mdx#use-nvidia-build) and [provider configuration](docs/configuration.mdx).\n\n## Bring skill evaluation to your repository\n\n> **Start here: [Repository integration guide](https://docs.nvidia.com/skills/skillevaluator/repository-integration)**,\n> install to first passing check on GitHub or GitLab. Below is the summary.\n\n**Minimal setup. No evaluation code to write or maintain.** Choose your skill\nfolders and thresholds to get automated validation, security scanning and\ndownloadable reports for changed skills in GitHub or GitLab.\n\n**[11 CI checks](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#the-checks) backed by 500+ static rules and detection patterns:**\nquality, schema, version, PII, license, Unicode, script linting,\n[Harness Check](https://docs.nvidia.com/skills/skillevaluator/harness-check),\nsecurity, code integrity and dependency auditing.<br>\n**Scanners:** [SkillSpector](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#security--vulnerability-scanning),\n[Gitleaks, Bandit and Semgrep](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#code-integrity--code-risk-secrets-and-hygiene),\nand [pip-audit](https://docs.nvidia.com/skills/skillevaluator/tier1-reference#dependency--cve-audit-opt-in).\n\n**GitHub guided setup:** after [installing the CLI](#get-started), run inside\nyour checked-out repository:\n\n```bash\nskillevaluator ci init\n```\n\nChoose checks and optional hosted feedback, then review the setup PR.\n[CLI setup guide](https://docs.nvidia.com/skills/skillevaluator/cli-onboarding).\n\n**Manual setup (no CLI):** copy a filled-in template from [CI templates](ci/bundles/README.md).\n\n| Your repository | Ready-to-use template | Copy destination |\n| --- | --- | --- |\n| GitHub | [Skill checks](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/skill-checks.yml) | `.github/workflows/skill-checks.yml` |\n| GitLab | [Skill checks](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/gitlab-skill-checks.yml) | `.gitlab-ci.yml`, or merge into your existing pipeline |\n| GitHub PR comments without hosting | [Optional comments](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/comment-skill-checks.yml) | [Setup for pinned and stable scans](https://docs.nvidia.com/skills/skillevaluator/github-actions#enable-pr-comments) |\n| GitHub hosted reports and PR comments | [Optional publisher](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/publish-skill-reports.yml) | Second workflow; complete [publisher setup](https://github.com/NVIDIA/SkillEvaluator/blob/main/ci/bundles/1.5.0/README.md#one-time-publisher-setup) |\n\nPick one optional feedback workflow. These run Tier 1 checks without a model\nkey; [all-tier CI setup](https://docs.nvidia.com/skills/skillevaluator/advanced-ci)\nadds deduplication and live agent evaluation.\n\nAlso: [template reference](ci/templates/README.md) and [report examples](ci/examples/README.md).\n\n## Three-tier overview\n\n![Three-tier pipeline: skill, validation, deduplication, live evaluation, reports](https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/ad2815fe78c045db91d230681d32863698da08cf/docs/assets/three-tier-overview.svg)\n\nEach tier is independent. Use the [all-tier installation](https://docs.nvidia.com/skills/skillevaluator/installation#all-tiers) for all three:\n\n| Tier | Question | Example after setup | Additional setup |\n| --- | --- | --- | --- |\n| Tier 1: Validation | Is the skill safe, well-formed and [harness-compatible](docs/tier1-reference.mdx#the-checks)? | `skillevaluator tier1 ./my-skill --no-llm` | External scanners for full static coverage; a provider and model clients enable LLM checks |\n| Tier 1: Harness Check | Will the agent load the skill? | `skillevaluator harness-check ./my-skill` | No API key or agent run |\n| Tier 2: Deduplication | Does guidance repeat or overlap? | `skillevaluator tier2 ./my-skill` | Embeddings and chat; add `--catalog ./skill-catalog.json` for inter-skill comparison |\n| Tier 3: Live Agent Evaluation | Does the skill help the agent? | `skillevaluator tier3 ./my-skill` | Provider access, a supported agent, and a running sandbox (Docker by default) |\n\nPrepare [scanners](docs/installation-options.mdx#system-tools) for your ",
+    "manifest_file": "pyproject.toml",
+    "manifest_content": "# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\n# SPDX-License-Identifier: Apache-2.0\n\n[build-system]\nbuild-backend = \"setuptools.build_meta\"\nrequires = [\"setuptools >= 77\", \"wheel\"]\n\n[project]\nname = \"skillevaluator\"\nversion = \"1.5.0\"\ndescription = \"Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Includes reusable GitHub Actions and GitLab CI templates, with all-tier evaluation available as an opt-in.\"\nauthors = [{ name = \"NVIDIA Corporation\" }]\nreadme = \"README.md\"\nkeywords = [\n    \"agent-evaluation\",\n    \"agent-plugins\",\n    \"agent-security\",\n    \"agent-skills\",\n    \"agentic-ai\",\n    \"ai-agents\",\n    \"benchmark\",\n    \"ci-templates\",\n    \"claude-code\",\n    \"codex\",\n    \"evaluate\",\n    \"evaluation\",\n    \"harness\",\n    \"plugin\",\n    \"plugin-evaluation\",\n    \"security-scanner\",\n    \"skill-eval\",\n    \"skill-evaluation\",\n    \"skill-evaluator\",\n    \"skills\",\n]\nclassifiers = [\n    \"Environment :: Console\",\n    \"Operating System :: OS Independent\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n    \"Topic :: Software Development :: Quality Assurance\",\n]\nrequires-python = \">=3.12,<3.15\"\nlicense = \"Apache-2.0\"\nlicense-files = [\n    \"LICENSE\",\n    \"NOTICE\",\n    \"THIRD_PARTY_NOTICES.md\",\n]\n# Base install is static-validation capable (Tier 1) and must NOT pull Harbor\n# or LLM clients. Those live behind the extras below.\ndependencies = [\n    # Tier 1 Code Risk Analysis scanner, which validate runs by default.\n    \"bandit>=1.9.4\",\n    \"click>=8.3.3,<9\",\n    \"idna>=3.10,<4\",\n    \"jinja2>=3.1\",\n    \"json5>=0.17.3,<1\",\n    \"markdown-it-py>=4.2,<5\",\n    \"packaging>=24\",\n    \"pathspec>=0.12,<2\",\n    \"pydantic>=2.11.0\",\n    \"pyyaml>=6.0\",\n    # Dataset-authored signal patterns require a per-match timeout.\n    \"regex>=2024.11.6\",\n    \"rich>=13.5.0\",\n    # Runs the pinned SkillSpector wheel in its own environment (uv tool run),\n    # so a plain pip install can complete the Tier 1 security check.\n    \"uv>=0.11.27\",\n]\n\n[project.optional-dependencies]\n# Shared public LLM / embedding clients used by LLM-backed checks, Tier 2, and Tier 3.\nllm = [\n    # Security floors for dependencies installed through LiteLLM and boto3.\n    \"aiohttp>=3.14.4,<4\",\n    \"anthropic>=0.83.0\",\n    # Botocore 1.44 introduced HTTPS enforcement for bearer authentication.\n    \"boto3>=1.44.0\",\n    # The LLM stack and Harbor use filelock; aiohttp uses multidict.\n    \"filelock>=4.2.1,<5\",\n    \"fsspec>=2026.6.0\",\n    \"litellm>=1.110.2,<1.111.0.dev0\",\n    \"multidict>=6.9.1,<7\",\n    \"openai>=2.21.0\",\n    \"urllib3>=2.8.0,<3\",\n]\n# Tier 2 intra-skill deduplication and local-catalog inter-skill similarity.\ntier2 = [\n    \"skillevaluator[llm]\",\n]\n# Operator-run Tier 2 registry overlap pilot.\nregistry = [\n    \"psycopg[binary]>=3.3.3,<4\",\n    \"skillevaluator[tier2]\",\n]\n# Tier 3 live agent evaluation through Harbor's native environments.\ntier3 = [\n    \"skillevaluator[llm]\",\n    \"harbor[gke]==0.27.0\",\n    # Harbor 0.27 uses FastMCP 4, which requires the MCP 2 SDK.\n    \"mcp>=2.3.0,<3\",\n    # CVE-2026-48522 through CVE-2026-48526 fixed floor.\n    \"pyjwt[crypto]>=2.13.0\",\n    # The 4.0.1 release includes the device grant security fix (via harbor[gke]).\n    \"oauthlib>=4.0.1\",\n    # PYTHON_DOTENV_DISABLED, which keeps Harbor from loading .env files, needs 1.2.0.\n    \"python-dotenv>=1.2.0\",\n]\n# Scanner for the opt-in Dependency Vulnerability Audit (`--check dependency`).\nsecurity = [\n    # pip-audit uses the installed CA bundle for the eMudhra trust fix.\n    \"certifi>=2026.10.19\",\n    # Security floor for CacheControl's file-backed cache.\n    \"filelock>=4.2.1,<5\",\n    # CVE-2026-114613 fixed floor for pip-audit's CacheControl dependency.\n    \"msgpack>=1.2.3\",\n    # pip needs the same eMudhra fix in its vendored CA bundle.\n    \"pip>=26.2.2\",\n    \"pip-audit>=2.10.0\",\n    \"urllib3>=2.8.0,<3\",\n]\n# Verify GitHub-signed execution receipts for the optional CI report publisher.\npublisher = [\n    \"pyjwt[crypto]>=2.13.0\",\n]\n# Optional local UI for comparing saved reports; never imported by base commands.\ndashboard = [\n    # server.allowedHosts, which limits the dashboard to loopback host names, needs 1.61.\n    \"streamlit>=1.61,<2\",\n    \"urllib3>=2.8.0,<3\",\n]\n# Public tiers and dependency auditing. Install [registry] separately for the pilot.\nall = [\n    \"skillevaluator[tier2,tier3,security]\",\n]\ndev = [\n    \"skillevaluator[publisher]\",\n    # PyPA build backs the `make build` target.\n    \"build>=1.2\",\n    \"httpx>=0.27\",\n    \"pytest>=8.4.0\",\n    \"pytest-cov>=6.2.0\",\n    # pytest-xdist carried over for parallel test execution (-n auto).\n    \"pytest-xdist>=3.6.0\",\n    # Dedicated offline HTML browser checks; never needed by the inst",
+    "strategic_keywords": [
+      "agent",
+      "agents",
+      "rag",
+      "skill",
+      "llm",
+      "eval"
+    ],
+    "relationship_label": "Skill 来源",
+    "data_confidence": "high",
+    "evidence_sources": [
+      "github_trending",
+      "github_repo_api",
+      "readme",
+      "pyproject.toml"
+    ],
+    "score_breakdown": {
+      "heat": 18,
+      "relevance": 20,
+      "novelty": 15,
+      "productize": 14,
+      "adoption": 10,
+      "relation": 10,
+      "risk_signal": 6,
+      "total": 93
+    },
+    "strategic_score": 93,
+    "capability_tags": [
+      "技能质量检查",
+      "安全扫描",
+      "效果评估"
+    ],
+    "brief_zh": {
+      "summary": "评估 AI Agent 技能和插件的质量、安全性、兼容性及其对任务结果的影响，并提供可复用 CI 模板。",
+      "audience": "维护 Agent 技能和插件的开发团队",
+      "capabilities": "技能质量检查、安全扫描、效果评估、CI 模板",
+      "risk": "评估结果依赖所选测试、模型和运行环境。",
+      "verified_at": "2027-01-02",
+      "evidence_sources": [
+        "https://github.com/NVIDIA/SkillEvaluator"
+      ],
+      "evidence_note": "依据本次抓取的 README 与仓库 description；未进行功能运行验证。"
+    },
+    "summary_source": "project_brief"
+  }
+]

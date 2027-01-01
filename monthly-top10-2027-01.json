@@ -66,7 +66,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "Agent 技能",
+      "记忆管理",
+      "开发工作流"
+    ],
+    "brief_zh": {
+      "summary": "面向多种编程 Agent 的工具集，提供技能、记忆和开发工作流。",
+      "capabilities": "Agent 技能、记忆管理、开发工作流",
+      "verified_at": "2026-12-27",
+      "evidence_sources": [
+        "https://github.com/affaan-m/ECC"
+      ],
+      "evidence_note": "依据本次抓取的仓库简介与 README；未运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "BitterSecurity",
@@ -139,7 +154,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "安全测试",
+      "AI Agent 工具",
+      "红队自动化"
+    ],
+    "brief_zh": {
+      "summary": "一个定位为红队使用的自主安全测试 Agent。",
+      "capabilities": "安全测试、AI Agent 工具、红队自动化",
+      "verified_at": "2026-12-12",
+      "evidence_sources": [
+        "https://github.com/BitterSecurity/Decepticon"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description 与 topics；功能范围和输出可靠性未独立验证，使用须限于授权测试。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "heygen-com",
@@ -219,7 +249,19 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "HTML 渲染视频",
+      "Agent 视频工作流",
+      "模板化动画"
+    ],
+    "brief_zh": {
+      "summary": "一个让 Agent 直接用 HTML 驱动视频生成的开源引擎，把时间轴、动画和渲染流程压缩成更轻量的可编排接口。",
+      "audience": "想把脚本、模板和 Agent 工作流直接连接到视频渲染环节的内容自动化团队与开发者",
+      "capabilities": "HTML 渲染视频、Agent 视频工作流、模板化动画、自动化出片、轻量视频运行时",
+      "risk": "项目仍偏新，复杂动画能力、工程稳定性和大规模渲染体验还需要通过真实生产场景检验"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "thesysdev",
@@ -289,7 +331,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "生成式界面",
+      "界面组件",
+      "开放标准"
+    ],
+    "brief_zh": {
+      "summary": "用于生成式用户界面的开放标准与开发工具。",
+      "capabilities": "生成式界面、界面组件、开放标准",
+      "verified_at": "2026-12-27",
+      "evidence_sources": [
+        "https://github.com/thesysdev/openui"
+      ],
+      "evidence_note": "依据本次抓取的仓库简介与 README；未运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "tt-a1i",
@@ -367,7 +424,19 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "架构制图",
+      "时序图",
+      "数据流图"
+    ],
+    "brief_zh": {
+      "summary": "一个把架构图、时序图、数据流和生命周期图封装为 Agent Skill 的可验证制图工具，输出自包含 HTML。",
+      "audience": "需要让 Agent 自动生成结构化系统图，并保留可核对输出结果的开发者与架构师",
+      "capabilities": "架构制图、时序图、数据流图、生命周期图、HTML 导出",
+      "risk": "图形表达是否可靠取决于输入约束和验证机制，复杂系统下仍需人工复核"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "mksglu",
@@ -447,7 +516,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "工具输出隔离",
+      "会话记忆",
+      "上下文检索"
+    ],
+    "brief_zh": {
+      "summary": "通过沙箱处理工具输出，并用 SQLite 保存会话事件和检索相关上下文，帮助编码 Agent 延续任务。",
+      "capabilities": "工具输出隔离、会话记忆、上下文检索",
+      "verified_at": "2026-09-08",
+      "evidence_sources": [
+        "https://github.com/mksglu/context-mode"
+      ],
+      "evidence_note": "依据本日抓取的 README 与 description；未做功能运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "NousResearch",
@@ -519,7 +603,19 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "自学习 Agent",
+      "跨会话记忆",
+      "Skills 生成"
+    ],
+    "brief_zh": {
+      "summary": "Nous Research 开源的自学习个人 Agent，可从任务经验生成和改进 Skills，并用跨会话记忆、多渠道入口和子 Agent 持续工作。",
+      "audience": "希望自托管长期运行、可积累个人上下文与技能的 AI 助手用户和开发者",
+      "capabilities": "自学习 Agent、跨会话记忆、Skills 生成、多渠道接入、子 Agent 协作",
+      "risk": "自主学习和长期记忆会扩大权限与隐私边界，需要严格控制工具访问、数据留存和自动执行范围"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "langbot-app",
@@ -599,7 +695,22 @@
       "risk_signal": 8,
       "total": 97
     },
-    "strategic_score": 97
+    "strategic_score": 97,
+    "capability_tags": [
+      "聊天机器人",
+      "Agent 编排",
+      "知识库集成"
+    ],
+    "brief_zh": {
+      "summary": "一个把 AI Agent、工作流、知识库与插件接入企业微信、飞书、钉钉、Discord、Slack、Telegram 等聊天渠道的开源机器人平台。",
+      "capabilities": "聊天机器人、Agent 编排、知识库集成",
+      "verified_at": "2026-12-12",
+      "evidence_sources": [
+        "https://github.com/langbot-app/LangBot"
+      ],
+      "evidence_note": "依据本次抓取的仓库 description 与 topics；各聊天平台的实际兼容性和模型连接器未逐项测试。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "BaaRai",
@@ -680,7 +791,22 @@
       "risk_signal": 10,
       "total": 96
     },
-    "strategic_score": 96
+    "strategic_score": 96,
+    "capability_tags": [
+      "自主渗透测试",
+      "证据记录",
+      "Runtime 参考"
+    ],
+    "brief_zh": {
+      "summary": "可自行部署的自主渗透测试系统，通过多 Agent 与工具执行记录支持发现结果。",
+      "capabilities": "自主渗透测试、多 Agent、证据记录",
+      "verified_at": "2026-12-27",
+      "evidence_sources": [
+        "https://github.com/BaaRai/ARTEX"
+      ],
+      "evidence_note": "依据本次抓取的仓库简介与 README；未运行验证。"
+    },
+    "summary_source": "project_brief"
   },
   {
     "owner": "dmtrKovalenko",
@@ -740,6 +866,23 @@
       "risk_signal": 8,
       "total": 96
     },
-    "strategic_score": 96
+    "strategic_score": 96,
+    "capability_tags": [
+      "代码驱动视频",
+      "SVG 帧渲染",
+      "时间线动画"
+    ],
+    "brief_zh": {
+      "summary": "一个用 Rust 编写的代码驱动视频渲染框架；README 说明它以 SVG 帧树、时间线和实时预览组织视频，并面向 AI Agent 的快速迭代工作流。",
+      "audience": "需要用代码或 AI Agent 批量制作动态视频、产品演示和数据叙事内容的创作者与工程团队",
+      "capabilities": "代码驱动视频、SVG 帧渲染、时间线动画、实时预览、GPU 图形、AI Agent 工作流",
+      "risk": "README 中关于渲染速度的比较来自项目自身表述；实际性能、硬件兼容性、渲染稳定性和生产工作流仍需独立验证。",
+      "verified_at": "2026-12-06",
+      "evidence_sources": [
+        "https://github.com/dmtrKovalenko/fframes"
+      ],
+      "evidence_note": "依据本次抓取的 README、仓库 description、topics 和 GitHub metadata；未独立复现性能声明。"
+    },
+    "summary_source": "project_brief"
   }
 ]
